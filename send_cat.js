@@ -6,6 +6,30 @@ const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const pickRandom = (list) =>
+  Array.isArray(list) && list.length ? list[Math.floor(Math.random() * list.length)] : null;
+
+// Hour (0-23) in the given time zone, e.g. "America/Detroit"
+function localHour(timeZone) {
+  try {
+    const h = new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone }).format(new Date());
+    return Number(h) % 24;
+  } catch (e) {
+    return new Date().getUTCHours();
+  }
+}
+
+function dayPart(hour) {
+  if (hour >= 5 && hour < 12) return "morning";
+  if (hour >= 12 && hour < 17) return "afternoon";
+  if (hour >= 17 && hour < 22) return "evening";
+  return "night";
+}
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, "utf-8")); } catch (e) { return fallback; }
+}
+
 // fetch that retries on network errors / timeouts, HTTP 429 (waits as long as
 // Discord asks) and HTTP 5xx. Other errors (400, 401, 404...) are returned
 // straight away because retrying them would never help.
@@ -43,6 +67,15 @@ async function main() {
     console.warn("Could not read config.json, using defaults:", e.message);
   }
 
+  // Pause switch (dashboard). "Post now" from the dashboard sets FORCE_POST to bypass it.
+  if (config.paused && process.env.FORCE_POST !== "true") {
+    console.log("Hourly posts are paused (config.paused). Skipping this run.");
+    return;
+  }
+
+  const features = { greetings: true, facts: true, golden: true, ...(config.features || {}) };
+  const extras = readJson("extras.json", {});
+
   // The workflow already checked out the repo, so read the photo list from disk.
   // (This used to call the GitHub API, which is rate-limited when it comes from
   // GitHub's shared runner IPs and was the most likely cause of random failures.)
@@ -60,7 +93,34 @@ async function main() {
   const roleToUse = hourRoles[currentUtcHour] || config.roleId || null;
   const message = config.message || "Hourly cat photo is here!";
 
-  const content = roleToUse ? `<@&${roleToUse}> ${message}\n${imageUrl}` : `${message}\n${imageUrl}`;
+  // Rare golden-cat post (about 1 in 25 by default)
+  const goldenChance = typeof config.goldenChance === "number" ? config.goldenChance : 0.04;
+  const golden = features.golden && Math.random() < goldenChance;
+
+  // Time-of-day greeting, based on config.timezone (default America/Detroit)
+  let greeting = null;
+  if (features.greetings && !golden) {
+    const part = dayPart(localHour(config.timezone || "America/Detroit"));
+    greeting = pickRandom((extras.greetings || {})[part]);
+  }
+
+  // One cat fact or caption per post
+  let extraLine = null;
+  if (features.facts) {
+    const pool = [
+      ...(extras.facts || []).map((t) => `💡 Cat fact: ${t}`),
+      ...(extras.captions || []).map((t) => `😹 ${t}`),
+    ];
+    extraLine = pickRandom(pool);
+  }
+
+  const head = golden
+    ? `✨🌟 **GOLDEN CAT ALERT!** 🌟✨ A rare golden cat has appeared. ${message}`
+    : greeting ? `${greeting} ${message}` : message;
+  const lines = [roleToUse ? `<@&${roleToUse}> ${head}` : head];
+  if (extraLine) lines.push(extraLine);
+  lines.push(imageUrl);
+  const content = lines.join("\n");
 
   const discordRes = await fetchWithRetry(
     webhookUrl,
@@ -78,20 +138,33 @@ async function main() {
     const body = await discordRes.text().catch(() => "");
     throw new Error(`Discord webhook failed: ${discordRes.status} ${discordRes.statusText} ${body}`.trim());
   }
-  console.log("Posted:", imageUrl, "| Role used:", roleToUse || "none");
+  console.log("Posted:", imageUrl, "| Role used:", roleToUse || "none", golden ? "| GOLDEN" : "");
 
   // The photo is already posted at this point, so a problem saving history
   // must never turn the whole run red.
   try {
-    let history = [];
-    try { history = JSON.parse(fs.readFileSync("history.json", "utf-8")); } catch (e) { history = []; }
-    history.unshift({ photo: pick, timestamp: new Date().toISOString() });
+    let history = readJson("history.json", []);
+    if (!Array.isArray(history)) history = [];
+
+    let stats = readJson("stats.json", { totalPosts: 0 });
+    // First run with per-photo counts: start from whatever history we already have
+    if (!stats.perPhoto || typeof stats.perPhoto !== "object") {
+      stats.perPhoto = {};
+      for (const h of history) stats.perPhoto[h.photo] = (stats.perPhoto[h.photo] || 0) + 1;
+    }
+
+    history.unshift(golden
+      ? { photo: pick, timestamp: new Date().toISOString(), golden: true }
+      : { photo: pick, timestamp: new Date().toISOString() });
     history = history.slice(0, 200);
     fs.writeFileSync("history.json", JSON.stringify(history, null, 2));
 
-    let stats = { totalPosts: 0 };
-    try { stats = JSON.parse(fs.readFileSync("stats.json", "utf-8")); } catch (e) { stats = { totalPosts: 0 }; }
     stats.totalPosts = (stats.totalPosts || 0) + 1;
+    if (golden) stats.goldenPosts = (stats.goldenPosts || 0) + 1;
+    stats.perPhoto[pick] = (stats.perPhoto[pick] || 0) + 1;
+    for (const name of Object.keys(stats.perPhoto)) {      // drop photos that were deleted
+      if (!images.includes(name)) delete stats.perPhoto[name];
+    }
     fs.writeFileSync("stats.json", JSON.stringify(stats, null, 2));
   } catch (e) {
     console.warn("Posted OK, but could not save history/stats:", e.message);
