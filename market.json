@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "nextId": 2,
+  "photos": {
+    "IMG_7199.jpeg": {
+      "id": 1,
+      "tier": "Common",
+      "value": 180
+    }
+  },
+  "ownership": {},
+  "acquired": {},
+  "forSale": {},
+  "users": {},
+  "swaps": {},
+  "listing": {
+    "photo": "IMG_7199.jpeg",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-11-29T20:59:40.867Z"
+  },
+  "log": []
+}
