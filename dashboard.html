@@ -256,6 +256,39 @@
     margin-top: 12px;
   }
 
+  /* ---- Gallery management, pause, market ---- */
+  .g-item { position: relative; }
+  .g-badge {
+    position: absolute; left: 6px; bottom: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.7rem; font-weight: 600; color: white;
+    background: rgba(43, 36, 32, 0.72); padding: 2px 7px; border-radius: 999px;
+  }
+  .g-del {
+    position: absolute; top: 6px; right: 6px;
+    width: 32px; height: 32px; min-height: 0; padding: 0;
+    border-radius: 999px; background: var(--clay); color: white; font-size: 1rem; line-height: 1;
+  }
+  .pause-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pause-state { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.9rem; flex: 1 1 180px; }
+  .check {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.92rem; color: var(--ink);
+    cursor: pointer;
+  }
+  .check input { width: 20px; height: 20px; accent-color: var(--clay); flex: none; }
+  .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 640px) { .market-grid { grid-template-columns: 1fr; } }
+  .market-grid h3 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 10px;
+  }
+  .listing-box { display: flex; gap: 14px; align-items: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.9rem; }
+  .listing-box img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+  .mini-list { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.88rem; border-top: 1px solid var(--line); }
+  .mini-list .history-item { gap: 12px; }
+  .mini-list .history-item span:first-child { overflow-wrap: anywhere; }
+
   /* ---- Phones ---- */
   @media (max-width: 640px) {
     header { padding: 28px 16px 20px; }
@@ -292,6 +325,12 @@
     <p class="sub">Triggers the same workflow that runs every hour.</p>
     <button class="primary" id="triggerBtn">Post a cat photo now</button>
     <div id="triggerStatus"></div>
+    <div class="pause-row">
+      <div class="pause-state" id="pauseState">Checking hourly posts...</div>
+      <button class="ghost" id="pauseBtn" disabled>Pause hourly posts</button>
+    </div>
+    <div id="pauseStatus"></div>
+    <div class="token-note">While paused, the hourly runs skip posting. "Post a cat photo now" still works.</div>
   </div>
 
   <div class="card">
@@ -324,6 +363,16 @@
   </div>
 
   <div class="card">
+    <h2>Post extras</h2>
+    <p class="sub">Little extras that can go with each hourly photo. Greetings use Detroit time.</p>
+    <label class="check"><input type="checkbox" id="optGreetings" checked /> Time-of-day greeting (good morning, late night cat...)</label>
+    <label class="check"><input type="checkbox" id="optFacts" checked /> A cat fact or funny caption under the message</label>
+    <label class="check"><input type="checkbox" id="optGolden" checked /> Rare golden-cat posts (about 1 in 25)</label>
+    <button class="primary" id="saveOptionsBtn">Save extras</button>
+    <div id="optionsStatus"></div>
+  </div>
+
+  <div class="card">
     <h2>Hourly ping roles</h2>
     <p class="sub">Each hour (UTC) can ping a different role, so people only get pinged during their chosen time slot. Leave a slot blank to use the fallback role above instead.</p>
     <div class="hour-groups">
@@ -348,8 +397,26 @@
   </div>
 
   <div class="card">
+    <h2>Photo stats</h2>
+    <p class="sub">How often each photo has been posted. Counts start from the latest history and grow from here.</p>
+    <div class="stat-row" id="photoStatRow"><div class="loading">Loading...</div></div>
+    <div class="mini-list" id="topPhotos"></div>
+  </div>
+
+  <div class="card">
+    <h2>Cat market</h2>
+    <p class="sub">Live from <code>market.json</code>. Players trade with slash commands in Discord.</p>
+    <div id="marketBody"><div class="loading">Loading market...</div></div>
+    <button class="ghost" id="reloadMarketBtn" style="margin-top:16px;">Refresh market</button>
+  </div>
+
+  <div class="card">
     <h2>Photo gallery</h2>
     <p class="sub" id="gallerySub">Every image currently in the repo.</p>
+    <div class="row" style="margin-bottom:14px;">
+      <button class="ghost" id="manageBtn">Manage photos</button>
+    </div>
+    <div id="galleryStatus"></div>
     <div class="gallery" id="gallery"><div class="loading">Loading photos...</div></div>
   </div>
 
@@ -373,6 +440,14 @@ function ghHeaders(withAuth) {
   return h;
 }
 
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function decodeContent(data) {
+  return JSON.parse(decodeURIComponent(escape(atob(data.content))));
+}
+
 function hourLabel(h) {
   if (h === 0) return "12 AM";
   if (h < 12) return `${h} AM`;
@@ -390,6 +465,60 @@ document.getElementById("saveTokenBtn").addEventListener("click", () => {
 });
 
 // ---- Gallery ----
+let galleryItems = [];     // { name, sha }
+let photoCounts = null;    // { fileName: timesPosted } or null if stats don't have counts yet
+let manageMode = false;
+
+async function fetchStats() {
+  try {
+    const r = await fetch(`${RAW}/stats.json?cachebust=${Date.now()}`);
+    return r.ok ? await r.json() : {};
+  } catch (e) { return {}; }
+}
+
+function setGalleryStatus(kind, text) {
+  const el = document.getElementById("galleryStatus");
+  el.innerHTML = "";
+  if (!text) return;
+  const div = document.createElement("div");
+  div.className = kind ? `status-msg ${kind}` : "loading";
+  div.textContent = text;
+  el.appendChild(div);
+}
+
+function renderGallery() {
+  const el = document.getElementById("gallery");
+  document.getElementById("gallerySub").textContent = `${galleryItems.length} photo${galleryItems.length === 1 ? "" : "s"} currently in the pool.`;
+  if (galleryItems.length === 0) {
+    el.innerHTML = '<div class="loading">No photos found yet.</div>';
+    return;
+  }
+  el.innerHTML = galleryItems.map((f, i) => {
+    const n = photoCounts ? photoCounts[f.name] : undefined;
+    const badge = photoCounts ? `<span class="g-badge">${n ? "x" + n : "new"}</span>` : "";
+    const del = manageMode ? `<button class="g-del" data-i="${i}" aria-label="Delete ${esc(f.name)}">&#10005;</button>` : "";
+    return `<div class="g-item"><img src="${RAW}/${encodeURIComponent(f.name)}" loading="lazy" alt="${esc(f.name)}" title="${esc(f.name)}" />${badge}${del}</div>`;
+  }).join("");
+}
+
+function renderPhotoStats(stats) {
+  const row = document.getElementById("photoStatRow");
+  const top = document.getElementById("topPhotos");
+  const counts = stats.perPhoto || null;
+  const never = counts ? galleryItems.filter(f => !counts[f.name]).length : "-";
+  row.innerHTML = `
+    <div class="stat"><div class="num">${galleryItems.length}</div><div class="label">Photos in pool</div></div>
+    <div class="stat"><div class="num">${never}</div><div class="label">Never posted yet</div></div>
+    <div class="stat"><div class="num">${stats.goldenPosts || 0}</div><div class="label">Golden cat posts</div></div>
+  `;
+  if (!counts) { top.innerHTML = '<div class="loading" style="padding:10px 0">Per-photo counts appear after the next post.</div>'; return; }
+  const inPool = new Set(galleryItems.map(f => f.name));
+  const best = Object.entries(counts).filter(([name]) => inPool.has(name)).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  top.innerHTML = best.length
+    ? best.map(([name, n]) => `<div class="history-item"><span>${esc(name)}</span><span class="when">posted ${n}x</span></div>`).join("")
+    : '<div class="loading" style="padding:10px 0">Nothing posted yet.</div>';
+}
+
 async function loadGallery() {
   const el = document.getElementById("gallery");
   try {
@@ -399,19 +528,49 @@ async function loadGallery() {
     if (res.status === 401) res = await fetch(`${API}/contents/`, { headers: ghHeaders(false) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const files = await res.json();
-    const images = files.filter(f => /\.(jpe?g|png|gif)$/i.test(f.name));
-    document.getElementById("gallerySub").textContent = `${images.length} photo${images.length === 1 ? "" : "s"} currently in the pool.`;
-    if (images.length === 0) {
-      el.innerHTML = '<div class="loading">No photos found yet.</div>';
-      return;
-    }
-    el.innerHTML = images.map(f =>
-      `<img src="${RAW}/${encodeURIComponent(f.name)}" loading="lazy" alt="${f.name}" title="${f.name}" />`
-    ).join("");
+    galleryItems = files.filter(f => /\.(jpe?g|png|gif)$/i.test(f.name)).map(f => ({ name: f.name, sha: f.sha }));
+    const stats = await fetchStats();
+    photoCounts = stats.perPhoto || null;
+    renderGallery();
+    renderPhotoStats(stats);
   } catch (e) {
     el.innerHTML = '<div class="loading">Could not load photos.</div>';
   }
 }
+
+async function deletePhoto(i) {
+  const item = galleryItems[i];
+  if (!item) return;
+  if (!getToken()) { setGalleryStatus("err", "Save your access token above first."); return; }
+  if (!confirm(`Delete this photo?\n\n${item.name}\n\nIt leaves the hourly pool right away. (Old copies stay in the repo's history.)`)) return;
+  setGalleryStatus("", "Deleting...");
+  try {
+    const res = await fetch(`${API}/contents/${encodeURIComponent(item.name)}`, {
+      method: "DELETE",
+      headers: { ...ghHeaders(true), "Content-Type": "application/json" },
+      body: JSON.stringify({ message: `Delete photo ${item.name} via dashboard`, sha: item.sha })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || res.statusText);
+    }
+    setGalleryStatus("ok", "Photo deleted.");
+    await loadGallery();
+  } catch (e) {
+    setGalleryStatus("err", `Couldn't delete: ${e.message}`);
+  }
+}
+
+document.getElementById("manageBtn").addEventListener("click", () => {
+  manageMode = !manageMode;
+  document.getElementById("manageBtn").textContent = manageMode ? "Done" : "Manage photos";
+  setGalleryStatus("", manageMode ? "Tap the red x on a photo to delete it." : "");
+  renderGallery();
+});
+document.getElementById("gallery").addEventListener("click", (e) => {
+  const btn = e.target.closest(".g-del");
+  if (btn) deletePhoto(Number(btn.dataset.i));
+});
 
 // ---- History & stats ----
 async function loadHistory() {
@@ -446,7 +605,7 @@ async function loadHistory() {
 
     listEl.innerHTML = history.slice(0, 30).map(h => {
       const when = new Date(h.timestamp).toLocaleString();
-      return `<div class="history-item"><span>${h.photo}</span><span class="when">${when}</span></div>`;
+      return `<div class="history-item"><span>${h.golden ? "&#10024; " : ""}${esc(h.photo)}</span><span class="when">${when}</span></div>`;
     }).join("") || '<div class="loading">No posts logged yet.</div>';
   } catch (e) {
     statRow.innerHTML = '<div class="loading">No history yet &mdash; it appears after the first post.</div>';
@@ -456,6 +615,13 @@ async function loadHistory() {
 
 // ---- Config (message settings) ----
 async function fetchConfig() {
+  // With a token, read straight from the API so we never show a stale cached copy
+  if (getToken()) {
+    try {
+      const r = await fetch(`${API}/contents/config.json`, { headers: ghHeaders(true) });
+      if (r.ok) return decodeContent(await r.json());
+    } catch (e) { /* fall through to the public copy */ }
+  }
   const res = await fetch(`${RAW}/config.json?cachebust=${Date.now()}`);
   if (!res.ok) throw new Error("no config yet");
   return await res.json();
@@ -580,11 +746,14 @@ document.getElementById("triggerBtn").addEventListener("click", async () => {
   }
   statusEl.innerHTML = '<div class="loading">Triggering workflow...</div>';
   try {
-    const res = await fetch(`${API}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+    const dispatch = (body) => fetch(`${API}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
       method: "POST",
       headers: { ...ghHeaders(true), "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main" })
+      body: JSON.stringify(body)
     });
+    // force=true makes "Post now" work even while hourly posts are paused
+    let res = await dispatch({ ref: "main", inputs: { force: "true" } });
+    if (res.status === 422) res = await dispatch({ ref: "main" });   // workflow file not updated yet
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.message || res.statusText);
@@ -595,6 +764,123 @@ document.getElementById("triggerBtn").addEventListener("click", async () => {
     statusEl.innerHTML = `<div class="status-msg err">Couldn't trigger: ${e.message}</div>`;
   }
 });
+
+// ---- Pause switch and post extras ----
+let paused = false;
+const pauseBtn = document.getElementById("pauseBtn");
+
+function renderPaused() {
+  document.getElementById("pauseState").textContent = paused ? "Hourly posts are PAUSED" : "Hourly posts are running";
+  pauseBtn.textContent = paused ? "Resume hourly posts" : "Pause hourly posts";
+  pauseBtn.disabled = false;
+}
+
+async function loadOptions() {
+  try {
+    const cfg = await fetchConfig();
+    paused = !!cfg.paused;
+    const f = { greetings: true, facts: true, golden: true, ...(cfg.features || {}) };
+    document.getElementById("optGreetings").checked = !!f.greetings;
+    document.getElementById("optFacts").checked = !!f.facts;
+    document.getElementById("optGolden").checked = !!f.golden;
+    renderPaused();
+  } catch (e) {
+    document.getElementById("pauseState").textContent = "Couldn't check the current setting.";
+  }
+}
+
+pauseBtn.addEventListener("click", async () => {
+  const statusEl = document.getElementById("pauseStatus");
+  if (!getToken()) {
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    return;
+  }
+  const next = !paused;
+  pauseBtn.disabled = true;
+  statusEl.innerHTML = '<div class="loading">Saving...</div>';
+  try {
+    await saveConfigMerged({ paused: next });
+    paused = next;
+    statusEl.innerHTML = `<div class="status-msg ok">${paused ? "Paused. The next hourly runs will skip posting." : "Resumed. Hourly posts are back on."}</div>`;
+  } catch (e) {
+    statusEl.innerHTML = `<div class="status-msg err">Couldn't save: ${esc(e.message)}</div>`;
+  }
+  renderPaused();
+});
+
+document.getElementById("saveOptionsBtn").addEventListener("click", async () => {
+  const statusEl = document.getElementById("optionsStatus");
+  if (!getToken()) {
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    return;
+  }
+  const features = {
+    greetings: document.getElementById("optGreetings").checked,
+    facts: document.getElementById("optFacts").checked,
+    golden: document.getElementById("optGolden").checked
+  };
+  statusEl.innerHTML = '<div class="loading">Saving...</div>';
+  try {
+    await saveConfigMerged({ features });
+    statusEl.innerHTML = '<div class="status-msg ok">Saved. The next post will use these.</div>';
+  } catch (e) {
+    statusEl.innerHTML = `<div class="status-msg err">Couldn't save: ${esc(e.message)}</div>`;
+  }
+});
+
+// ---- Cat market view ----
+async function loadMarket() {
+  const el = document.getElementById("marketBody");
+  el.innerHTML = '<div class="loading">Loading market...</div>';
+  try {
+    let m = null;
+    if (getToken()) {
+      const r = await fetch(`${API}/contents/market.json`, { headers: ghHeaders(true) });
+      if (r.ok) m = decodeContent(await r.json());
+      else if (r.status === 404) { el.innerHTML = '<div class="loading">The market hasn\'t started yet. It begins with the first hourly market tick.</div>'; return; }
+    }
+    if (!m) {
+      const r = await fetch(`${RAW}/market.json?cachebust=${Date.now()}`);
+      if (!r.ok) { el.innerHTML = '<div class="loading">The market hasn\'t started yet. It begins with the first hourly market tick.</div>'; return; }
+      m = await r.json();
+    }
+    const photos = m.photos || {}, owners = m.ownership || {}, users = m.users || {}, forSale = m.forSale || {};
+    const worth = (uid) => (users[uid] ? users[uid].coins : 0) + Object.entries(owners).filter(([, o]) => o === uid).reduce((sum, [f]) => sum + ((photos[f] && photos[f].value) || 0), 0);
+    const ids = [...new Set([...Object.keys(users), ...Object.values(owners)])];
+    const board = ids.map(uid => ({ name: users[uid] ? users[uid].name : "Player", worth: worth(uid), cats: Object.values(owners).filter(o => o === uid).length }))
+      .sort((a, b) => b.worth - a.worth).slice(0, 10);
+
+    let listingHtml = '<div class="loading">No open listing right now.</div>';
+    if (m.listing && photos[m.listing.photo]) {
+      const p = photos[m.listing.photo];
+      listingHtml = `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo)}" alt="" /><div><strong>Cat #${p.id}</strong> (${esc(p.tier)})<br>Worth about ${Math.round(p.value).toLocaleString()} coins<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`;
+    }
+    const sales = Object.entries(forSale).filter(([f]) => photos[f]).map(([f, s]) =>
+      `<div class="history-item"><span>Cat #${photos[f].id} (${esc(photos[f].tier)})<br><span class="when">by ${esc(users[s.seller] ? users[s.seller].name : "someone")}</span></span><span class="when">${s.price.toLocaleString()} coins</span></div>`).join("");
+    const boardHtml = board.length
+      ? board.map((b, i) => `<div class="history-item"><span>${i + 1}. ${esc(b.name)}<br><span class="when">${b.cats} cat${b.cats === 1 ? "" : "s"}</span></span><span class="when">${Math.round(b.worth).toLocaleString()}</span></div>`).join("")
+      : '<div class="loading" style="padding:10px 0">Nobody has played yet.</div>';
+    const log = (m.log || []).slice(0, 12).map(l =>
+      `<div class="history-item"><span>${esc(l.text)}</span><span class="when">${new Date(l.t).toLocaleString()}</span></div>`).join("")
+      || '<div class="loading" style="padding:10px 0">No activity yet.</div>';
+    const claimed = Object.keys(owners).length, total = Object.keys(photos).length;
+
+    el.innerHTML = `
+      <div class="stat-row">
+        <div class="stat"><div class="num">${claimed}</div><div class="label">Cats owned</div></div>
+        <div class="stat"><div class="num">${Math.max(total - claimed, 0)}</div><div class="label">Cats unclaimed (seen so far)</div></div>
+        <div class="stat"><div class="num">${ids.length}</div><div class="label">Players</div></div>
+      </div>
+      <div class="market-grid">
+        <div><h3>Current listing</h3>${listingHtml}<h3 style="margin-top:22px">For sale</h3><div class="mini-list">${sales || '<div class="loading" style="padding:10px 0">Nothing listed by players.</div>'}</div></div>
+        <div><h3>Leaderboard (net worth)</h3><div class="mini-list">${boardHtml}</div></div>
+      </div>
+      <div class="market-grid" style="grid-template-columns:1fr; margin-top:24px;"><div><h3>Recent activity</h3><div class="mini-list">${log}</div></div></div>`;
+  } catch (e) {
+    el.innerHTML = '<div class="loading">Could not load the market.</div>';
+  }
+}
+document.getElementById("reloadMarketBtn").addEventListener("click", loadMarket);
 
 // ---- Add photos ----
 const MAX_SIDE = 2000;          // longest side after resizing, in pixels
@@ -825,6 +1111,8 @@ loadGallery();
 loadHistory();
 loadConfig();
 loadHourRoles();
+loadOptions();
+loadMarket();
 </script>
 
 </body>
