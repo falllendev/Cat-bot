@@ -215,6 +215,56 @@
     padding: 7px 10px;
     font-size: 0.85rem;
   }
+
+  /* ---- Add photos ---- */
+  .upload-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .upload-tiles:empty { display: none; }
+  .tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .state {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 4px 6px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+    background: rgba(43, 36, 32, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile.done .state { background: rgba(107, 122, 94, 0.92); }
+  .tile.fail .state { background: rgba(196, 98, 62, 0.95); white-space: normal; }
+  .tile.fail { outline: 2px solid var(--clay); }
+  .upload-hint {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* ---- Phones ---- */
+  @media (max-width: 640px) {
+    header { padding: 28px 16px 20px; }
+    main { padding: 16px; gap: 16px; }
+    .card { padding: 20px 16px; }
+    button { min-height: 44px; }
+    input[type=text], input[type=password], textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+    .row button { flex: 1 1 140px; }
+  }
 </style>
 </head>
 <body>
@@ -242,6 +292,20 @@
     <p class="sub">Triggers the same workflow that runs every hour.</p>
     <button class="primary" id="triggerBtn">Post a cat photo now</button>
     <div id="triggerStatus"></div>
+  </div>
+
+  <div class="card">
+    <h2>Add photos</h2>
+    <p class="sub">Pick photos from your phone or computer. They go straight into the repo and join the hourly pool right away.</p>
+    <input type="file" id="photoInput" accept="image/*" multiple hidden />
+    <div class="row">
+      <button class="ghost" id="pickPhotosBtn">Choose photos</button>
+      <button class="primary" id="uploadBtn" disabled>Upload</button>
+      <button class="ghost" id="clearPhotosBtn" hidden>Clear</button>
+    </div>
+    <div class="upload-tiles" id="uploadTiles"></div>
+    <div id="uploadStatus"></div>
+    <div class="upload-hint">Photos are resized to 2000px and re-saved as JPEG, which also removes GPS location and other hidden metadata (the repo is public). iPhone HEIC photos work too.</div>
   </div>
 
   <div class="card">
@@ -329,7 +393,11 @@ document.getElementById("saveTokenBtn").addEventListener("click", () => {
 async function loadGallery() {
   const el = document.getElementById("gallery");
   try {
-    const res = await fetch(`${API}/contents/`);
+    // Uses the saved token when there is one (much higher rate limit than anonymous),
+    // and quietly falls back to anonymous if that token is expired or wrong.
+    let res = await fetch(`${API}/contents/`, { headers: ghHeaders(true) });
+    if (res.status === 401) res = await fetch(`${API}/contents/`, { headers: ghHeaders(false) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const files = await res.json();
     const images = files.filter(f => /\.(jpe?g|png|gif)$/i.test(f.name));
     document.getElementById("gallerySub").textContent = `${images.length} photo${images.length === 1 ? "" : "s"} currently in the pool.`;
@@ -526,6 +594,231 @@ document.getElementById("triggerBtn").addEventListener("click", async () => {
   } catch (e) {
     statusEl.innerHTML = `<div class="status-msg err">Couldn't trigger: ${e.message}</div>`;
   }
+});
+
+// ---- Add photos ----
+const MAX_SIDE = 2000;          // longest side after resizing, in pixels
+const JPEG_QUALITY = 0.88;
+const MAX_GIF_BYTES = 10 * 1024 * 1024;
+
+const photoInput = document.getElementById("photoInput");
+const pickBtn = document.getElementById("pickPhotosBtn");
+const uploadBtn = document.getElementById("uploadBtn");
+const clearBtn = document.getElementById("clearPhotosBtn");
+const tilesEl = document.getElementById("uploadTiles");
+const uploadStatusEl = document.getElementById("uploadStatus");
+
+let queue = [];        // { file, tile, label, previewUrl, status: "waiting" | "done" | "fail" }
+let uploading = false;
+
+function showUploadStatus(kind, text) {
+  uploadStatusEl.innerHTML = "";
+  if (!text) return;
+  const div = document.createElement("div");
+  div.className = kind ? `status-msg ${kind}` : "loading";
+  div.textContent = text;
+  uploadStatusEl.appendChild(div);
+}
+
+function setTile(item, cls, text) {
+  item.tile.className = "tile" + (cls ? " " + cls : "");
+  item.label.textContent = text;
+}
+
+function refreshButtons() {
+  const todo = queue.filter(q => q.status !== "done").length;
+  uploadBtn.disabled = uploading || todo === 0;
+  uploadBtn.textContent = todo > 0 ? `Upload ${todo} photo${todo === 1 ? "" : "s"}` : "Upload";
+  pickBtn.disabled = uploading;
+  clearBtn.disabled = uploading;
+  clearBtn.hidden = queue.length === 0;
+}
+
+function clearQueue(onlyDone) {
+  queue = queue.filter(item => {
+    const drop = onlyDone ? item.status === "done" : true;
+    if (drop) { URL.revokeObjectURL(item.previewUrl); item.tile.remove(); }
+    return !drop;
+  });
+  refreshButtons();
+}
+
+function addFiles(fileList) {
+  clearQueue(true); // tiles from a finished batch make way for the new pick
+  const seen = new Set(queue.map(q => `${q.file.name}|${q.file.size}|${q.file.lastModified}`));
+  let skipped = 0;
+  for (const file of fileList) {
+    const key = `${file.name}|${file.size}|${file.lastModified}`;
+    const looksLikeImage = file.type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(file.name);
+    if (!looksLikeImage || seen.has(key)) { skipped++; continue; }
+    seen.add(key);
+
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.title = file.name;
+    const img = document.createElement("img");
+    img.alt = "";
+    const previewUrl = URL.createObjectURL(file);
+    img.src = previewUrl;
+    img.onerror = () => img.remove(); // e.g. HEIC on a browser that can't preview it
+    const label = document.createElement("div");
+    label.className = "state";
+    tile.append(img, label);
+    tilesEl.appendChild(tile);
+
+    const item = { file, tile, label, previewUrl, status: "waiting" };
+    setTile(item, "", "Ready");
+    queue.push(item);
+  }
+  showUploadStatus("", "");
+  if (skipped) showUploadStatus("err", `${skipped} file${skipped === 1 ? " was" : "s were"} skipped (not an image, or already picked).`);
+  refreshButtons();
+}
+
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Can't read this image (HEIC only works in Safari/phones)"));
+    };
+    img.src = url;
+  });
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1]);
+    reader.onerror = () => reject(new Error("Couldn't read the file"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+// Redraws the photo on a canvas and saves it as a fresh JPEG. That turns HEIC/PNG/WebP
+// into JPEG, fixes rotation, shrinks it, and drops all EXIF data (including GPS).
+async function prepare(file) {
+  if (file.type === "image/gif") {
+    if (file.size > MAX_GIF_BYTES) throw new Error("GIF is over 10 MB");
+    return { ext: "gif", base64: await blobToBase64(file) };
+  }
+  const img = await loadImage(file);
+  let w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h) throw new Error("Can't read this image");
+  const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+  w = Math.round(w * scale);
+  h = Math.round(h * scale);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; // PNGs with transparency would otherwise turn black
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+  canvas.width = canvas.height = 0; // frees memory, which matters on phones
+  if (!blob) throw new Error("Couldn't convert this image");
+  return { ext: "jpg", base64: await blobToBase64(blob) };
+}
+
+function newPhotoName(ext) {
+  const rand = Math.random().toString(36).slice(2, 6);
+  return `cat-${Date.now().toString(36)}-${rand}.${ext}`;
+}
+
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+// Creates one file in the repo. Retries hiccups (network, GitHub busy); gives up
+// straight away on problems retrying can't fix (bad token, no permission).
+async function putPhoto(name, base64) {
+  let lastMsg = "Upload failed";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    let res;
+    try {
+      res = await fetch(`${API}/contents/${encodeURIComponent(name)}`, {
+        method: "PUT",
+        headers: { ...ghHeaders(true), "Content-Type": "application/json" },
+        body: JSON.stringify({ message: `Add photo ${name} via dashboard`, content: base64 })
+      });
+    } catch (e) {
+      lastMsg = "Network problem";          // offline or connection dropped: worth another try
+      if (attempt < 3) await sleepMs(1500 * attempt);
+      continue;
+    }
+    if (res.ok) return;
+
+    const err = await res.json().catch(() => ({}));
+    lastMsg = err.message || res.statusText || `HTTP ${res.status}`;
+    const busy = res.status === 409 || res.status === 429 || res.status >= 500 || /rate limit/i.test(lastMsg);
+    if (!busy) {
+      const authProblem = res.status === 401 || res.status === 403 || res.status === 404;
+      const e = new Error(
+        res.status === 401 ? "Token was rejected. Paste a fresh one above."
+        : authProblem ? "Token can't write to the repo (needs Contents: Read and write)."
+        : lastMsg
+      );
+      e.stopBatch = authProblem;            // every other photo would fail the same way
+      throw e;
+    }
+    if (attempt < 3) await sleepMs(1500 * attempt);
+  }
+  throw new Error(lastMsg);
+}
+
+pickBtn.addEventListener("click", () => photoInput.click());
+photoInput.addEventListener("change", () => {
+  addFiles(Array.from(photoInput.files));
+  photoInput.value = ""; // lets you pick the same photo again later if needed
+});
+clearBtn.addEventListener("click", () => { clearQueue(false); showUploadStatus("", ""); });
+
+uploadBtn.addEventListener("click", async () => {
+  if (uploading) return;
+  if (!getToken()) {
+    showUploadStatus("err", "Save your access token above first.");
+    return;
+  }
+  uploading = true;
+  refreshButtons();
+
+  let ok = 0, failed = 0, stopped = false, stopMsg = "";
+  const todo = queue.filter(q => q.status !== "done");
+  for (let i = 0; i < todo.length; i++) {
+    const item = todo[i];
+    showUploadStatus("", `Uploading ${i + 1} of ${todo.length}... keep this page open until it finishes.`);
+    try {
+      setTile(item, "", "Resizing...");
+      const out = await prepare(item.file);
+      setTile(item, "", "Uploading...");
+      await putPhoto(newPhotoName(out.ext), out.base64);
+      item.status = "done";
+      setTile(item, "done", "Added");
+      ok++;
+    } catch (e) {
+      item.status = "fail";
+      setTile(item, "fail", e.message || "Failed");
+      failed++;
+      if (e.stopBatch) { stopped = true; stopMsg = e.message; break; }
+    }
+  }
+
+  uploading = false;
+  refreshButtons();
+  if (failed === 0) {
+    showUploadStatus("ok", `Added ${ok} photo${ok === 1 ? "" : "s"}. They can be picked in the very next hourly post.`);
+  } else if (stopped) {
+    showUploadStatus("err", `${ok > 0 ? ok + " added, then stopped" : "Stopped"}: ${stopMsg} Fix that, then press Upload again.`);
+  } else {
+    showUploadStatus("err", `${ok} added, ${failed} failed. Press Upload to retry the failed ones.`);
+  }
+  if (ok > 0) loadGallery();
+});
+
+window.addEventListener("beforeunload", e => {
+  if (uploading) { e.preventDefault(); e.returnValue = ""; }
 });
 
 loadGallery();
