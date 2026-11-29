@@ -19,7 +19,13 @@
   "acquired": {
     "IMG_0402.jpeg": "2026-11-29T21:00:23.210Z"
   },
-  "forSale": {},
+  "forSale": {
+    "IMG_0402.jpeg": {
+      "price": 2,
+      "seller": "1168525748085198848",
+      "at": "2026-11-29T21:04:25.678Z"
+    }
+  },
   "users": {
     "1168525748085198848": {
       "name": "fallen",
@@ -30,6 +36,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-29T21:04:25.678Z",
+      "text": "fallen listed Cat #2 for 2"
+    },
     {
       "t": "2026-11-29T21:00:23.210Z",
       "text": "fallen claimed Cat #2"
