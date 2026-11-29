@@ -1,13 +1,24 @@
 name: Hourly Cat Photo
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Post even if hourly posts are paused"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
 
+# If two runs ever overlap (cron retry, manual click), run them one after the other
+concurrency:
+  group: hourly-cat
+  cancel-in-progress: false
+
 jobs:
   post-cat:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,10 +27,17 @@ jobs:
       - run: node send_cat.js
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FORCE_POST: ${{ inputs.force }}
       - name: Save history
         run: |
           git config user.name "cat-bot"
-          git config user.email "cat-bot@users.noreply.github.com"
+          git config user.email "catbot-automation@falllendev.noreply.github.com"
           git add history.json stats.json
-          git commit -m "update history" || echo "nothing to commit"
-          git push
+          git commit -m "update history" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, retrying..."
+            sleep $((i * 3))
+          done
+          echo "::warning::Cat photo was posted, but history could not be saved"
