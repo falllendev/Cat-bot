@@ -1,16 +1,21 @@
 {
   "version": 1,
-  "nextId": 3,
+  "nextId": 4,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
       "tier": "Common",
-      "value": 187
+      "value": 181
     },
     "IMG_0402.jpeg": {
       "id": 2,
       "tier": "Uncommon",
-      "value": 440
+      "value": 456
+    },
+    "IMG_0235 2.JPG": {
+      "id": 3,
+      "tier": "Common",
+      "value": 228
     }
   },
   "ownership": {
@@ -23,7 +28,7 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 102,
+      "coins": 104,
       "lastDaily": "2026-11-29T21:04:07.163Z"
     },
     "1513769023894982658": {
@@ -33,7 +38,12 @@
     }
   },
   "swaps": {},
-  "listing": null,
+  "listing": {
+    "photo": "IMG_0235 2.JPG",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-11-29T22:00:13.629Z"
+  },
   "log": [
     {
       "t": "2026-11-29T21:06:38.398Z",
