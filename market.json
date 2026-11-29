@@ -1,21 +1,26 @@
 {
   "version": 1,
-  "nextId": 4,
+  "nextId": 5,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
       "tier": "Common",
-      "value": 181
+      "value": 184
     },
     "IMG_0402.jpeg": {
       "id": 2,
       "tier": "Uncommon",
-      "value": 456
+      "value": 453
     },
     "IMG_0235 2.JPG": {
       "id": 3,
       "tier": "Common",
-      "value": 228
+      "value": 232
+    },
+    "IMG_3978.jpeg": {
+      "id": 4,
+      "tier": "Common",
+      "value": 245
     }
   },
   "ownership": {
@@ -30,7 +35,7 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 104,
+      "coins": 106,
       "lastDaily": "2026-11-29T21:04:07.163Z"
     },
     "1513769023894982658": {
@@ -40,12 +45,17 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 500,
+      "coins": 501,
       "lastDaily": null
     }
   },
   "swaps": {},
-  "listing": null,
+  "listing": {
+    "photo": "IMG_3978.jpeg",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-11-29T23:00:14.442Z"
+  },
   "log": [
     {
       "t": "2026-11-29T22:00:23.688Z",
