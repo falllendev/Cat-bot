@@ -14,33 +14,31 @@
     }
   },
   "ownership": {
-    "IMG_0402.jpeg": "1513769023894982658"
+    "IMG_0402.jpeg": "1168525748085198848"
   },
   "acquired": {
-    "IMG_0402.jpeg": "2026-11-29T21:05:47.726Z"
+    "IMG_0402.jpeg": "2026-11-29T21:06:38.398Z"
   },
-  "forSale": {
-    "IMG_0402.jpeg": {
-      "price": 500,
-      "seller": "1513769023894982658",
-      "at": "2026-11-29T21:06:29.611Z"
-    }
-  },
+  "forSale": {},
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 602,
+      "coins": 102,
       "lastDaily": "2026-11-29T21:04:07.163Z"
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 498,
+      "coins": 998,
       "lastDaily": null
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-29T21:06:38.398Z",
+      "text": "fallen bought Cat #2 from sunday for 500"
+    },
     {
       "t": "2026-11-29T21:06:29.611Z",
       "text": "sunday listed Cat #2 for 500"
