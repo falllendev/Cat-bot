@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "nextId": 2,
+  "nextId": 3,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
       "tier": "Common",
-      "value": 180
+      "value": 187
+    },
+    "IMG_0402.jpeg": {
+      "id": 2,
+      "tier": "Uncommon",
+      "value": 440
     }
   },
   "ownership": {},
@@ -14,10 +19,10 @@
   "users": {},
   "swaps": {},
   "listing": {
-    "photo": "IMG_7199.jpeg",
-    "messageId": "1576704228490223737",
+    "photo": "IMG_0402.jpeg",
+    "messageId": null,
     "channelId": "1539772559975915580",
-    "postedAt": "2026-11-29T20:59:40.867Z"
+    "postedAt": "2026-11-29T21:00:12.099Z"
   },
   "log": []
 }
