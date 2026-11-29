@@ -19,10 +19,12 @@
     }
   },
   "ownership": {
-    "IMG_0402.jpeg": "1168525748085198848"
+    "IMG_0402.jpeg": "1168525748085198848",
+    "IMG_0235 2.JPG": "1240469379414622300"
   },
   "acquired": {
-    "IMG_0402.jpeg": "2026-11-29T21:06:38.398Z"
+    "IMG_0402.jpeg": "2026-11-29T21:06:38.398Z",
+    "IMG_0235 2.JPG": "2026-11-29T22:00:23.688Z"
   },
   "forSale": {},
   "users": {
@@ -35,16 +37,20 @@
       "name": "sunday",
       "coins": 1098,
       "lastDaily": "2026-11-29T21:06:48.983Z"
+    },
+    "1240469379414622300": {
+      "name": "BigMexicanWomen",
+      "coins": 500,
+      "lastDaily": null
     }
   },
   "swaps": {},
-  "listing": {
-    "photo": "IMG_0235 2.JPG",
-    "messageId": "1576719465314525184",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-11-29T22:00:13.629Z"
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-11-29T22:00:23.688Z",
+      "text": "BigMexicanWomen claimed Cat #3"
+    },
     {
       "t": "2026-11-29T21:06:38.398Z",
       "text": "fallen bought Cat #2 from sunday for 500"
