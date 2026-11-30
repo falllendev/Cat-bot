@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 26,
+  "nextId": 27,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
@@ -126,6 +126,11 @@
       "id": 25,
       "tier": "Golden",
       "value": 4714
+    },
+    "IMG_0839.jpeg": {
+      "id": 26,
+      "tier": "Common",
+      "value": 229
     }
   },
   "ownership": {
@@ -321,8 +326,19 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "IMG_0839.jpeg",
+      "messageId": null,
+      "channelId": "1539772559975915580",
+      "at": "2026-11-30T22:36:47.431Z"
+    }
+  ],
   "adminLog": [
+    {
+      "t": "2026-11-30T22:36:47.459Z",
+      "text": "Spawned Cat #26 (Common, 229 coins)"
+    },
     {
       "t": "2026-11-30T20:41:29.101Z",
       "text": "Spawned Cat #21 (Common, 166 coins)"
