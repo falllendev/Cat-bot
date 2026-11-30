@@ -120,7 +120,8 @@
     "IMG_0057.jpeg": "1240469379414622300",
     "cat-mx1ajf94-8sf8.jpg": "1240469379414622300",
     "cat-mx1as1zm-9uai.jpg": "1168525748085198848",
-    "IMG_2618.jpeg": "1198622705671487538"
+    "IMG_2618.jpeg": "1198622705671487538",
+    "IMG_3978.jpeg": "1439776289795080233"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:57:33.294Z",
@@ -134,7 +135,8 @@
     "IMG_0057.jpeg": "2026-11-30T10:00:18.861Z",
     "cat-mx1ajf94-8sf8.jpg": "2026-11-30T11:03:51.831Z",
     "cat-mx1as1zm-9uai.jpg": "2026-11-30T12:47:12.667Z",
-    "IMG_2618.jpeg": "2026-11-30T13:01:00.577Z"
+    "IMG_2618.jpeg": "2026-11-30T13:01:00.577Z",
+    "IMG_3978.jpeg": "2026-11-30T15:52:18.486Z"
   },
   "forSale": {},
   "users": {
@@ -162,16 +164,20 @@
       "name": "turquoiseismeee",
       "coins": 510,
       "lastDaily": null
+    },
+    "1439776289795080233": {
+      "name": "Larped_fallen",
+      "coins": 500,
+      "lastDaily": null
     }
   },
   "swaps": {},
-  "listing": {
-    "photo": "IMG_3978.jpeg",
-    "messageId": "1576976160166781199",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-11-30T15:00:14.277Z"
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T15:52:18.486Z",
+      "text": "Larped_fallen claimed Cat #4"
+    },
     {
       "t": "2026-11-30T13:01:00.577Z",
       "text": "I_LikePenguins bought Cat #6 from fallen for 1"
