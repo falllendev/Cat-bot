@@ -49,6 +49,7 @@
     margin: 0 auto;
     padding: 32px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* a wide child can never push the page wider than the screen */
     gap: 28px;
   }
   .card {
@@ -78,7 +79,7 @@
     display: block;
     margin-bottom: 4px;
   }
-  input[type=text], input[type=password], textarea {
+  input[type=text], input[type=password], input[type=number], select, textarea {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     width: 100%;
     padding: 10px 12px;
@@ -289,13 +290,42 @@
   .mini-list .history-item { gap: 12px; }
   .mini-list .history-item span:first-child { overflow-wrap: anywhere; }
 
+
+  /* ---- Market admin ---- */
+  button.danger { background: transparent; border: 1px solid var(--clay); color: var(--clay); }
+  button.danger:hover { background: #F7E7E2; }
+  #adminBody[hidden] { display: none; }
+  .admin-section, .admin-player { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; background: var(--paper); }
+  .admin-section > summary, .admin-player > summary {
+    list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 600; font-size: 0.95rem;
+  }
+  .admin-section > summary::-webkit-details-marker, .admin-player > summary::-webkit-details-marker { display: none; }
+  .admin-section > summary::after, .admin-player > summary::after { content: "+"; color: var(--muted); font-weight: 400; margin-left: auto; }
+  .admin-section[open] > summary::after, .admin-player[open] > summary::after { content: "–"; }
+  .admin-section > summary .hint, .admin-player > summary .pl-meta { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+  .admin-player { margin: 0 0 8px; background: var(--cream); }
+  .admin-inner { padding: 4px 16px 16px; border-top: 1px solid var(--line); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .admin-inner .field { margin: 14px 0 0; }
+  .admin-inner .row > input[type=number] { flex: 1 1 110px; min-width: 0; width: auto; }
+  .admin-inner .row > select { flex: 1 1 180px; min-width: 0; width: auto; max-width: 100%; }
+  .admin-inner .row > button { flex: 0 1 auto; }
+  .cat-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+  .cat-line:last-child { border-bottom: 0; }
+  .cat-line button { padding: 7px 12px; font-size: 0.8rem; }
+  .set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 16px; margin-top: 12px; }
+  .set-grid .when { font-size: 0.75rem; color: var(--muted); }
+  .spawn-preview { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; margin-top: 12px; }
+  .spawn-preview[hidden] { display: none; }
+  .admin-log { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--line); margin-top: 12px; font-size: 0.85rem; }
+
   /* ---- Phones ---- */
   @media (max-width: 640px) {
     header { padding: 28px 16px 20px; }
     main { padding: 16px; gap: 16px; }
     .card { padding: 20px 16px; }
     button { min-height: 44px; }
-    input[type=text], input[type=password], textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+    input[type=text], input[type=password], input[type=number], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
     .row button { flex: 1 1 140px; }
   }
 </style>
@@ -408,6 +438,22 @@
     <p class="sub">Live from <code>market.json</code>. Players trade with slash commands in Discord.</p>
     <div id="marketBody"><div class="loading">Loading market...</div></div>
     <button class="ghost" id="reloadMarketBtn" style="margin-top:16px;">Refresh market</button>
+  </div>
+
+
+  <div class="card" id="adminCard">
+    <h2>Market admin</h2>
+    <p class="sub">Give or take coins and cats, spawn cats, change the economy, pause the market. Needs your <code>ADMIN_KEY</code> from Vercel. It's stored only in this browser and sent only to your own Vercel app.</p>
+    <div class="field">
+      <label for="adminKey">Admin key</label>
+      <input type="password" id="adminKey" autocomplete="off" placeholder="the ADMIN_KEY you made for Vercel" />
+    </div>
+    <div class="row">
+      <button class="primary" id="adminUnlockBtn">Unlock admin panel</button>
+      <button class="ghost" id="adminForgetBtn">Forget key</button>
+    </div>
+    <div id="adminStatus"></div>
+    <div id="adminBody" hidden style="margin-top:20px;"></div>
   </div>
 
   <div class="card">
@@ -1106,6 +1152,267 @@ uploadBtn.addEventListener("click", async () => {
 window.addEventListener("beforeunload", e => {
   if (uploading) { e.preventDefault(); e.returnValue = ""; }
 });
+
+
+// ---- Market admin ----
+const ADMIN_API = "https://cat-bot-commands.vercel.app/api/admin";
+const adminBody = document.getElementById("adminBody");
+let adminState = null;
+
+function getAdminKey() { try { return localStorage.getItem("catbot_admin_key") || ""; } catch (e) { return ""; } }
+function setAdminKey(v) { try { if (v) localStorage.setItem("catbot_admin_key", v); else localStorage.removeItem("catbot_admin_key"); } catch (e) { /* storage blocked */ } }
+const fmt = n => Math.round(Number(n) || 0).toLocaleString("en-US");
+function setStatusIn(el, kind, text) { if (el) el.innerHTML = text ? `<div class="status-msg ${kind}">${esc(text)}</div>` : ""; }
+
+async function adminCall(payload) {
+  const key = getAdminKey();
+  if (!key) throw new Error("Type your admin key in the box above first.");
+  let res;
+  try {
+    res = await fetch(ADMIN_API, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify(payload) });
+  } catch (e) {
+    throw new Error("Couldn't reach the admin service. Check that api/admin.js is in your cat-bot-commands repo and Vercel finished deploying.");
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* not JSON */ }
+  if (res.status === 401) throw new Error("That key doesn't match ADMIN_KEY in Vercel.");
+  if (res.status === 404 && !data) throw new Error("The admin service isn't there yet (404). Add api/admin.js, then wait for Vercel to deploy.");
+  if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `The admin service answered with an error (${res.status}).`);
+  return data;
+}
+
+function optionHtml(value, text) { return `<option value="${esc(value)}">${esc(text)}</option>`; }
+
+function renderAdmin(st, doneScope, doneMsg) {
+  const prevOpen = new Set([...adminBody.querySelectorAll("details[open]")].map(d => d.dataset.key));
+  const firstTime = adminBody.children.length === 0;
+  adminState = st;
+  const nameOf = Object.fromEntries(st.players.map(p => [p.id, p.name]));
+  const catByFile = Object.fromEntries(st.cats.map(c => [c.file, c]));
+
+  // players
+  const players = st.players.map(p => {
+    const mine = p.cats.length
+      ? p.cats.map(c => `<div class="cat-line"><span>#${c.id} ${esc(c.tier)} · ${fmt(c.value)} coins · +${fmt(c.income)}/h${c.forSale ? " · for sale " + fmt(c.forSale) : ""}</span><button class="danger" data-act="take" data-num="${c.id}" data-uid="${esc(p.id)}">Take</button></div>`).join("")
+      : '<div class="loading" style="padding:6px 0">No cats yet.</div>';
+    const unowned = st.cats.filter(c => !c.owner);
+    const others = st.cats.filter(c => c.owner && c.owner !== p.id);
+    let give = '<option value="">Choose a cat...</option>';
+    if (unowned.length) give += `<optgroup label="Unclaimed cats">${unowned.map(c => optionHtml("n:" + c.id, `#${c.id} ${c.tier} · ${fmt(c.value)} coins`)).join("")}</optgroup>`;
+    if (others.length) give += `<optgroup label="Someone else's (moves it here)">${others.map(c => optionHtml("n:" + c.id, `#${c.id} ${c.tier} · ${nameOf[c.owner] || "someone"}`)).join("")}</optgroup>`;
+    if (st.unlisted.length) give += `<optgroup label="Photos not in the market yet">${st.unlisted.map(f => optionHtml("f:" + f, f)).join("")}</optgroup>`;
+    return `
+    <details class="admin-player" data-key="p:${esc(p.id)}">
+      <summary><span class="pl-name">${esc(p.name)}</span><span class="pl-meta">${fmt(p.coins)} coins · ${p.cats.length}/${p.cap} cats · +${fmt(p.income)}/h</span></summary>
+      <div class="admin-inner" data-scope="p:${esc(p.id)}">
+        <div class="field"><label>Coins</label>
+          <div class="row"><input type="number" min="0" step="1" inputmode="numeric" placeholder="amount" data-in="coins" />
+            <button class="ghost" data-act="coins" data-mode="add" data-uid="${esc(p.id)}">Add</button>
+            <button class="ghost" data-act="coins" data-mode="remove" data-uid="${esc(p.id)}">Remove</button>
+            <button class="ghost" data-act="coins" data-mode="set" data-uid="${esc(p.id)}">Set to</button></div></div>
+        <div class="field"><label>Extra cat slots bought (they can hold ${p.cap} cats)</label>
+          <div class="row"><input type="number" min="0" step="1" inputmode="numeric" value="${p.extraSlots}" data-in="slots" />
+            <button class="ghost" data-act="slots" data-uid="${esc(p.id)}">Set slots</button></div></div>
+        <div class="field"><label>Their cats</label>${mine}</div>
+        <div class="field"><label>Give a cat</label>
+          <div class="row"><select data-in="give">${give}</select><button class="ghost" data-act="give" data-uid="${esc(p.id)}">Give</button></div></div>
+        <div class="field"><button class="danger" data-act="resetPlayer" data-uid="${esc(p.id)}">Reset this player</button></div>
+        <div data-status></div>
+      </div>
+    </details>`;
+  }).join("") || '<div class="loading" style="padding:6px 0">Nobody has played yet. Add someone by Discord ID below.</div>';
+
+  // spawn
+  const ownedFiles = new Set(st.cats.filter(c => c.owner).map(c => c.file));
+  const spawnable = st.images.filter(f => !ownedFiles.has(f) && !(st.listing && st.listing.photo === f));
+  const spawnPhotos = optionHtml("", "A random unclaimed cat") + spawnable.map(f => optionHtml(f, catByFile[f] ? `#${catByFile[f].id} ${catByFile[f].tier} · ${f}` : f)).join("");
+  const spawnTiers = optionHtml("", "Random rarity (or keep its rarity)") + st.tiers.map(t => optionHtml(t, t)).join("");
+
+  // settings
+  const setRows = Object.entries(st.tunable).map(([k, lim]) =>
+    `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
+  const tierRows = st.tiers.map(t =>
+    `<div><label for="tier-${t}">${esc(t)} cats earn x</label><input type="number" id="tier-${t}" data-tier="${esc(t)}" min="0" max="20" step="any" inputmode="decimal" value="${st.settings.TIER_INCOME[t]}" /><div class="when">default x${st.defaults.TIER_INCOME[t]}</div></div>`).join("");
+
+  const log = st.adminLog.length
+    ? st.adminLog.map(l => `<div class="history-item"><span>${esc(l.text)}</span><span class="when">${new Date(l.t).toLocaleString()}</span></div>`).join("")
+    : '<div class="loading" style="padding:10px 0">Nothing yet.</div>';
+
+  adminBody.innerHTML = `
+    <div class="stat-row">
+      <div class="stat"><div class="num">${st.players.length}</div><div class="label">Players</div></div>
+      <div class="stat"><div class="num">${st.cats.filter(c => c.owner).length}</div><div class="label">Cats owned</div></div>
+      <div class="stat"><div class="num">${st.paused ? "Paused" : "Live"}</div><div class="label">Market</div></div>
+    </div>
+
+    <details class="admin-section" data-key="players"><summary>Players <span class="hint">coins, cats, slots</span></summary>
+      <div class="admin-inner">
+        ${players}
+        <div class="field" data-scope="add" style="margin-top:18px"><label>Add a player by Discord ID (Discord, then Settings, then Advanced, then Developer Mode, then right-click them, then Copy User ID)</label>
+          <div class="row"><input type="text" inputmode="numeric" placeholder="18-digit Discord ID" data-in="newId" /><button class="ghost" data-act="addPlayer">Add player</button></div>
+          <div data-status></div></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="spawn"><summary>Spawn a cat <span class="hint">post a special drop now</span></summary>
+      <div class="admin-inner" data-scope="spawn">
+        <div class="field"><label for="spawnFile">Photo</label><select id="spawnFile" data-in="spawnFile">${spawnPhotos}</select></div>
+        <img class="spawn-preview" id="spawnPreview" alt="" hidden />
+        <div class="field"><label for="spawnTier">Rarity</label><select id="spawnTier" data-in="spawnTier">${spawnTiers}</select></div>
+        <div class="field"><label for="spawnValue">Value in coins (optional)</label><input type="number" id="spawnValue" min="1" step="1" inputmode="numeric" placeholder="leave empty to roll one" data-in="spawnValue" /></div>
+        <div class="field"><button class="primary" data-act="spawn">Spawn in #cat-market</button></div>
+        <div class="token-note">It stays claimable until someone takes it or a later hourly tick closes it (at least ${"30"} minutes).</div>
+        <div data-status></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="settings"><summary>Economy <span class="hint">income, slots, prices</span></summary>
+      <div class="admin-inner" data-scope="settings">
+        <div class="set-grid">${setRows}</div>
+        <div class="set-grid" style="margin-top:20px">${tierRows}</div>
+        <div class="row" style="margin-top:18px"><button class="primary" data-act="saveSettings">Save settings</button><button class="danger" data-act="resetSettings">Back to defaults</button></div>
+        <div class="token-note">Income per hour = a cat's value x the income share x its rarity number. Changes apply from the next action or hourly tick.</div>
+        <div data-status></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="controls"><summary>Market controls <span class="hint">pause, announce</span></summary>
+      <div class="admin-inner" data-scope="controls">
+        <div class="pause-row" style="border-top:0;margin-top:14px;padding-top:0">
+          <div class="pause-state">${st.paused ? "⏸️ The market is paused. No new cats, income or trades." : "▶️ The market is running."}</div>
+          <button class="ghost" data-act="pause" data-paused="${st.paused ? "false" : "true"}">${st.paused ? "Resume market" : "Pause market"}</button>
+        </div>
+        <div class="field"><label for="announceText">Announcement for #cat-market</label><textarea id="announceText" maxlength="1500" data-in="announce" placeholder="Double income this weekend!"></textarea></div>
+        <button class="ghost" data-act="announce">Post announcement</button>
+        <div data-status></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="log"><summary>Admin log <span class="hint">your last changes</span></summary>
+      <div class="admin-inner"><div class="admin-log">${log}</div></div>
+    </details>`;
+
+  const open = firstTime ? new Set(["players"]) : prevOpen;
+  adminBody.querySelectorAll("details").forEach(d => { if (open.has(d.dataset.key)) d.open = true; });
+  adminBody.hidden = false;
+  if (doneScope && doneMsg) {
+    const box = [...adminBody.querySelectorAll("[data-scope]")].find(x => x.dataset.scope === doneScope);
+    setStatusIn(box && box.querySelector("[data-status]"), "ok", doneMsg);
+  }
+}
+
+async function adminUnlock(fromClick) {
+  const status = document.getElementById("adminStatus");
+  const btn = document.getElementById("adminUnlockBtn");
+  btn.disabled = true;
+  setStatusIn(status, "ok", "Checking...");
+  try {
+    const data = await adminCall({ action: "state" });
+    setStatusIn(status, "ok", "Unlocked.");
+    renderAdmin(data.state);
+  } catch (e) {
+    adminBody.hidden = true; adminBody.innerHTML = "";
+    setStatusIn(status, "err", e.message);
+  } finally { btn.disabled = false; }
+}
+
+document.getElementById("adminKey").value = getAdminKey();
+document.getElementById("adminUnlockBtn").addEventListener("click", () => {
+  const val = document.getElementById("adminKey").value.trim();
+  if (!val) { setStatusIn(document.getElementById("adminStatus"), "err", "Type your admin key first."); return; }
+  setAdminKey(val);
+  adminUnlock(true);
+});
+document.getElementById("adminForgetBtn").addEventListener("click", () => {
+  setAdminKey(""); document.getElementById("adminKey").value = "";
+  adminBody.hidden = true; adminBody.innerHTML = ""; adminState = null;
+  setStatusIn(document.getElementById("adminStatus"), "ok", "Key forgotten. Nothing is stored in this browser now.");
+});
+
+adminBody.addEventListener("change", e => {
+  if (e.target.id !== "spawnFile") return;
+  const img = document.getElementById("spawnPreview");
+  if (e.target.value) { img.src = `${RAW}/${encodeURIComponent(e.target.value)}`; img.hidden = false; } else { img.hidden = true; }
+});
+
+adminBody.addEventListener("click", async e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn || btn.disabled) return;
+  const scopeEl = btn.closest("[data-scope]");
+  const scope = scopeEl.dataset.scope;
+  const status = scopeEl.querySelector("[data-status]");
+  const input = name => scopeEl.querySelector(`[data-in="${name}"]`);
+  const act = btn.dataset.act;
+  const uid = btn.dataset.uid;
+  const bad = text => setStatusIn(status, "err", text);
+  const player = adminState && adminState.players.find(p => p.id === uid);
+  const who = player ? player.name : "this player";
+  let payload, quietOk = false;
+
+  if (act === "coins") {
+    const raw = input("coins").value.trim();
+    if (raw === "" || !/^\d+$/.test(raw)) return bad("Type a whole number of coins first.");
+    payload = { action: "coins", userId: uid, mode: btn.dataset.mode, amount: Number(raw) };
+  } else if (act === "slots") {
+    const raw = input("slots").value.trim();
+    if (!/^\d+$/.test(raw)) return bad("Type a whole number of slots (0 or more).");
+    payload = { action: "slots", userId: uid, extra: Number(raw) };
+  } else if (act === "give") {
+    const v = input("give").value;
+    if (!v) return bad("Choose a cat to give first.");
+    payload = { action: "giveCat", userId: uid };
+    if (v.startsWith("n:")) payload.num = Number(v.slice(2)); else payload.file = v.slice(2);
+  } else if (act === "take") {
+    if (!confirm(`Take Cat #${btn.dataset.num} from ${who}? It goes back to the pool.`)) return;
+    payload = { action: "takeCat", num: Number(btn.dataset.num) };
+  } else if (act === "resetPlayer") {
+    if (!confirm(`Reset ${who}? Their cats go back to the pool and their coins go back to the starting amount.`)) return;
+    payload = { action: "resetPlayer", userId: uid };
+  } else if (act === "addPlayer") {
+    const id = input("newId").value.trim();
+    if (!/^\d{15,25}$/.test(id)) return bad("A Discord ID is 17 to 20 digits.");
+    payload = { action: "coins", userId: id, mode: "add", amount: 0 };
+  } else if (act === "spawn") {
+    payload = { action: "spawn", file: input("spawnFile").value || undefined, tier: input("spawnTier").value || undefined };
+    const v = input("spawnValue").value.trim();
+    if (v !== "") { if (!/^\d+$/.test(v)) return bad("Value must be a whole number."); payload.value = Number(v); }
+  } else if (act === "saveSettings") {
+    const values = { TIER_INCOME: {} };
+    for (const el of scopeEl.querySelectorAll("[data-set]")) {
+      if (el.value.trim() === "") return bad("Fill in every box, or press Back to defaults.");
+      values[el.dataset.set] = Number(el.value);
+    }
+    for (const el of scopeEl.querySelectorAll("[data-tier]")) {
+      if (el.value.trim() === "") return bad("Fill in every box, or press Back to defaults.");
+      values.TIER_INCOME[el.dataset.tier] = Number(el.value);
+    }
+    payload = { action: "settings", values };
+  } else if (act === "resetSettings") {
+    if (!confirm("Put every economy number back to its default?")) return;
+    payload = { action: "resetSettings" };
+  } else if (act === "pause") {
+    payload = { action: "pause", paused: btn.dataset.paused === "true" };
+  } else if (act === "announce") {
+    const text = input("announce").value.trim();
+    if (!text) return bad("Type the announcement first.");
+    payload = { action: "announce", text };
+    quietOk = true;
+  } else return;
+
+  btn.disabled = true;
+  setStatusIn(status, "ok", "Working...");
+  try {
+    const data = await adminCall(payload);
+    if (data.state) renderAdmin(data.state, scope, data.message);
+    else setStatusIn(status, "ok", data.message);
+  } catch (err) {
+    setStatusIn(status, "err", err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+if (getAdminKey()) adminUnlock(false);
 
 loadGallery();
 loadHistory();
