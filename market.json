@@ -74,7 +74,8 @@
     "IMG_0862.jpeg": "1198622705671487538",
     "IMG_0905.jpeg": "1240469379414622300",
     "IMG_0401.jpeg": "1168525748085198848",
-    "IMG_0208.jpeg": "1240469379414622300"
+    "IMG_0208.jpeg": "1240469379414622300",
+    "IMG_0960.jpeg": "1364738258881220712"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:57:33.294Z",
@@ -82,7 +83,8 @@
     "IMG_0862.jpeg": "2026-11-30T01:54:10.207Z",
     "IMG_0905.jpeg": "2026-11-30T02:00:15.674Z",
     "IMG_0401.jpeg": "2026-11-30T03:00:36.001Z",
-    "IMG_0208.jpeg": "2026-11-30T04:00:16.672Z"
+    "IMG_0208.jpeg": "2026-11-30T04:00:16.672Z",
+    "IMG_0960.jpeg": "2026-11-30T05:33:05.528Z"
   },
   "forSale": {},
   "users": {
@@ -105,16 +107,20 @@
       "name": "I_LikePenguins",
       "coins": 542,
       "lastDaily": null
+    },
+    "1364738258881220712": {
+      "name": "turquoiseismeee",
+      "coins": 500,
+      "lastDaily": null
     }
   },
   "swaps": {},
-  "listing": {
-    "photo": "IMG_0960.jpeg",
-    "messageId": "1576825160961626213",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-11-30T05:00:13.364Z"
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T05:33:05.528Z",
+      "text": "turquoiseismeee claimed Cat #13"
+    },
     {
       "t": "2026-11-30T04:00:16.672Z",
       "text": "BigMexicanWomen claimed Cat #12"
