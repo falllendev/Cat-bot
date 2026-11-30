@@ -38,8 +38,12 @@
       "value": 304
     }
   },
-  "ownership": {},
-  "acquired": {},
+  "ownership": {
+    "cat-mx2g40xu-lno7.jpg": "1240469379414622300"
+  },
+  "acquired": {
+    "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:50:23.095Z"
+  },
   "forSale": {},
   "users": {
     "1168525748085198848": {
@@ -61,6 +65,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T01:50:23.095Z",
+      "text": "BigMexicanWomen claimed Cat #7"
+    },
     {
       "t": "2026-11-30T01:06:34.011Z",
       "text": "fallen claimed Cat #6"
@@ -92,14 +100,7 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [
-    {
-      "photo": "cat-mx2g40xu-lno7.jpg",
-      "messageId": "1576777360856846407",
-      "channelId": "1539772559975915580",
-      "at": "2026-11-30T01:50:16.936Z"
-    }
-  ],
+  "drops": [],
   "adminLog": [
     {
       "t": "2026-11-30T01:50:16.961Z",
