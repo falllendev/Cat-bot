@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 25,
+  "nextId": 26,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
@@ -121,6 +121,11 @@
       "id": 24,
       "tier": "Common",
       "value": 236
+    },
+    "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": {
+      "id": 25,
+      "tier": "Golden",
+      "value": 4714
     }
   },
   "ownership": {
@@ -296,8 +301,19 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg",
+      "messageId": null,
+      "channelId": "1539772559975915580",
+      "at": "2026-11-30T20:40:09.916Z"
+    }
+  ],
   "adminLog": [
+    {
+      "t": "2026-11-30T20:40:09.944Z",
+      "text": "Spawned Cat #25 (Golden, 4,714 coins)"
+    },
     {
       "t": "2026-11-30T01:54:06.805Z",
       "text": "Spawned Cat #9 (Legendary, 1,000 coins)"
