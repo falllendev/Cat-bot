@@ -52,8 +52,8 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 1098,
-      "lastDaily": "2026-11-29T21:06:48.983Z"
+      "coins": 500,
+      "lastDaily": null
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
@@ -91,6 +91,15 @@
     {
       "t": "2026-11-29T21:00:23.210Z",
       "text": "fallen claimed Cat #2"
+    }
+  ],
+  "settings": {},
+  "paused": false,
+  "drops": [],
+  "adminLog": [
+    {
+      "t": "2026-11-30T01:41:51.488Z",
+      "text": "Reset sunday (0 cats returned)"
     }
   ]
 }
