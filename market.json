@@ -1,116 +1,121 @@
 {
   "version": 1,
-  "nextId": 23,
+  "nextId": 24,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
       "tier": "Common",
-      "value": 190
+      "value": 185
     },
     "IMG_0402.jpeg": {
       "id": 2,
       "tier": "Uncommon",
-      "value": 525
+      "value": 514
     },
     "IMG_0235 2.JPG": {
       "id": 3,
       "tier": "Common",
-      "value": 204
+      "value": 210
     },
     "IMG_3978.jpeg": {
       "id": 4,
       "tier": "Common",
-      "value": 233
+      "value": 223
     },
     "IMG_0821.jpeg": {
       "id": 5,
       "tier": "Common",
-      "value": 176
+      "value": 181
     },
     "IMG_2618.jpeg": {
       "id": 6,
       "tier": "Common",
-      "value": 150
+      "value": 154
     },
     "cat-mx2g40xu-lno7.jpg": {
       "id": 7,
       "tier": "Common",
-      "value": 305
+      "value": 311
     },
     "IMG_0192.jpeg": {
       "id": 8,
       "tier": "Uncommon",
-      "value": 430
+      "value": 416
     },
     "IMG_0862.jpeg": {
       "id": 9,
       "tier": "Legendary",
-      "value": 1050
+      "value": 1002
     },
     "IMG_0905.jpeg": {
       "id": 10,
       "tier": "Legendary",
-      "value": 2851
+      "value": 2807
     },
     "IMG_0401.jpeg": {
       "id": 11,
       "tier": "Uncommon",
-      "value": 575
+      "value": 557
     },
     "IMG_0208.jpeg": {
       "id": 12,
       "tier": "Rare",
-      "value": 953
+      "value": 935
     },
     "IMG_0960.jpeg": {
       "id": 13,
       "tier": "Common",
-      "value": 165
+      "value": 163
     },
     "IMG_0407.jpeg": {
       "id": 14,
       "tier": "Common",
-      "value": 272
+      "value": 266
     },
     "cat-mx1ajlz0-hl4h.jpg": {
       "id": 15,
       "tier": "Uncommon",
-      "value": 463
+      "value": 440
     },
     "IMG_0856.JPG": {
       "id": 16,
       "tier": "Common",
-      "value": 321
+      "value": 324
     },
     "cat-mx1ajjas-kd0f.jpg": {
       "id": 17,
       "tier": "Uncommon",
-      "value": 594
+      "value": 622
     },
     "IMG_0057.jpeg": {
       "id": 18,
       "tier": "Common",
-      "value": 280
+      "value": 285
     },
     "cat-mx1ajf94-8sf8.jpg": {
       "id": 19,
       "tier": "Common",
-      "value": 284
+      "value": 294
     },
     "cat-mx1as1zm-9uai.jpg": {
       "id": 20,
       "tier": "Common",
-      "value": 327
+      "value": 341
     },
     "cat-mx1ajoiu-j6z1.jpg": {
       "id": 21,
       "tier": "Common",
-      "value": 172
+      "value": 174
     },
     "IMG_0368.jpeg": {
       "id": 22,
       "tier": "Uncommon",
-      "value": 400
+      "value": 418
+    },
+    "cat-mx1ajqvf-3767.jpg": {
+      "id": 23,
+      "tier": "Uncommon",
+      "value": 539
     }
   },
   "ownership": {
@@ -147,7 +152,7 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 591,
+      "coins": 598,
       "lastDaily": null
     },
     "1513769023894982658": {
@@ -157,31 +162,31 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1107,
+      "coins": 1151,
       "lastDaily": null
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 689,
+      "coins": 700,
       "lastDaily": null
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 513,
+      "coins": 514,
       "lastDaily": null
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 503,
+      "coins": 504,
       "lastDaily": null
     }
   },
   "swaps": {},
   "listing": {
-    "photo": "IMG_0856.JPG",
-    "messageId": "1577021457869840405",
+    "photo": "cat-mx1ajqvf-3767.jpg",
+    "messageId": null,
     "channelId": "1539772559975915580",
-    "postedAt": "2026-11-30T18:00:14.112Z"
+    "postedAt": "2026-11-30T19:00:15.626Z"
   },
   "log": [
     {
