@@ -150,7 +150,8 @@
     "cat-mx1ajqvf-3767.jpg": "1364738258881220712",
     "IMG_4314.jpeg": "1513769023894982658",
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": "1198622705671487538",
-    "cat-mx1ajoiu-j6z1.jpg": "1168525748085198848"
+    "cat-mx1ajoiu-j6z1.jpg": "1168525748085198848",
+    "IMG_0839.jpeg": "1240469379414622300"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:57:33.294Z",
@@ -169,7 +170,8 @@
     "cat-mx1ajqvf-3767.jpg": "2026-11-30T19:01:33.354Z",
     "IMG_4314.jpeg": "2026-11-30T20:00:43.124Z",
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": "2026-11-30T20:40:12.665Z",
-    "cat-mx1ajoiu-j6z1.jpg": "2026-11-30T20:44:00.093Z"
+    "cat-mx1ajoiu-j6z1.jpg": "2026-11-30T20:44:00.093Z",
+    "IMG_0839.jpeg": "2026-11-30T22:40:00.669Z"
   },
   "forSale": {},
   "users": {
@@ -207,6 +209,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T22:40:00.669Z",
+      "text": "BigMexicanWomen claimed Cat #26"
+    },
     {
       "t": "2026-11-30T20:44:00.093Z",
       "text": "fallen bought Cat #21 from I_LikePenguins for 177"
@@ -326,14 +332,7 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [
-    {
-      "photo": "IMG_0839.jpeg",
-      "messageId": "1577091055650873488",
-      "channelId": "1539772559975915580",
-      "at": "2026-11-30T22:36:47.431Z"
-    }
-  ],
+  "drops": [],
   "adminLog": [
     {
       "t": "2026-11-30T22:36:47.459Z",
