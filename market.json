@@ -131,7 +131,13 @@
     "cat-mx1as1zm-9uai.jpg": "2026-11-30T12:47:12.667Z",
     "IMG_2618.jpeg": "2026-11-30T13:00:18.001Z"
   },
-  "forSale": {},
+  "forSale": {
+    "IMG_2618.jpeg": {
+      "price": 1,
+      "seller": "1168525748085198848",
+      "at": "2026-11-30T13:00:49.006Z"
+    }
+  },
   "users": {
     "1168525748085198848": {
       "name": "fallen",
@@ -162,6 +168,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T13:00:49.006Z",
+      "text": "fallen listed Cat #6 for 1"
+    },
     {
       "t": "2026-11-30T13:00:18.001Z",
       "text": "fallen claimed Cat #6"
