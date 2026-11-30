@@ -50,11 +50,13 @@
   },
   "ownership": {
     "cat-mx2g40xu-lno7.jpg": "1240469379414622300",
-    "IMG_0192.jpeg": "1168525748085198848"
+    "IMG_0192.jpeg": "1168525748085198848",
+    "IMG_0862.jpeg": "1198622705671487538"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:50:23.095Z",
-    "IMG_0192.jpeg": "2026-11-30T01:51:33.558Z"
+    "IMG_0192.jpeg": "2026-11-30T01:51:33.558Z",
+    "IMG_0862.jpeg": "2026-11-30T01:54:10.207Z"
   },
   "forSale": {},
   "users": {
@@ -82,6 +84,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-11-30T01:54:10.207Z",
+      "text": "I_LikePenguins claimed Cat #9"
+    },
     {
       "t": "2026-11-30T01:50:44.082Z",
       "text": "I_LikePenguins claimed Cat #8"
@@ -121,14 +127,7 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [
-    {
-      "photo": "IMG_0862.jpeg",
-      "messageId": "1576778326112993461",
-      "channelId": "1539772559975915580",
-      "at": "2026-11-30T01:54:06.805Z"
-    }
-  ],
+  "drops": [],
   "adminLog": [
     {
       "t": "2026-11-30T01:54:06.805Z",
