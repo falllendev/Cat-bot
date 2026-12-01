@@ -277,8 +277,8 @@
       "name": "fallen",
       "coins": 30052,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.38035468749990287,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.6031340208332362,
       "petTimes": [
         1796089128630
       ],
@@ -290,32 +290,32 @@
       "name": "sunday",
       "coins": 7515,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.7724091666666482,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.9094178333333148,
       "earned": 486,
       "earnedMark": 486
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 117470,
+      "coins": 117475,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.6158046666660084,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.6587115833326749,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
         1796099454470,
         1796099464918
       ],
-      "earned": 17202,
+      "earned": 17207,
       "earnedMark": 17202
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 58468,
+      "coins": 58481,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.39501445832502213,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.6311082083250206,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -325,38 +325,38 @@
         1796094919062
       ],
       "protectedUntil": "2026-12-04T02:10:52.711Z",
-      "earned": 46069,
+      "earned": 46082,
       "earnedMark": 46069
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
       "coins": 11240,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.21595108333326607,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.7472336666665994,
       "earned": 1971,
       "earnedMark": 1971
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 33332,
+      "coins": 33335,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.10265952083318552,
-      "earned": 10270,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.039447770833185736,
+      "earned": 10273,
       "earnedMark": 10270
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 4244,
+      "coins": 4245,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T06:00:12.923Z",
-      "frac": 0.5907370833331242,
+      "incomeAt": "2026-12-01T06:00:14.419Z",
+      "frac": 0.013107749999790919,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 1529,
+      "earned": 1530,
       "earnedMark": 1529
     }
   },
@@ -371,7 +371,7 @@
   },
   "listing": {
     "photo": "IMG_0266.jpeg",
-    "messageId": null,
+    "messageId": "1577202646501294180",
     "channelId": "1539772559975915580",
     "postedAt": "2026-12-01T06:00:12.923Z"
   },
