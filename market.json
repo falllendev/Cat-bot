@@ -335,47 +335,47 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 43587,
+      "coins": 45019,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.5908833124992725,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.6150943124991954,
       "petTimes": [
         1796089128630
       ],
       "stealReadyAt": "2026-12-02T01:40:22.777Z",
-      "earned": 14308,
+      "earned": 15740,
       "earnedMark": 13682
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 12739,
+      "coins": 12758,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.8291468333330272,
-      "earned": 5710,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.030440833333024386,
+      "earned": 5729,
       "earnedMark": 5533
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 326692,
+      "coins": 327492,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.6538451979185993,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.7852779479185301,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
         1796099454470,
         1796099464918
       ],
-      "earned": 226424,
+      "earned": 227224,
       "earnedMark": 218616
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 571141,
+      "coins": 571578,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.8960225312112016,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.6962497812112929,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -388,38 +388,38 @@
         1796122960962
       ],
       "protectedUntil": "2026-12-04T02:10:52.711Z",
-      "earned": 551601,
+      "earned": 552038,
       "earnedMark": 533990
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 93012,
+      "coins": 93906,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.9090848437426757,
-      "earned": 83743,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.8277408437426175,
+      "earned": 84637,
       "earnedMark": 75043
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 148872,
+      "coins": 149314,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.30472686457869713,
-      "earned": 125810,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.9315878645786597,
+      "earned": 126252,
       "earnedMark": 121490
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 24440,
+      "coins": 24525,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T21:32:18.183Z",
-      "frac": 0.21195870833219033,
+      "incomeAt": "2026-12-01T21:35:35.487Z",
+      "frac": 0.3897397083321863,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 21725,
+      "earned": 21810,
       "earnedMark": 20893
     }
   },
@@ -595,10 +595,20 @@
       "text": "BigMexicanWomen listed Cat #8 for 112,000"
     }
   ],
-  "settings": {},
+  "settings": {
+    "DIVIDEND_RATE": 0.12,
+    "TIER_INCOME": {
+      "Legendary": 1.6,
+      "Golden": 2
+    }
+  },
   "paused": false,
   "drops": [],
   "adminLog": [
+    {
+      "t": "2026-12-01T21:35:35.488Z",
+      "text": "Changed economy settings"
+    },
     {
       "t": "2026-12-01T21:32:18.184Z",
       "text": "Gave Cat #25 to fallen (from I_LikePenguins)"
