@@ -270,6 +270,7 @@
     width: 32px; height: 32px; min-height: 0; padding: 0;
     border-radius: 999px; background: var(--clay); color: white; font-size: 1rem; line-height: 1;
   }
+  .set-head { font-size: 0.95rem; margin: 22px 0 10px; }
   .pause-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
   .pause-state { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.9rem; flex: 1 1 180px; }
   .check {
@@ -396,7 +397,7 @@
     <h2>Post extras</h2>
     <p class="sub">Little extras that can go with each hourly photo. Greetings use Detroit time.</p>
     <label class="check"><input type="checkbox" id="optGreetings" checked /> Time-of-day greeting (good morning, late night cat...)</label>
-    <label class="check"><input type="checkbox" id="optFacts" checked /> A cat fact or funny caption under the message</label>
+    <label class="check"><input type="checkbox" id="optFacts" checked /> A funny caption under the message</label>
     <label class="check"><input type="checkbox" id="optGolden" checked /> Rare golden-cat posts (about 1 in 25)</label>
     <button class="primary" id="saveOptionsBtn">Save extras</button>
     <div id="optionsStatus"></div>
@@ -1183,6 +1184,8 @@ async function adminCall(payload) {
 
 function optionHtml(value, text) { return `<option value="${esc(value)}">${esc(text)}</option>`; }
 
+const mins = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? " " + (m % 60) + "m" : ""}` : `${m}m`;
+
 function renderAdmin(st, doneScope, doneMsg) {
   const prevOpen = new Set([...adminBody.querySelectorAll("details[open]")].map(d => d.dataset.key));
   const firstTime = adminBody.children.length === 0;
@@ -1193,7 +1196,7 @@ function renderAdmin(st, doneScope, doneMsg) {
   // players
   const players = st.players.map(p => {
     const mine = p.cats.length
-      ? p.cats.map(c => `<div class="cat-line"><span>#${c.id} ${esc(c.tier)} · ${fmt(c.value)} coins · +${fmt(c.income)}/h${c.forSale ? " · for sale " + fmt(c.forSale) : ""}</span><button class="danger" data-act="take" data-num="${c.id}" data-uid="${esc(p.id)}">Take</button></div>`).join("")
+      ? p.cats.map(c => `<div class="cat-line"><span>#${c.id} ${esc(c.tier)} · ${fmt(c.value)} coins · ${c.jailedMinutes ? "🔒 in jail " + mins(c.jailedMinutes) : "+" + fmt(c.income) + "/h"}${c.forSale ? " · for sale " + fmt(c.forSale) : ""}</span>${c.jailedMinutes ? `<button class="ghost" data-act="unjail" data-num="${c.id}" data-uid="${esc(p.id)}">Unjail</button>` : ""}<button class="danger" data-act="take" data-num="${c.id}" data-uid="${esc(p.id)}">Take</button></div>`).join("")
       : '<div class="loading" style="padding:6px 0">No cats yet.</div>';
     const unowned = st.cats.filter(c => !c.owner);
     const others = st.cats.filter(c => c.owner && c.owner !== p.id);
@@ -1203,7 +1206,7 @@ function renderAdmin(st, doneScope, doneMsg) {
     if (st.unlisted.length) give += `<optgroup label="Photos not in the market yet">${st.unlisted.map(f => optionHtml("f:" + f, f)).join("")}</optgroup>`;
     return `
     <details class="admin-player" data-key="p:${esc(p.id)}">
-      <summary><span class="pl-name">${esc(p.name)}</span><span class="pl-meta">${fmt(p.coins)} coins · ${p.cats.length}/${p.cap} cats · +${fmt(p.income)}/h</span></summary>
+      <summary><span class="pl-name">${esc(p.name)}</span><span class="pl-meta">${fmt(p.coins)} coins · ${p.cats.length}/${p.cap} cats · +${fmt(p.income)}/h${p.protectedMinutes ? " · 🛡️" : ""}</span></summary>
       <div class="admin-inner" data-scope="p:${esc(p.id)}">
         <div class="field"><label>Coins</label>
           <div class="row"><input type="number" min="0" step="1" inputmode="numeric" placeholder="amount" data-in="coins" />
@@ -1216,6 +1219,10 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div class="field"><label>Their cats</label>${mine}</div>
         <div class="field"><label>Give a cat</label>
           <div class="row"><select data-in="give">${give}</select><button class="ghost" data-act="give" data-uid="${esc(p.id)}">Give</button></div></div>
+        <div class="field"><label>Protection from stealing (${p.protectedMinutes ? "protected for " + mins(p.protectedMinutes) : "not protected"})</label>
+          <div class="row"><input type="number" min="0" step="1" inputmode="numeric" placeholder="hours" data-in="protect" />
+            <button class="ghost" data-act="protect" data-uid="${esc(p.id)}">Protect for</button>
+            ${p.protectedMinutes ? `<button class="ghost" data-act="unprotect" data-uid="${esc(p.id)}">Remove</button>` : ""}</div></div>
         <div class="field"><button class="danger" data-act="resetPlayer" data-uid="${esc(p.id)}">Reset this player</button></div>
         <div data-status></div>
       </div>
@@ -1229,8 +1236,10 @@ function renderAdmin(st, doneScope, doneMsg) {
   const spawnTiers = optionHtml("", "Random rarity (or keep its rarity)") + st.tiers.map(t => optionHtml(t, t)).join("");
 
   // settings
-  const setRows = Object.entries(st.tunable).map(([k, lim]) =>
+  const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal" : "main";
+  const setRowsFor = g => Object.entries(st.tunable).filter(([k]) => group(k) === g).map(([k, lim]) =>
     `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
+  const setRows = setRowsFor("main");
   const tierRows = st.tiers.map(t =>
     `<div><label for="tier-${t}">${esc(t)} cats earn x</label><input type="number" id="tier-${t}" data-tier="${esc(t)}" min="0" max="20" step="any" inputmode="decimal" value="${st.settings.TIER_INCOME[t]}" /><div class="when">default x${st.defaults.TIER_INCOME[t]}</div></div>`).join("");
 
@@ -1266,17 +1275,21 @@ function renderAdmin(st, doneScope, doneMsg) {
       </div>
     </details>
 
-    <details class="admin-section" data-key="settings"><summary>Economy <span class="hint">income, slots, prices</span></summary>
+    <details class="admin-section" data-key="settings"><summary>Economy <span class="hint">income, slots, pets, stealing</span></summary>
       <div class="admin-inner" data-scope="settings">
         <div class="set-grid">${setRows}</div>
         <div class="set-grid" style="margin-top:20px">${tierRows}</div>
+        <h3 class="set-head">🐾 /pet</h3>
+        <div class="set-grid">${setRowsFor("pet")}</div>
+        <h3 class="set-head">🥷 /steal and 🛡️ /protect</h3>
+        <div class="set-grid">${setRowsFor("steal")}</div>
         <div class="row" style="margin-top:18px"><button class="primary" data-act="saveSettings">Save settings</button><button class="danger" data-act="resetSettings">Back to defaults</button></div>
-        <div class="token-note">Income per hour = a cat's value x the income share x its rarity number. Changes apply from the next action or hourly tick.</div>
+        <div class="token-note">Income per hour = a cat's value x the income share x its rarity number, and it is paid out every minute. Changes apply from the moment you save.</div>
         <div data-status></div>
       </div>
     </details>
 
-    <details class="admin-section" data-key="controls"><summary>Market controls <span class="hint">pause, announce</span></summary>
+    <details class="admin-section" data-key="controls"><summary>Market controls <span class="hint">pause, announce, leaderboard</span></summary>
       <div class="admin-inner" data-scope="controls">
         <div class="pause-row" style="border-top:0;margin-top:14px;padding-top:0">
           <div class="pause-state">${st.paused ? "⏸️ The market is paused. No new cats, income or trades." : "▶️ The market is running."}</div>
@@ -1284,6 +1297,10 @@ function renderAdmin(st, doneScope, doneMsg) {
         </div>
         <div class="field"><label for="announceText">Announcement for #cat-market</label><textarea id="announceText" maxlength="1500" data-in="announce" placeholder="Double income this weekend!"></textarea></div>
         <button class="ghost" data-act="announce">Post announcement</button>
+        <div class="pause-row">
+          <div class="pause-state">${!st.board || !st.board.configured ? "🏆 Leaderboard channel: not set up (add LEADERBOARD_CHANNEL_ID in Vercel)" : st.board.posted ? "🏆 Leaderboard channel: live" : "🏆 Leaderboard channel: ready, posts on the next change"}</div>
+          <button class="ghost" data-act="board">${st.board && st.board.posted ? "Refresh leaderboard" : "Post leaderboard"}</button>
+        </div>
         <div data-status></div>
       </div>
     </details>
@@ -1365,6 +1382,16 @@ adminBody.addEventListener("click", async e => {
   } else if (act === "take") {
     if (!confirm(`Take Cat #${btn.dataset.num} from ${who}? It goes back to the pool.`)) return;
     payload = { action: "takeCat", num: Number(btn.dataset.num) };
+  } else if (act === "unjail") {
+    payload = { action: "unjail", num: Number(btn.dataset.num) };
+  } else if (act === "protect") {
+    const raw = input("protect").value.trim();
+    if (!/^\d+$/.test(raw) || Number(raw) < 1) return bad("Type how many hours (1 or more).");
+    payload = { action: "protect", userId: uid, hours: Number(raw) };
+  } else if (act === "unprotect") {
+    payload = { action: "protect", userId: uid, hours: 0 };
+  } else if (act === "board") {
+    payload = { action: "board" };
   } else if (act === "resetPlayer") {
     if (!confirm(`Reset ${who}? Their cats go back to the pool and their coins go back to the starting amount.`)) return;
     payload = { action: "resetPlayer", userId: uid };
