@@ -194,7 +194,13 @@
     "IMG_0398.jpeg": "2026-12-01T00:23:09.774Z",
     "cat-mx2fyknf-gxnw.jpg": "2026-12-01T00:30:56.342Z"
   },
-  "forSale": {},
+  "forSale": {
+    "cat-mx1as1zm-9uai.jpg": {
+      "price": 350,
+      "seller": "1168525748085198848",
+      "at": "2026-12-01T00:34:08.471Z"
+    }
+  },
   "users": {
     "1168525748085198848": {
       "name": "fallen",
@@ -235,6 +241,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-01T00:34:08.471Z",
+      "text": "fallen listed Cat #20 for 350"
+    },
     {
       "t": "2026-12-01T00:30:56.342Z",
       "text": "Larped_fallen claimed Cat #29"
