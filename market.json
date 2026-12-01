@@ -216,7 +216,8 @@
     "IMG_0382.jpeg": "1439776289795080233",
     "IMG_0053.jpeg": "1198622705671487538",
     "IMG_5148.jpeg": "1198622705671487538",
-    "IMG_0404.jpeg": "1198622705671487538"
+    "IMG_0404.jpeg": "1198622705671487538",
+    "IMG_7199.jpeg": "1240469379414622300"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:57:33.294Z",
@@ -246,7 +247,8 @@
     "IMG_0382.jpeg": "2026-12-01T02:04:23.079Z",
     "IMG_0053.jpeg": "2026-12-01T03:00:15.332Z",
     "IMG_5148.jpeg": "2026-12-01T03:13:25.123Z",
-    "IMG_0404.jpeg": "2026-12-01T04:15:26.933Z"
+    "IMG_0404.jpeg": "2026-12-01T04:15:26.933Z",
+    "IMG_7199.jpeg": "2026-12-01T05:00:15.078Z"
   },
   "forSale": {
     "IMG_0905.jpeg": {
@@ -270,8 +272,8 @@
       "name": "fallen",
       "coins": 29524,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.5834329374998458,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.8461849374998458,
       "petTimes": [
         1796089128630
       ],
@@ -281,34 +283,34 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 7189,
+      "coins": 7190,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.855185249999958,
-      "earned": 160,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.017435916666624696,
+      "earned": 161,
       "earnedMark": 160
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 105726,
+      "coins": 105731,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.13260885416597556,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.8562008541659756,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
         1796099454470,
         1796099464918
       ],
-      "earned": 5458,
+      "earned": 5463,
       "earnedMark": 5454
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 27552,
+      "coins": 27567,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.1916231041610672,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.5825697708277335,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -318,38 +320,38 @@
         1796094919062
       ],
       "protectedUntil": "2026-12-04T02:10:52.711Z",
-      "earned": 15153,
+      "earned": 15168,
       "earnedMark": 15142
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
       "coins": 9926,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.31058485416672643,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.964683520833393,
       "earned": 657,
       "earnedMark": 656
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 26483,
+      "coins": 26486,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.3414097708332431,
-      "earned": 3421,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.7509137708332432,
+      "earned": 3424,
       "earnedMark": 3419
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 3214,
+      "coins": 3215,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T05:00:13.285Z",
-      "frac": 0.4943294166666415,
+      "incomeAt": "2026-12-01T05:00:15.077Z",
+      "frac": 0.007140083333308178,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 499,
+      "earned": 500,
       "earnedMark": 499
     }
   },
@@ -362,14 +364,12 @@
       "at": "2026-12-01T04:11:02.342Z"
     }
   },
-  "listing": {
-    "photo": "IMG_7199.jpeg",
-    "messageId": "1577187543261384866",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-12-01T05:00:12.092Z",
-    "respawn": true
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-12-01T05:00:15.078Z",
+      "text": "BigMexicanWomen claimed Cat #1"
+    },
     {
       "t": "2026-12-01T04:15:26.933Z",
       "text": "I_LikePenguins bought Cat #37 from BigMexicanWomen for 23,000"
@@ -525,10 +525,6 @@
     {
       "t": "2026-11-30T13:01:00.577Z",
       "text": "I_LikePenguins bought Cat #6 from fallen for 1"
-    },
-    {
-      "t": "2026-11-30T13:00:49.006Z",
-      "text": "fallen listed Cat #6 for 1"
     }
   ],
   "settings": {},
