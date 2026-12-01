@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 36,
+  "nextId": 37,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
@@ -176,6 +176,11 @@
       "id": 35,
       "tier": "Rare",
       "value": 9508
+    },
+    "IMG_5148.jpeg": {
+      "id": 36,
+      "tier": "Common",
+      "value": 500
     }
   },
   "ownership": {
@@ -238,10 +243,10 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 18215,
+      "coins": 18558,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.33277980208321467,
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.28916917708318124,
       "petTimes": [
         1796089128630
       ],
@@ -249,24 +254,24 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 6526,
+      "coins": 6599,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.14700104166663147
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.22142254166662667
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 32202,
+      "coins": 35084,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.04219708333380989
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.8592695833340258
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 28542,
+      "coins": 34809,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.751057583332174,
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.6121340833315116,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -277,24 +282,24 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 7262,
+      "coins": 7549,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.5398267812500497
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.15777140625004904
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 12528,
+      "coins": 14039,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.5862684791670469
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.6925257291670732
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 1166,
+      "coins": 1389,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T03:00:15.332Z",
-      "frac": 0.3738378333332793,
+      "incomeAt": "2026-12-01T03:13:22.136Z",
+      "frac": 0.7606068333332985,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
@@ -467,8 +472,19 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "IMG_5148.jpeg",
+      "messageId": null,
+      "channelId": "1539772559975915580",
+      "at": "2026-12-01T03:13:22.136Z"
+    }
+  ],
   "adminLog": [
+    {
+      "t": "2026-12-01T03:13:22.155Z",
+      "text": "Spawned Cat #36 (Common, 500 coins)"
+    },
     {
       "t": "2026-12-01T02:04:19.328Z",
       "text": "Spawned Cat #34 (Legendary, 17,917 coins)"
