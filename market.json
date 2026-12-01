@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 29,
+  "nextId": 30,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
@@ -141,6 +141,11 @@
       "id": 28,
       "tier": "Common",
       "value": 243
+    },
+    "cat-mx2fyknf-gxnw.jpg": {
+      "id": 29,
+      "tier": "Uncommon",
+      "value": 582
     }
   },
   "ownership": {
@@ -359,8 +364,19 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "cat-mx2fyknf-gxnw.jpg",
+      "messageId": null,
+      "channelId": "1539772559975915580",
+      "at": "2026-12-01T00:30:53.139Z"
+    }
+  ],
   "adminLog": [
+    {
+      "t": "2026-12-01T00:30:53.166Z",
+      "text": "Spawned Cat #29 (Uncommon, 582 coins)"
+    },
     {
       "t": "2026-12-01T00:23:02.127Z",
       "text": "Spawned Cat #28 (Common, 243 coins)"
