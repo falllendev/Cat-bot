@@ -219,10 +219,10 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 5480,
+      "coins": 6231,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.32057843749994674,
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.06613093750002008,
       "petTimes": [
         1796089128630
       ],
@@ -230,50 +230,55 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 6068,
+      "coins": 6168,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.03178187499999652
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.13683687499998598
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 14760,
+      "coins": 18700,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.3154101562498681
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.0011914062497453415
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 16202,
+      "coins": 23835,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.3962374999998701
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.35013749999870925
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 5484,
+      "coins": 5890,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.6014262499999958
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.1784362500000043
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 5346,
+      "coins": 5838,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.03548354166665035
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.9612785416666156
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 1752,
+      "coins": 0,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T01:40:22.776Z",
-      "frac": 0.5132524999999788
+      "incomeAt": "2026-12-01T01:58:28.416Z",
+      "frac": 0.2624724999999444,
+      "stealReadyAt": "2026-12-02T01:58:28.417Z"
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-01T01:58:28.417Z",
+      "text": "Marvinsito was caught trying to rob fallen"
+    },
     {
       "t": "2026-12-01T01:40:22.777Z",
       "text": "fallen was caught trying to rob I_LikePenguins"
@@ -498,7 +503,8 @@
   ],
   "economy": 2,
   "jailed": {
-    "IMG_2619.jpeg": "2026-12-01T13:40:22.777Z"
+    "IMG_2619.jpeg": "2026-12-01T13:40:22.777Z",
+    "cat-mx1as1zm-9uai.jpg": "2026-12-01T13:58:28.417Z"
   },
   "petAt": {
     "IMG_0401.jpeg": "2026-12-01T01:38:48.630Z"
