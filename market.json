@@ -245,7 +245,8 @@
     "IMG_0821.jpeg": "1198622705671487538",
     "IMG_0054.jpeg": "1198622705671487538",
     "IMG_0407.jpeg": "1168525748085198848",
-    "IMG_0838.jpeg": "1240469379414622300"
+    "IMG_0838.jpeg": "1240469379414622300",
+    "cat-mx1ajlz0-hl4h.jpg": "1364738258881220712"
   },
   "acquired": {
     "cat-mx2g40xu-lno7.jpg": "2026-11-30T01:57:33.294Z",
@@ -284,7 +285,8 @@
     "IMG_0821.jpeg": "2026-12-01T11:00:16.064Z",
     "IMG_0054.jpeg": "2026-12-01T12:00:17.239Z",
     "IMG_0407.jpeg": "2026-12-01T13:01:10.968Z",
-    "IMG_0838.jpeg": "2026-12-01T14:00:16.508Z"
+    "IMG_0838.jpeg": "2026-12-01T14:00:16.508Z",
+    "cat-mx1ajlz0-hl4h.jpg": "2026-12-01T15:00:27.158Z"
   },
   "forSale": {
     "IMG_0905.jpeg": {
@@ -306,47 +308,47 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 35941,
+      "coins": 35945,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.8804157291660423,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.663359729166042,
       "petTimes": [
         1796089128630
       ],
       "stealReadyAt": "2026-12-02T01:40:22.777Z",
-      "earned": 6662,
+      "earned": 6666,
       "earnedMark": 6662
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 10514,
+      "coins": 10516,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.9701820833332019,
-      "earned": 3485,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.07079808333320159,
+      "earned": 3487,
       "earnedMark": 3485
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 229912,
+      "coins": 229953,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.1627674687467362,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.41687046874673683,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
         1796099454470,
         1796099464918
       ],
-      "earned": 129644,
+      "earned": 129685,
       "earnedMark": 129636
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 357236,
+      "coins": 357344,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.16714559371197524,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.9250915937119828,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -359,38 +361,38 @@
         1796122960962
       ],
       "protectedUntil": "2026-12-04T02:10:52.711Z",
-      "earned": 337696,
+      "earned": 337804,
       "earnedMark": 337676
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 34162,
+      "coins": 34171,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.357290479164988,
-      "earned": 24893,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.3184294791649869,
+      "earned": 24902,
       "earnedMark": 24891
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 98083,
+      "coins": 98107,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.5467925833320564,
-      "earned": 75021,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.7638535833320574,
+      "earned": 75045,
       "earnedMark": 75017
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 14277,
+      "coins": 14282,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T15:00:15.540Z",
-      "frac": 0.6606780833328356,
+      "incomeAt": "2026-12-01T15:00:27.156Z",
+      "frac": 0.7760740833328352,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 11562,
+      "earned": 11567,
       "earnedMark": 11561
     }
   },
@@ -403,14 +405,12 @@
       "at": "2026-12-01T04:11:02.342Z"
     }
   },
-  "listing": {
-    "photo": "cat-mx1ajlz0-hl4h.jpg",
-    "messageId": "1577338544458834111",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-12-01T15:00:13.486Z",
-    "respawn": true
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-12-01T15:00:27.158Z",
+      "text": "turquoiseismeee claimed Cat #15"
+    },
     {
       "t": "2026-12-01T15:00:13.521Z",
       "text": "💸 Payday: cats paid out 59,349 coins to 7 players"
@@ -566,10 +566,6 @@
     {
       "t": "2026-12-01T02:00:14.528Z",
       "text": "fallen claimed Cat #33"
-    },
-    {
-      "t": "2026-12-01T01:58:28.417Z",
-      "text": "Marvinsito was caught trying to rob fallen"
     }
   ],
   "settings": {},
