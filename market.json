@@ -1,136 +1,141 @@
 {
   "version": 1,
-  "nextId": 27,
+  "nextId": 28,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
       "tier": "Common",
-      "value": 191
+      "value": 184
     },
     "IMG_0402.jpeg": {
       "id": 2,
       "tier": "Uncommon",
-      "value": 512
+      "value": 503
     },
     "IMG_0235 2.JPG": {
       "id": 3,
       "tier": "Common",
-      "value": 216
+      "value": 206
     },
     "IMG_3978.jpeg": {
       "id": 4,
       "tier": "Common",
-      "value": 213
+      "value": 224
     },
     "IMG_0821.jpeg": {
       "id": 5,
       "tier": "Common",
-      "value": 173
+      "value": 179
     },
     "IMG_2618.jpeg": {
       "id": 6,
       "tier": "Common",
-      "value": 150
+      "value": 155
     },
     "cat-mx2g40xu-lno7.jpg": {
       "id": 7,
       "tier": "Common",
-      "value": 316
+      "value": 319
     },
     "IMG_0192.jpeg": {
       "id": 8,
       "tier": "Uncommon",
-      "value": 428
+      "value": 427
     },
     "IMG_0862.jpeg": {
       "id": 9,
       "tier": "Legendary",
-      "value": 1002
+      "value": 971
     },
     "IMG_0905.jpeg": {
       "id": 10,
       "tier": "Legendary",
-      "value": 2865
+      "value": 2742
     },
     "IMG_0401.jpeg": {
       "id": 11,
       "tier": "Uncommon",
-      "value": 563
+      "value": 554
     },
     "IMG_0208.jpeg": {
       "id": 12,
       "tier": "Rare",
-      "value": 924
+      "value": 930
     },
     "IMG_0960.jpeg": {
       "id": 13,
       "tier": "Common",
-      "value": 158
+      "value": 160
     },
     "IMG_0407.jpeg": {
       "id": 14,
       "tier": "Common",
-      "value": 267
+      "value": 276
     },
     "cat-mx1ajlz0-hl4h.jpg": {
       "id": 15,
       "tier": "Uncommon",
-      "value": 450
+      "value": 430
     },
     "IMG_0856.JPG": {
       "id": 16,
       "tier": "Common",
-      "value": 328
+      "value": 327
     },
     "cat-mx1ajjas-kd0f.jpg": {
       "id": 17,
       "tier": "Uncommon",
-      "value": 596
+      "value": 574
     },
     "IMG_0057.jpeg": {
       "id": 18,
       "tier": "Common",
-      "value": 286
+      "value": 274
     },
     "cat-mx1ajf94-8sf8.jpg": {
       "id": 19,
       "tier": "Common",
-      "value": 308
+      "value": 312
     },
     "cat-mx1as1zm-9uai.jpg": {
       "id": 20,
       "tier": "Common",
-      "value": 342
+      "value": 348
     },
     "cat-mx1ajoiu-j6z1.jpg": {
       "id": 21,
       "tier": "Common",
-      "value": 166
+      "value": 164
     },
     "IMG_0368.jpeg": {
       "id": 22,
       "tier": "Uncommon",
-      "value": 413
+      "value": 433
     },
     "cat-mx1ajqvf-3767.jpg": {
       "id": 23,
       "tier": "Uncommon",
-      "value": 561
+      "value": 585
     },
     "IMG_4314.jpeg": {
       "id": 24,
       "tier": "Common",
-      "value": 236
+      "value": 231
     },
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": {
       "id": 25,
       "tier": "Golden",
-      "value": 4714
+      "value": 4813
     },
     "IMG_0839.jpeg": {
       "id": 26,
       "tier": "Common",
-      "value": 229
+      "value": 230
+    },
+    "IMG_2619.jpeg": {
+      "id": 27,
+      "tier": "Common",
+      "value": 184
     }
   },
   "ownership": {
@@ -177,37 +182,42 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 529,
+      "coins": 537,
       "lastDaily": "2026-11-30T20:39:52.929Z"
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 600,
+      "coins": 601,
       "lastDaily": "2026-11-30T04:36:56.799Z"
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1197,
+      "coins": 1242,
       "lastDaily": null
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 888,
+      "coins": 971,
       "lastDaily": null
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 519,
+      "coins": 524,
       "lastDaily": null
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 505,
+      "coins": 506,
       "lastDaily": null
     }
   },
   "swaps": {},
-  "listing": null,
+  "listing": {
+    "photo": "IMG_2619.jpeg",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-12-01T00:20:45.224Z"
+  },
   "log": [
     {
       "t": "2026-11-30T22:40:00.669Z",
