@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 47,
+  "nextId": 48,
   "photos": {
     "IMG_7199.jpeg": {
       "id": 1,
@@ -231,6 +231,11 @@
       "id": 46,
       "tier": "Common",
       "value": 2978
+    },
+    "IMG_5376.jpeg": {
+      "id": 47,
+      "tier": "Golden",
+      "value": 80000
     }
   },
   "ownership": {
@@ -349,15 +354,15 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 59448,
+      "coins": 59627,
       "lastDaily": "2026-11-30T20:39:52.929Z",
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.6307064458328724,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.13608244583289775,
       "petTimes": [
         1796089128630
       ],
       "stealReadyAt": "2026-12-02T01:40:22.777Z",
-      "earned": 35169,
+      "earned": 35348,
       "earnedMark": 35161,
       "stats": {
         "shopSpent": 10000
@@ -370,26 +375,26 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 13126,
+      "coins": 13130,
       "lastDaily": "2026-11-30T04:36:56.799Z",
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.46028443333300434,
-      "earned": 6097,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.10966256666633711,
+      "earned": 6101,
       "earnedMark": 6097
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 319574,
+      "coins": 319716,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.4904508912513088,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.2279352645846302,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
         1796099454470,
         1796099464918
       ],
-      "earned": 241806,
+      "earned": 241948,
       "earnedMark": 241800,
       "protectedUntil": "2026-12-04T22:59:49.087Z",
       "stats": {
@@ -403,10 +408,10 @@
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 579976,
+      "coins": 580057,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.8599946328776753,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.5289122862110247,
       "stealReadyAt": "2026-12-01T14:08:38.180Z",
       "petTimes": [
         1796090939480,
@@ -419,25 +424,25 @@
         1796122960962
       ],
       "protectedUntil": "2026-12-04T02:10:52.711Z",
-      "earned": 560436,
+      "earned": 560517,
       "earnedMark": 560433
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 109676,
+      "coins": 109825,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.6875979904103864,
-      "earned": 100407,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.04271361707702681,
+      "earned": 100556,
       "earnedMark": 100401
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 162453,
+      "coins": 162540,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.7480352545789033,
-      "earned": 134391,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.32896176124556575,
+      "earned": 134478,
       "earnedMark": 134388,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -446,15 +451,15 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 26289,
+      "coins": 26306,
       "lastDaily": null,
-      "incomeAt": "2026-12-01T23:00:15.562Z",
-      "frac": 0.963264274998719,
+      "incomeAt": "2026-12-01T23:01:04.394Z",
+      "frac": 0.8819245416653843,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 23574,
+      "earned": 23591,
       "earnedMark": 23574
     }
   },
@@ -638,8 +643,19 @@
     }
   },
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "IMG_5376.jpeg",
+      "messageId": null,
+      "channelId": "1539772559975915580",
+      "at": "2026-12-01T23:01:04.395Z"
+    }
+  ],
   "adminLog": [
+    {
+      "t": "2026-12-01T23:01:04.419Z",
+      "text": "Spawned Cat #47 (Golden, 80,000 coins)"
+    },
     {
       "t": "2026-12-01T21:35:35.488Z",
       "text": "Changed economy settings"
