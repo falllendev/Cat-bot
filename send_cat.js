@@ -104,14 +104,10 @@ async function main() {
     greeting = pickRandom((extras.greetings || {})[part]);
   }
 
-  // One cat fact or caption per post
+  // One funny caption per post (cat facts were removed)
   let extraLine = null;
   if (features.facts) {
-    const pool = [
-      ...(extras.facts || []).map((t) => `💡 Cat fact: ${t}`),
-      ...(extras.captions || []).map((t) => `😹 ${t}`),
-    ];
-    extraLine = pickRandom(pool);
+    extraLine = pickRandom((extras.captions || []).map((t) => `😹 ${t}`));
   }
 
   const head = golden
