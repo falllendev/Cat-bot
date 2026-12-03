@@ -553,9 +553,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 166128,
+      "coins": 166139,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-03T13:05:23.578Z",
+      "incomeAt": "2026-12-03T13:05:54.682Z",
       "earnedMark": 27587,
       "stats": {
         "trades": 2,
@@ -566,19 +566,19 @@
         "trader": "2026-12-02T02:02:33.754Z",
         "busted": "2026-12-03T13:05:23.579Z"
       },
-      "earned": 27760,
-      "frac": 0.4569653416658248,
+      "earned": 27771,
+      "frac": 0.17540374166582495,
       "stealReadyAt": "2026-12-04T13:05:23.579Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 35930,
+      "coins": 35938,
       "lastDaily": "2026-12-02T22:14:25.581Z",
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.17196276666575017,
-      "earned": 26351,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.16361716666575,
+      "earned": 26359,
       "earnedMark": 26271,
       "streak": 1,
       "bestStreak": 1,
@@ -588,10 +588,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1532609,
+      "coins": 1533028,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.23337819112316538,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.3904674711232019,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
@@ -601,7 +601,7 @@
         1796170096795,
         1796170099466
       ],
-      "earned": 2120187,
+      "earned": 2120606,
       "earnedMark": 2115986,
       "stats": {
         "protects": 3,
@@ -626,16 +626,16 @@
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 1027601,
+      "coins": 1027834,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.2918318545839611,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.8020532945839705,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
         1796303066288
       ],
-      "earned": 1586405,
+      "earned": 1586638,
       "earnedMark": 1584065,
       "stats": {
         "shopSpent": 401790,
@@ -658,11 +658,11 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 588359,
+      "coins": 588515,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.9784440454127434,
-      "earned": 571590,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.18201268541275795,
+      "earned": 571746,
       "earnedMark": 570035,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -672,11 +672,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 919690,
+      "coins": 919727,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.3751252287366711,
-      "earned": 285515,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.19629962873666784,
+      "earned": 285552,
       "earnedMark": 285146,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -699,15 +699,15 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 73410,
+      "coins": 73420,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T13:05:23.578Z",
-      "frac": 0.24202060833022188,
+      "incomeAt": "2026-12-03T13:05:54.682Z",
+      "frac": 0.6649710083302214,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 70695,
+      "earned": 70705,
       "earnedMark": 70590
     }
   },
@@ -881,12 +881,15 @@
       "Legendary": 1.6,
       "Golden": 2
     },
-    "DAILY_COOLDOWN_HOURS": 1,
-    "STEAL_SUCCESS_CHANCE": 0.5
+    "DAILY_COOLDOWN_HOURS": 1
   },
   "paused": false,
   "drops": [],
   "adminLog": [
+    {
+      "t": "2026-12-03T13:05:54.683Z",
+      "text": "Changed economy settings"
+    },
     {
       "t": "2026-12-03T13:04:34.577Z",
       "text": "Changed economy settings"
