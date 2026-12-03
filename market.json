@@ -581,9 +581,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 178684,
+      "coins": 178689,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-03T20:45:33.977Z",
+      "incomeAt": "2026-12-03T20:45:47.935Z",
       "earnedMark": 35825,
       "stats": {
         "trades": 2,
@@ -594,19 +594,19 @@
         "trader": "2026-12-02T02:02:33.754Z",
         "busted": "2026-12-03T13:05:23.579Z"
       },
-      "earned": 36689,
-      "frac": 0.44208329374913014,
+      "earned": 36694,
+      "frac": 0.8073349395824634,
       "stealReadyAt": "2026-12-04T13:05:23.579Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 43159,
+      "coins": 43165,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.804952743748867,
-      "earned": 35273,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.4528538895821992,
+      "earned": 35279,
       "earnedMark": 34364,
       "streak": 2,
       "bestStreak": 2,
@@ -625,10 +625,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1883212,
+      "coins": 1883536,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.445061439466798,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.8912108561335117,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
@@ -638,7 +638,7 @@
         1796170096795,
         1796170099466
       ],
-      "earned": 2500790,
+      "earned": 2501114,
       "earnedMark": 2460190,
       "stats": {
         "protects": 6,
@@ -663,17 +663,17 @@
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 433145,
+      "coins": 373711,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.455214686252603,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.8352608195858693,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
         1796303066288,
         1796303418817
       ],
-      "earned": 1798436,
+      "earned": 1798607,
       "earnedMark": 1777121,
       "stats": {
         "shopSpent": 982052,
@@ -694,15 +694,15 @@
       "catnip": 3,
       "streak": 3,
       "bestStreak": 3,
-      "extraSlots": 8
+      "extraSlots": 9
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 228871,
+      "coins": 228972,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.20241380208490511,
-      "earned": 716179,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.3013709687515558,
+      "earned": 716280,
       "earnedMark": 700390,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -718,11 +718,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 952385,
+      "coins": 952406,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.42145344332144496,
-      "earned": 318210,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.03436613082144646,
+      "earned": 318231,
       "earnedMark": 314890,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -745,21 +745,25 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 82754,
+      "coins": 82760,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:45:33.977Z",
-      "frac": 0.1807072666634646,
+      "incomeAt": "2026-12-03T20:45:47.935Z",
+      "frac": 0.17508668333013144,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 80039,
+      "earned": 80045,
       "earnedMark": 79073
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-03T20:45:47.935Z",
+      "text": "I_LikePenguins bought a cat slot"
+    },
     {
       "t": "2026-12-03T20:45:33.977Z",
       "text": "I_LikePenguins bought Cat #58 from turquoiseismeee for 6,000"
@@ -914,10 +918,6 @@
     },
     {
       "t": "2026-12-03T16:01:35.492Z",
-      "text": "turquoiseismeee bought a cat slot"
-    },
-    {
-      "t": "2026-12-03T16:01:30.927Z",
       "text": "turquoiseismeee bought a cat slot"
     }
   ],
