@@ -586,9 +586,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 177820,
+      "coins": 178238,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-03T20:00:13.300Z",
+      "incomeAt": "2026-12-03T20:22:53.475Z",
       "earnedMark": 35825,
       "stats": {
         "trades": 2,
@@ -599,19 +599,19 @@
         "trader": "2026-12-02T02:02:33.754Z",
         "busted": "2026-12-03T13:05:23.579Z"
       },
-      "earned": 35825,
-      "frac": 0.2983860249992176,
+      "earned": 36243,
+      "frac": 0.5635333166658256,
       "stealReadyAt": "2026-12-04T13:05:23.579Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 42250,
+      "coins": 42690,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.13687002499887058,
-      "earned": 34364,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.43685231666552227,
+      "earned": 34804,
       "earnedMark": 34364,
       "streak": 2,
       "bestStreak": 2,
@@ -630,10 +630,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1872612,
+      "coins": 1881195,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.9398370478011202,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.7867045478014916,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
@@ -643,10 +643,10 @@
         1796170096795,
         1796170099466
       ],
-      "earned": 2460190,
+      "earned": 2478773,
       "earnedMark": 2460190,
       "stats": {
-        "protects": 3,
+        "protects": 4,
         "pets": 3,
         "trades": 2,
         "shopSpent": 204827
@@ -664,21 +664,22 @@
       "streak": 2,
       "bestStreak": 2,
       "catnip": 3,
-      "yarnUntil": "2026-12-03T06:23:11.918Z"
+      "yarnUntil": "2026-12-03T06:23:11.918Z",
+      "protectedUntil": "2026-12-04T20:22:53.475Z"
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 640749,
+      "coins": 650582,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.5279460079182172,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.9856511745856551,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
         1796303066288,
         1796303418817
       ],
-      "earned": 1777121,
+      "earned": 1786954,
       "earnedMark": 1777121,
       "stats": {
         "shopSpent": 982052,
@@ -701,11 +702,11 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 177582,
+      "coins": 185086,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.9500242504182097,
-      "earned": 700390,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.6637180837515189,
+      "earned": 707894,
       "earnedMark": 700390,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -717,11 +718,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 949065,
+      "coins": 950672,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.4432386120715819,
-      "earned": 314890,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.3879879870714831,
+      "earned": 316497,
       "earnedMark": 314890,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -744,21 +745,25 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 81788,
+      "coins": 82256,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:00:13.300Z",
-      "frac": 0.7077837416634338,
+      "incomeAt": "2026-12-03T20:22:53.475Z",
+      "frac": 0.018574574996819138,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 79073,
+      "earned": 79541,
       "earnedMark": 79073
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-03T20:22:53.476Z",
+      "text": "BigMexicanWomen bought protection"
+    },
     {
       "t": "2026-12-03T20:00:13.327Z",
       "text": "💸 Payday: cats paid out 103,715 coins to 7 players"
@@ -914,10 +919,6 @@
     {
       "t": "2026-12-03T08:00:11.415Z",
       "text": "💸 Payday: cats paid out 100,781 coins to 7 players"
-    },
-    {
-      "t": "2026-12-03T07:00:29.555Z",
-      "text": "turquoiseismeee claimed Cat #73"
     }
   ],
   "settings": {
