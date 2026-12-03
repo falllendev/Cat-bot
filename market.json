@@ -586,9 +586,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 178242,
+      "coins": 178506,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-03T20:23:05.647Z",
+      "incomeAt": "2026-12-03T20:37:25.102Z",
       "earnedMark": 35825,
       "stats": {
         "trades": 2,
@@ -599,19 +599,19 @@
         "trader": "2026-12-02T02:02:33.754Z",
         "busted": "2026-12-03T13:05:23.579Z"
       },
-      "earned": 36247,
-      "frac": 0.30652474999915835,
+      "earned": 36511,
+      "frac": 0.5960993749991417,
       "stealReadyAt": "2026-12-04T13:05:23.579Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 42694,
+      "coins": 42972,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.3770301499988551,
-      "earned": 34808,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.5897757749988841,
+      "earned": 35086,
       "earnedMark": 34364,
       "streak": 2,
       "bestStreak": 2,
@@ -630,10 +630,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1861362,
+      "coins": 1873104,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.08178574780146874,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.0419412478004233,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796098395708,
@@ -643,7 +643,7 @@
         1796170096795,
         1796170099466
       ],
-      "earned": 2478940,
+      "earned": 2490682,
       "earnedMark": 2460190,
       "stats": {
         "protects": 6,
@@ -664,22 +664,21 @@
       "streak": 2,
       "bestStreak": 2,
       "catnip": 3,
-      "yarnUntil": "2026-12-03T06:23:11.918Z",
-      "protectedUntil": "2026-12-06T20:22:53.475Z"
+      "yarnUntil": "2026-12-03T06:23:11.918Z"
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 650670,
+      "coins": 656884,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.98377434791899,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.45953444791939546,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
         1796303066288,
         1796303418817
       ],
-      "earned": 1787042,
+      "earned": 1793256,
       "earnedMark": 1777121,
       "stats": {
         "shopSpent": 982052,
@@ -702,11 +701,11 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 185153,
+      "coins": 189895,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.8133150704181968,
-      "earned": 707961,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.19163237041811954,
+      "earned": 712703,
       "earnedMark": 700390,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -718,11 +717,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 950686,
+      "coins": 951702,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.7682930870714828,
-      "earned": 316511,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.1499164620714737,
+      "earned": 317527,
       "earnedMark": 314890,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -745,15 +744,15 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 82260,
+      "coins": 82555,
       "lastDaily": null,
-      "incomeAt": "2026-12-03T20:23:05.647Z",
-      "frac": 0.20046804166348542,
+      "incomeAt": "2026-12-03T20:37:25.102Z",
+      "frac": 0.4805575416634724,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 79545,
+      "earned": 79840,
       "earnedMark": 79073
     }
   },
@@ -932,6 +931,10 @@
   "paused": false,
   "drops": [],
   "adminLog": [
+    {
+      "t": "2026-12-03T20:37:25.102Z",
+      "text": "Removed protection from BigMexicanWomen"
+    },
     {
       "t": "2026-12-03T13:05:54.683Z",
       "text": "Changed economy settings"
