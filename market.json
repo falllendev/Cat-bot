@@ -700,9 +700,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 200339,
+      "coins": 200340,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
+      "incomeAt": "2026-12-04T11:54:06.491Z",
       "earnedMark": 56161,
       "stats": {
         "trades": 4,
@@ -713,8 +713,8 @@
         "trader": "2026-12-02T02:02:33.754Z",
         "busted": "2026-12-03T13:05:23.579Z"
       },
-      "earned": 57257,
-      "frac": 0.9078565166656745,
+      "earned": 57258,
+      "frac": 0.41391804999900783,
       "stealReadyAt": "2026-12-04T13:05:23.579Z",
       "streak": 1,
       "bestStreak": 1
@@ -723,8 +723,8 @@
       "name": "sunday",
       "coins": 65159,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.008865735414929077,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.632409835414929,
       "earned": 57273,
       "earnedMark": 55921,
       "streak": 2,
@@ -744,10 +744,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 2884683,
+      "coins": 2884699,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.8433508498419542,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.4810127965086224,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796331559104,
@@ -760,7 +760,7 @@
         1796375376127,
         1796375381737
       ],
-      "earned": 3404278,
+      "earned": 3404294,
       "earnedMark": 3366225,
       "stats": {
         "protects": 9,
@@ -789,10 +789,10 @@
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 413923,
+      "coins": 403935,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.03937893705915485,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.5964985370591549,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
@@ -800,14 +800,14 @@
         1796303418817,
         1796331855828
       ],
-      "earned": 2312574,
+      "earned": 2312586,
       "earnedMark": 2285366,
       "stats": {
         "shopSpent": 992052,
         "beds": 2,
         "trades": 15,
         "pets": 4,
-        "protects": 1
+        "protects": 2
       },
       "badges": {
         "first": "2026-12-02T00:09:01.999Z",
@@ -824,15 +824,15 @@
       "streak": 3,
       "bestStreak": 3,
       "extraSlots": 13,
-      "protectedUntil": "2026-12-05T11:54:05.000Z"
+      "protectedUntil": "2026-12-06T11:54:05.000Z"
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 540941,
+      "coins": 540949,
       "lastDaily": null,
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.7512399550032569,
-      "earned": 986248,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.2042573950032569,
+      "earned": 986256,
       "earnedMark": 970100,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -848,11 +848,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 941920,
+      "coins": 941922,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.1741029704032826,
-      "earned": 399237,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.605478603736616,
+      "earned": 399239,
       "earnedMark": 393969,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -881,8 +881,8 @@
       "name": "Marvinsito",
       "coins": 102617,
       "lastDaily": null,
-      "incomeAt": "2026-12-04T11:54:04.999Z",
-      "frac": 0.11880218332970571,
+      "incomeAt": "2026-12-04T11:54:06.491Z",
+      "frac": 0.6538333833297058,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
@@ -892,9 +892,9 @@
     },
     "1226570612869173281": {
       "name": "Mossy",
-      "coins": 16403,
+      "coins": 16404,
       "lastDaily": null,
-      "incomeAt": "2026-12-04T11:54:04.999Z",
+      "incomeAt": "2026-12-04T11:54:06.491Z",
       "stats": {
         "trades": 1,
         "pets": 1
@@ -903,8 +903,8 @@
         "first": "2026-12-03T23:56:07.931Z",
         "trader": "2026-12-03T23:56:07.931Z"
       },
-      "earned": 8215,
-      "frac": 0.9030879583335434,
+      "earned": 8216,
+      "frac": 0.17966745833354336,
       "stealReadyAt": "2026-12-04T11:58:10.301Z",
       "earnedMark": 7616,
       "petTimes": [
@@ -913,9 +913,9 @@
     },
     "1570119887618187354": {
       "name": "Tung young bung trung",
-      "coins": 333997,
+      "coins": 334006,
       "lastDaily": "2026-12-04T00:06:30.516Z",
-      "incomeAt": "2026-12-04T11:54:04.999Z",
+      "incomeAt": "2026-12-04T11:54:06.491Z",
       "stats": {
         "trades": 1,
         "heists": 1,
@@ -929,8 +929,8 @@
         "thief": "2026-12-04T00:01:05.602Z",
         "fortress": "2026-12-04T00:02:36.377Z"
       },
-      "earned": 268040,
-      "frac": 0.9455359249850517,
+      "earned": 268049,
+      "frac": 0.3476095916517181,
       "stealReadyAt": "2026-12-04T12:01:05.602Z",
       "protectedUntil": "2026-12-05T00:02:36.377Z",
       "catnip": 3,
@@ -942,6 +942,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-04T11:54:06.491Z",
+      "text": "I_LikePenguins bought protection"
+    },
     {
       "t": "2026-12-04T11:54:05.001Z",
       "text": "I_LikePenguins earned 🛡️ Fortress"
@@ -1097,10 +1101,6 @@
     {
       "t": "2026-12-04T00:01:39.201Z",
       "text": "Larped_fallen was caught trying to rob Dillydallypicklesally"
-    },
-    {
-      "t": "2026-12-04T00:01:05.602Z",
-      "text": "Dillydallypicklesally earned ✨ Golden Touch, 🥷 Master Thief"
     }
   ],
   "settings": {},
