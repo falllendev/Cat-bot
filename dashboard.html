@@ -900,7 +900,7 @@ async function loadMarket() {
     let listingHtml = '<div class="loading">No open listing right now.</div>';
     if (m.listing && photos[m.listing.photo]) {
       const p = photos[m.listing.photo];
-      listingHtml = `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo)}" alt="" /><div><strong>Cat #${p.id}</strong> (${esc(p.tier)})<br>Worth about ${Math.round(p.value).toLocaleString()} coins<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`;
+      listingHtml = `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo.replace(/#e\d+$/, ""))}" alt="" /><div><strong>Cat #${p.id}</strong> (${esc(p.tier)})${p.edition > 1 ? " · Edition " + p.edition : ""}<br>Worth about ${Math.round(p.value).toLocaleString()} coins<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`;
     }
     const sales = Object.entries(forSale).filter(([f]) => photos[f]).map(([f, s]) =>
       `<div class="history-item"><span>Cat #${photos[f].id} (${esc(photos[f].tier)})<br><span class="when">by ${esc(users[s.seller] ? users[s.seller].name : "someone")}</span></span><span class="when">${s.price.toLocaleString()} coins</span></div>`).join("");
@@ -1196,7 +1196,7 @@ function renderAdmin(st, doneScope, doneMsg) {
   // players
   const players = st.players.map(p => {
     const mine = p.cats.length
-      ? p.cats.map(c => `<div class="cat-line"><span>#${c.id} ${esc(c.tier)} · ${fmt(c.value)} coins · ${c.jailedMinutes ? "🔒 in jail " + mins(c.jailedMinutes) : "+" + fmt(c.income) + "/h"}${c.forSale ? " · for sale " + fmt(c.forSale) : ""}</span>${c.jailedMinutes ? `<button class="ghost" data-act="unjail" data-num="${c.id}" data-uid="${esc(p.id)}">Unjail</button>` : ""}<button class="danger" data-act="take" data-num="${c.id}" data-uid="${esc(p.id)}">Take</button></div>`).join("")
+      ? p.cats.map(c => `<div class="cat-line"><span>#${c.id} ${esc(c.tier)}${c.edition > 1 ? " · Ed. " + c.edition : ""} · ${fmt(c.value)} coins · ${c.jailedMinutes ? "🔒 in jail " + mins(c.jailedMinutes) : "+" + fmt(c.income) + "/h"}${c.forSale ? " · for sale " + fmt(c.forSale) : ""}</span>${c.jailedMinutes ? `<button class="ghost" data-act="unjail" data-num="${c.id}" data-uid="${esc(p.id)}">Unjail</button>` : ""}<button class="danger" data-act="take" data-num="${c.id}" data-uid="${esc(p.id)}">Take</button></div>`).join("")
       : '<div class="loading" style="padding:6px 0">No cats yet.</div>';
     const unowned = st.cats.filter(c => !c.owner);
     const others = st.cats.filter(c => c.owner && c.owner !== p.id);
