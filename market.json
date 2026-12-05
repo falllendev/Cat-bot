@@ -839,9 +839,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 3383772,
+      "coins": 3383778,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
+      "incomeAt": "2026-12-05T02:38:37.413Z",
       "earnedMark": 133726,
       "stats": {
         "trades": 10,
@@ -855,19 +855,19 @@
         "rich": "2026-12-04T18:00:16.886Z",
         "holiday": "2026-12-04T18:00:16.886Z"
       },
-      "earned": 135190,
-      "frac": 0.08708030000137157,
+      "earned": 135196,
+      "frac": 0.22546872500137027,
       "stealReadyAt": "2026-12-05T07:01:26.239Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 95747,
+      "coins": 95752,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.10985987707973344,
-      "earned": 85361,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.3773448270797335,
+      "earned": 85366,
       "earnedMark": 84105,
       "streak": 2,
       "bestStreak": 2,
@@ -887,10 +887,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1603470,
+      "coins": 1587159,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.04397942150939116,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.3514565290094538,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796375368844,
@@ -903,13 +903,13 @@
         1796429381121,
         1796429386039
       ],
-      "earned": 4301104,
+      "earned": 4301373,
       "earnedMark": 4257330,
       "stats": {
         "protects": 12,
         "pets": 18,
         "trades": 3,
-        "shopSpent": 685287
+        "shopSpent": 701867
       },
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
@@ -933,10 +933,10 @@
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 792616,
+      "coins": 792696,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.8252564603946624,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.9079657253946323,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
@@ -944,7 +944,7 @@
         1796303418817,
         1796331855828
       ],
-      "earned": 2761267,
+      "earned": 2761347,
       "earnedMark": 2742178,
       "stats": {
         "shopSpent": 992052,
@@ -972,11 +972,11 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 289476,
+      "coins": 289563,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.313067596670237,
-      "earned": 1357783,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.8714986216702414,
+      "earned": 1357870,
       "earnedMark": 1336911,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -994,11 +994,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 1033329,
+      "coins": 1033366,
       "lastDaily": "2026-12-05T02:09:04.521Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.07755855373366671,
-      "earned": 499446,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.5569124787336648,
+      "earned": 499483,
       "earnedMark": 490511,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -1025,22 +1025,22 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 121889,
+      "coins": 121893,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T02:38:27.780Z",
-      "frac": 0.7312644833284168,
+      "incomeAt": "2026-12-05T02:38:37.413Z",
+      "frac": 0.3462082833284166,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 119174,
+      "earned": 119178,
       "earnedMark": 118313
     },
     "1226570612869173281": {
       "name": "Mossy",
-      "coins": 25410,
+      "coins": 25411,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T02:38:27.780Z",
+      "incomeAt": "2026-12-05T02:38:37.413Z",
       "stats": {
         "trades": 1,
         "pets": 1
@@ -1049,8 +1049,8 @@
         "first": "2026-12-03T23:56:07.931Z",
         "trader": "2026-12-03T23:56:07.931Z"
       },
-      "earned": 17222,
-      "frac": 0.394663791666648,
+      "earned": 17223,
+      "frac": 0.983707416666648,
       "stealReadyAt": "2026-12-04T11:58:10.301Z",
       "earnedMark": 16843,
       "petTimes": [
@@ -1059,9 +1059,9 @@
     },
     "1570119887618187354": {
       "name": "Tung young bung trung",
-      "coins": 37660,
+      "coins": 37667,
       "lastDaily": "2026-12-04T00:06:30.516Z",
-      "incomeAt": "2026-12-05T02:38:27.780Z",
+      "incomeAt": "2026-12-05T02:38:37.413Z",
       "stats": {
         "trades": 7,
         "heists": 1,
@@ -1075,8 +1075,8 @@
         "thief": "2026-12-04T00:01:05.602Z",
         "fortress": "2026-12-04T00:02:36.377Z"
       },
-      "earned": 395703,
-      "frac": 0.7771875916403852,
+      "earned": 395710,
+      "frac": 0.9666165916403848,
       "stealReadyAt": "2026-12-05T07:04:13.104Z",
       "catnip": 3,
       "streak": 1,
@@ -1098,6 +1098,10 @@
   },
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-05T02:38:37.413Z",
+      "text": "BigMexicanWomen bought a Fish Treat"
+    },
     {
       "t": "2026-12-05T02:38:27.781Z",
       "text": "BigMexicanWomen bought a Fish Treat"
@@ -1253,10 +1257,6 @@
     {
       "t": "2026-12-04T20:00:11.531Z",
       "text": "💸 Payday: cats paid out 129,003 coins to 9 players"
-    },
-    {
-      "t": "2026-12-04T19:00:44.735Z",
-      "text": "turquoiseismeee earned ✨ Golden Touch, 🎄 Holiday Spirit"
     }
   ],
   "settings": {},
@@ -1478,7 +1478,8 @@
   },
   "respawn": [],
   "treats": {
-    "IMG_5376.jpeg": "2026-12-05T04:38:27.781Z"
+    "IMG_5376.jpeg": "2026-12-05T04:38:27.781Z",
+    "cat-mx1ajn74-gar1.jpg": "2026-12-05T04:38:37.413Z"
   },
   "lastWasRespawn": false,
   "topCat": {
