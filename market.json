@@ -818,9 +818,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 3377949,
+      "coins": 3377953,
       "lastDaily": "2026-12-03T13:02:51.859Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
+      "incomeAt": "2026-12-05T00:09:31.325Z",
       "earnedMark": 129007,
       "stats": {
         "trades": 10,
@@ -834,19 +834,19 @@
         "rich": "2026-12-04T18:00:16.886Z",
         "holiday": "2026-12-04T18:00:16.886Z"
       },
-      "earned": 129367,
-      "frac": 0.13426050833527103,
+      "earned": 129371,
+      "frac": 0.9117377583352706,
       "stealReadyAt": "2026-12-05T07:01:26.239Z",
       "streak": 1,
       "bestStreak": 1
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 90806,
+      "coins": 90810,
       "lastDaily": "2026-12-03T14:01:53.431Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.20594697708016696,
-      "earned": 80420,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.24286341041350035,
+      "earned": 80424,
       "earnedMark": 80116,
       "streak": 2,
       "bestStreak": 2,
@@ -866,10 +866,10 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 1389401,
+      "coins": 1344961,
       "lastDaily": "2026-12-02T09:58:45.284Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.14003581565867762,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.5843753656587012,
       "stealReadyAt": "2026-12-02T03:27:59.331Z",
       "petTimes": [
         1796331559104,
@@ -885,13 +885,13 @@
         1796415839760,
         1796415844680
       ],
-      "earned": 4046035,
+      "earned": 4046209,
       "earnedMark": 4037472,
       "stats": {
         "protects": 12,
         "pets": 15,
         "trades": 3,
-        "shopSpent": 559210
+        "shopSpent": 603824
       },
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
@@ -908,17 +908,17 @@
       "streak": 2,
       "bestStreak": 2,
       "catnip": 0,
-      "yarnUntil": "2026-12-04T22:22:53.711Z",
+      "yarnUntil": "2026-12-05T02:09:31.325Z",
       "stealImmuneUntil": "2026-12-05T00:01:05.602Z",
       "extraSlots": 5,
       "protectedUntil": "2026-12-07T20:05:29.495Z"
     },
     "1198622705671487538": {
       "name": "I_LikePenguins",
-      "coins": 717374,
+      "coins": 717436,
       "lastDaily": "2026-12-03T13:02:32.181Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.7926373303774596,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.492466040377451,
       "stealReadyAt": "2026-12-04T01:03:12.075Z",
       "petTimes": [
         1796303051372,
@@ -926,7 +926,7 @@
         1796303418817,
         1796331855828
       ],
-      "earned": 2686025,
+      "earned": 2686087,
       "earnedMark": 2681384,
       "stats": {
         "shopSpent": 992052,
@@ -954,11 +954,11 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 209664,
+      "coins": 209729,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.7234434633308879,
-      "earned": 1277971,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.3777451016642317,
+      "earned": 1278036,
       "earnedMark": 1273109,
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
@@ -976,11 +976,11 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 1014125,
+      "coins": 1014137,
       "lastDaily": "2026-12-03T06:00:36.232Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.6436723870673173,
-      "earned": 471442,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.8610961120673153,
+      "earned": 471454,
       "earnedMark": 470523,
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
@@ -1007,22 +1007,22 @@
     },
     "1563730487053254722": {
       "name": "Marvinsito",
-      "coins": 118583,
+      "coins": 118586,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T00:09:24.006Z",
-      "frac": 0.9062040499953903,
+      "incomeAt": "2026-12-05T00:09:31.325Z",
+      "frac": 0.5664165833287238,
       "stealReadyAt": "2026-12-02T01:58:28.417Z",
       "petTimes": [
         1796090679227
       ],
-      "earned": 115868,
+      "earned": 115871,
       "earnedMark": 115668
     },
     "1226570612869173281": {
       "name": "Mossy",
-      "coins": 23916,
+      "coins": 23917,
       "lastDaily": null,
-      "incomeAt": "2026-12-05T00:09:24.006Z",
+      "incomeAt": "2026-12-05T00:09:31.325Z",
       "stats": {
         "trades": 1,
         "pets": 1
@@ -1031,8 +1031,8 @@
         "first": "2026-12-03T23:56:07.931Z",
         "trader": "2026-12-03T23:56:07.931Z"
       },
-      "earned": 15728,
-      "frac": 0.5330248750001425,
+      "earned": 15729,
+      "frac": 0.7732904166668089,
       "stealReadyAt": "2026-12-04T11:58:10.301Z",
       "earnedMark": 15635,
       "petTimes": [
@@ -1041,9 +1041,9 @@
     },
     "1570119887618187354": {
       "name": "Tung young bung trung",
-      "coins": 31089,
+      "coins": 31094,
       "lastDaily": "2026-12-04T00:06:30.516Z",
-      "incomeAt": "2026-12-05T00:09:24.006Z",
+      "incomeAt": "2026-12-05T00:09:31.325Z",
       "stats": {
         "trades": 7,
         "heists": 1,
@@ -1057,8 +1057,8 @@
         "thief": "2026-12-04T00:01:05.602Z",
         "fortress": "2026-12-04T00:02:36.377Z"
       },
-      "earned": 389132,
-      "frac": 0.00368014164114161,
+      "earned": 389137,
+      "frac": 0.2922065666411413,
       "stealReadyAt": "2026-12-05T07:04:13.104Z",
       "catnip": 3,
       "streak": 1,
@@ -1069,6 +1069,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-05T00:09:31.325Z",
+      "text": "BigMexicanWomen bought a Yarn Ball"
+    },
     {
       "t": "2026-12-05T00:09:24.007Z",
       "text": "BigMexicanWomen bought a Fish Treat"
@@ -1224,10 +1228,6 @@
     {
       "t": "2026-12-04T17:08:22.265Z",
       "text": "fallen earned ✨ Golden Touch"
-    },
-    {
-      "t": "2026-12-04T17:08:22.265Z",
-      "text": "fallen bought Cat #47 from Tung young bung trung for 200,000"
     }
   ],
   "settings": {},
