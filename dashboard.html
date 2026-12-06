@@ -79,7 +79,7 @@
     display: block;
     margin-bottom: 4px;
   }
-  input[type=text], input[type=password], input[type=number], select, textarea {
+  input[type=text], input[type=password], input[type=number], input[type=date], input[type=color], select, textarea {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     width: 100%;
     padding: 10px 12px;
@@ -326,7 +326,7 @@
     main { padding: 16px; gap: 16px; }
     .card { padding: 20px 16px; }
     button { min-height: 44px; }
-    input[type=text], input[type=password], input[type=number], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+    input[type=text], input[type=password], input[type=number], input[type=date], input[type=color], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
     .row button { flex: 1 1 140px; }
   }
 </style>
@@ -1236,12 +1236,25 @@ function renderAdmin(st, doneScope, doneMsg) {
   const spawnTiers = optionHtml("", "Random rarity (or keep its rarity)") + st.tiers.map(t => optionHtml(t, t)).join("");
 
   // settings
-  const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal" : "main";
+  const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal"
+    : (k.startsWith("HOLIDAY_") || k.startsWith("ADVENT_")) ? "event"
+    : (k.startsWith("JOIN_") || k.startsWith("INVITE_") || k === "MIN_ACCOUNT_AGE_DAYS" || k === "STARTER_CAT") ? "invite" : "main";
   const setRowsFor = g => Object.entries(st.tunable).filter(([k]) => group(k) === g).map(([k, lim]) =>
     `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
   const setRows = setRowsFor("main");
   const tierRows = st.tiers.map(t =>
     `<div><label for="tier-${t}">${esc(t)} cats earn x</label><input type="number" id="tier-${t}" data-tier="${esc(t)}" min="0" max="20" step="any" inputmode="decimal" value="${st.settings.TIER_INCOME[t]}" /><div class="when">default x${st.defaults.TIER_INCOME[t]}</div></div>`).join("");
+
+  const season = st.season || { number: 1 };
+  const endDay = season.endsAt ? new Date(season.endsAt).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Detroit" }) : null;
+  const seasonHint = `Season ${season.number}${endDay ? ", ends " + endDay : ""}`;
+  const seasonState = `🗓️ <strong>Season ${season.number}</strong> is running${endDay ? `, ending <strong>${esc(endDay)}</strong>` : " (no end date set)"}.`;
+  const pastSeasons = (st.seasons || []).length
+    ? `<h3 class="set-head">Past seasons</h3>` + st.seasons.slice().reverse().map(x => `<div class="cat-line"><span>Season ${x.number}: ${x.top.map((t, i) => `${["🥇", "🥈", "🥉"][i] || ""} ${esc(t.name)} (${fmt(t.worth)})`).join(" · ") || "nobody"}</span></div>`).join("")
+    : "";
+  const shopRows = (st.roleShop || []).length
+    ? (st.roleShop || []).map(r => `<div class="cat-line"><span><span style="color:#${(r.color || 0).toString(16).padStart(6, "0")}">●</span> ${esc(r.name)} · ${fmt(r.price)} coins</span><span class="row" style="flex-wrap:nowrap"><input type="number" min="1" step="1" inputmode="numeric" placeholder="new price" data-price-for="${esc(r.roleId)}" style="width:120px" /><button class="ghost" data-act="rolePrice" data-role="${esc(r.roleId)}">Set</button><button class="danger" data-act="removeRole" data-role="${esc(r.roleId)}" data-name="${esc(r.name)}">Remove</button></span></div>`).join("")
+    : '<div class="loading" style="padding:6px 0">No roles yet. Add one below.</div>';
 
   const log = st.adminLog.length
     ? st.adminLog.map(l => `<div class="history-item"><span>${esc(l.text)}</span><span class="when">${new Date(l.t).toLocaleString()}</span></div>`).join("")
@@ -1283,6 +1296,10 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div class="set-grid">${setRowsFor("pet")}</div>
         <h3 class="set-head">🥷 /steal and 🛡️ /protect</h3>
         <div class="set-grid">${setRowsFor("steal")}</div>
+        <h3 class="set-head">📣 Invites, welcome drops and starter cats</h3>
+        <div class="set-grid">${setRowsFor("invite")}</div>
+        <h3 class="set-head">🎄 December event</h3>
+        <div class="set-grid">${setRowsFor("event")}</div>
         <div class="row" style="margin-top:18px"><button class="primary" data-act="saveSettings">Save settings</button><button class="danger" data-act="resetSettings">Back to defaults</button></div>
         <div class="token-note">Income per hour = a cat's value x the income share x its rarity number, and it is paid out every minute. Changes apply from the moment you save.</div>
         <div data-status></div>
@@ -1301,6 +1318,35 @@ function renderAdmin(st, doneScope, doneMsg) {
           <div class="pause-state">${!st.board || !st.board.configured ? "🏆 Leaderboard channel: not set up (add LEADERBOARD_CHANNEL_ID in Vercel)" : st.board.posted ? "🏆 Leaderboard channel: live" : "🏆 Leaderboard channel: ready, posts on the next change"}</div>
           <button class="ghost" data-act="board">${st.board && st.board.posted ? "Refresh leaderboard" : "Post leaderboard"}</button>
         </div>
+        <div data-status></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="season"><summary>Season <span class="hint">${seasonHint}</span></summary>
+      <div class="admin-inner" data-scope="season">
+        <div class="pause-state" style="margin-top:14px">${seasonState}</div>
+        ${pastSeasons}
+        <h3 class="set-head">🏁 End this season</h3>
+        <div class="token-note" style="margin-top:0">Saves the final top 10, gives the top players a trophy role in Discord, then wipes everyone's coins, cats and slots for a fresh start. Badges are kept, and everyone gets a free starter cat on their first command. <strong>This can't be undone.</strong></div>
+        <div class="field"><label for="trophyName">Trophy role name</label><input type="text" id="trophyName" maxlength="100" data-in="trophyName" value="🏆 Season ${st.season?.number || 1} Top 3" /></div>
+        <div class="field"><label for="trophyTop">How many top players get it</label><input type="number" id="trophyTop" min="0" max="10" step="1" inputmode="numeric" data-in="trophyTop" value="3" /></div>
+        <div class="field"><label for="nextEnds">Next season ends on</label><input type="date" id="nextEnds" data-in="nextEnds" value="2027-01-02" /></div>
+        <div class="field"><label for="seasonConfirm">Type END SEASON to confirm</label><input type="text" id="seasonConfirm" autocomplete="off" data-in="seasonConfirm" placeholder="END SEASON" /></div>
+        <div class="field"><button class="danger" data-act="endSeason">End season ${st.season?.number || 1} now</button></div>
+        <div data-status></div>
+      </div>
+    </details>
+
+    <details class="admin-section" data-key="roleshop"><summary>Role shop <span class="hint">${(st.roleShop || []).length} role${(st.roleShop || []).length === 1 ? "" : "s"} for sale</span></summary>
+      <div class="admin-inner" data-scope="roleshop">
+        ${shopRows}
+        <h3 class="set-head">Add a role</h3>
+        <div class="field"><label for="roleName">Role name (exactly how it shows in Discord)</label><input type="text" id="roleName" maxlength="100" data-in="roleName" placeholder="your role name" /></div>
+        <div class="field"><label for="rolePrice">Price in coins</label><input type="number" id="rolePrice" min="1" step="1" inputmode="numeric" data-in="rolePrice" placeholder="e.g. 1000000" /></div>
+        <div class="field"><label for="roleColor">Color</label><input type="color" id="roleColor" data-in="roleColor" value="#f5b700" style="height:44px;padding:4px" /></div>
+        <label class="check"><input type="checkbox" data-in="roleHoist" /> Show buyers separately in the member list</label>
+        <div class="field"><button class="primary" data-act="addRole">Add to shop</button></div>
+        <div class="token-note">The bot creates the role in Discord. Players buy it with <code>/roles</code>; the coins are gone for good. Taking a role out of the shop doesn't take it away from people who bought it.</div>
         <div data-status></div>
       </div>
     </details>
@@ -1419,6 +1465,26 @@ adminBody.addEventListener("click", async e => {
     payload = { action: "resetSettings" };
   } else if (act === "pause") {
     payload = { action: "pause", paused: btn.dataset.paused === "true" };
+  } else if (act === "endSeason") {
+    if (input("seasonConfirm").value.trim() !== "END SEASON") return bad("Type END SEASON (in capitals) to confirm.");
+    const day = input("nextEnds").value;
+    const topN = Number(input("trophyTop").value);
+    if (!Number.isInteger(topN) || topN < 0 || topN > 10) return bad("Top players must be 0 to 10.");
+    if (!confirm(`End Season ${adminState?.season?.number || 1} now? Everyone's coins, cats and slots are wiped. This can't be undone.`)) return;
+    payload = { action: "endSeason", confirm: "END SEASON", trophyName: input("trophyName").value.trim(), topN, nextEndsAt: day ? `${day}T23:59:00-05:00` : undefined };
+  } else if (act === "addRole") {
+    const name = input("roleName").value.trim();
+    const price = input("rolePrice").value.trim();
+    if (!name) return bad("Give the role a name.");
+    if (!/^\d+$/.test(price) || Number(price) < 1) return bad("Type a price in coins (1 or more).");
+    payload = { action: "addShopRole", name, price: Number(price), color: input("roleColor").value, hoist: input("roleHoist").checked };
+  } else if (act === "rolePrice") {
+    const v = scopeEl.querySelector(`[data-price-for="${btn.dataset.role}"]`).value.trim();
+    if (!/^\d+$/.test(v) || Number(v) < 1) return bad("Type the new price (1 or more).");
+    payload = { action: "shopRolePrice", roleId: btn.dataset.role, price: Number(v) };
+  } else if (act === "removeRole") {
+    if (!confirm(`Take "${btn.dataset.name}" out of the shop? People who bought it keep it.`)) return;
+    payload = { action: "removeShopRole", roleId: btn.dataset.role };
   } else if (act === "announce") {
     const text = input("announce").value.trim();
     if (!text) return bad("Type the announcement first.");
