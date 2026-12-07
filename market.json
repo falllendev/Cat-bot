@@ -34,7 +34,7 @@
       "name": "fallen",
       "coins": 4987,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:50:07.648Z",
+      "incomeAt": "2026-12-07T00:50:09.460Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -48,7 +48,7 @@
       "streak": 1,
       "bestStreak": 1,
       "earned": 425,
-      "frac": 0.24171328333335396,
+      "frac": 0.513362283333354,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -60,9 +60,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 5462,
+      "coins": 5463,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:50:07.648Z",
+      "incomeAt": "2026-12-07T00:50:09.460Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -78,8 +78,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 829,
-      "frac": 0.5828715833332581,
+      "earned": 830,
+      "frac": 0.10457658333325792,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -131,8 +131,8 @@
   "drops": [
     {
       "photo": "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg",
-      "messageId": null,
-      "channelId": null,
+      "messageId": "1579298939172032513",
+      "channelId": "1539772559975915580",
       "at": "2026-12-07T00:50:07.648Z",
       "join": "1322382727579959340"
     }
