@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 3,
+  "nextId": 4,
   "photos": {
     "cat-mx9fm1pn-g1q0.jpg": {
       "id": 1,
@@ -12,6 +12,12 @@
       "id": 2,
       "tier": "Common",
       "value": 3455
+    },
+    "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": {
+      "id": 3,
+      "tier": "Uncommon",
+      "value": 3927,
+      "holiday": 2026
     }
   },
   "ownership": {
@@ -26,9 +32,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 4574,
+      "coins": 4987,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:04:17.549Z",
+      "incomeAt": "2026-12-07T00:50:07.648Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -41,8 +47,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 12,
-      "frac": 0.9560381999999998,
+      "earned": 425,
+      "frac": 0.24171328333335396,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -54,9 +60,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 4670,
+      "coins": 5462,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:04:17.549Z",
+      "incomeAt": "2026-12-07T00:50:07.648Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -72,8 +78,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 37,
-      "frac": 0.7835344999999929,
+      "earned": 829,
+      "frac": 0.5828715833332581,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -87,6 +93,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T00:50:07.648Z",
+      "text": "📣 Hayato joined the server (invited by a member)"
+    },
     {
       "t": "2026-12-07T00:04:17.549Z",
       "text": "fallen bought a Yarn Ball"
@@ -118,7 +128,15 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [],
+  "drops": [
+    {
+      "photo": "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg",
+      "messageId": null,
+      "channelId": null,
+      "at": "2026-12-07T00:50:07.648Z",
+      "join": "1322382727579959340"
+    }
+  ],
   "adminLog": [
     {
       "t": "2026-12-07T00:00:19.019Z",
@@ -381,12 +399,13 @@
     "1563730487053254722": "2026-12-06T22:32:02.140Z",
     "1570119887618187354": "2026-12-06T22:32:02.140Z",
     "1570850702375387156": "2026-12-06T22:32:02.140Z",
-    "1540189015938965555": "2026-12-06T23:50:06.632Z"
+    "1540189015938965555": "2026-12-06T23:50:06.632Z",
+    "1322382727579959340": "2026-12-07T00:50:07.648Z"
   },
   "inviteUses": {
     "34JAx3HTj": 4,
     "5FMtaZmEvB": 0,
-    "7VybhZ6WD": 4,
+    "7VybhZ6WD": 5,
     "8DSz88HMS": 4,
     "CF3uYs2SZ": 1,
     "FzKAZRgpf": 0,
@@ -404,6 +423,11 @@
     "1540189015938965555": {
       "by": "985177485975126027",
       "at": "2026-12-06T23:50:06.632Z",
+      "status": "pending"
+    },
+    "1322382727579959340": {
+      "by": "985177485975126027",
+      "at": "2026-12-07T00:50:07.648Z",
       "status": "pending"
     }
   },
@@ -648,5 +672,8 @@
     "since": "2026-12-07T00:03:33.259Z",
     "synced": true
   },
-  "topCatAnnouncedAt": "2026-12-07T00:00:51.572Z"
+  "topCatAnnouncedAt": "2026-12-07T00:00:51.572Z",
+  "joinDropTimes": [
+    "2026-12-07T00:50:07.648Z"
+  ]
 }
