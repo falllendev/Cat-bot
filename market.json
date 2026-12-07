@@ -61,7 +61,8 @@
     "IMG_2938.jpeg": "1240469379414622300",
     "cat-mx988ksz-2yw5.jpg": "1439776289795080233",
     "IMG_0821.jpeg": "1364738258881220712",
-    "IMG_0372.jpeg": "1168525748085198848"
+    "IMG_0372.jpeg": "1168525748085198848",
+    "IMG_0266.jpeg": "1439776289795080233"
   },
   "acquired": {
     "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:55.609Z",
@@ -71,15 +72,16 @@
     "IMG_2938.jpeg": "2026-12-07T01:00:13.878Z",
     "cat-mx988ksz-2yw5.jpg": "2026-12-07T01:08:06.750Z",
     "IMG_0821.jpeg": "2026-12-07T01:25:36.432Z",
-    "IMG_0372.jpeg": "2026-12-07T02:00:15.460Z"
+    "IMG_0372.jpeg": "2026-12-07T02:00:15.460Z",
+    "IMG_0266.jpeg": "2026-12-07T02:40:16.601Z"
   },
   "forSale": {},
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6148,
+      "coins": 6150,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T02:40:08.410Z",
+      "incomeAt": "2026-12-07T02:40:16.600Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -92,8 +94,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 1586,
-      "frac": 0.4475485333332341,
+      "earned": 1588,
+      "frac": 0.20054978333323437,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -106,9 +108,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 11266,
+      "coins": 11274,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T02:40:08.410Z",
+      "incomeAt": "2026-12-07T02:40:16.600Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -124,8 +126,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 7604,
-      "frac": 0.6069069750000247,
+      "earned": 7612,
+      "frac": 0.328984975000024,
       "stats": {
         "shopSpent": 3844,
         "pets": 3
@@ -140,23 +142,23 @@
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 11604,
+      "coins": 11606,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T02:40:08.410Z",
+      "incomeAt": "2026-12-07T02:40:16.600Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 1604,
-      "frac": 0.769596974999903,
+      "earned": 1606,
+      "frac": 0.752259474999903,
       "earnedMark": 1024
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 6280,
+      "coins": 6281,
       "lastDaily": "2026-12-07T01:08:04.103Z",
-      "incomeAt": "2026-12-07T02:40:08.410Z",
+      "incomeAt": "2026-12-07T02:40:16.600Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -172,15 +174,15 @@
       "starter": "cat-mx988ksz-2yw5.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 280,
-      "frac": 0.5914193333333204,
+      "earned": 281,
+      "frac": 0.013477333333320463,
       "earnedMark": 157
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 6371,
+      "coins": 6372,
       "lastDaily": "2026-12-07T01:25:34.122Z",
-      "incomeAt": "2026-12-07T02:40:08.410Z",
+      "incomeAt": "2026-12-07T02:40:16.600Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -194,14 +196,18 @@
       "starter": "IMG_0821.jpeg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 371,
-      "frac": 0.4538715999999241,
+      "earned": 372,
+      "frac": 0.12490559999992401,
       "earnedMark": 175
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T02:40:16.601Z",
+      "text": "Larped_fallen claimed Cat #9"
+    },
     {
       "t": "2026-12-07T02:40:06.698Z",
       "text": "📣 DRL Free Palestine joined the server (invited by a member)"
@@ -277,15 +283,7 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [
-    {
-      "photo": "IMG_0266.jpeg",
-      "messageId": "1579326617556221982",
-      "channelId": "1539772559975915580",
-      "at": "2026-12-07T02:40:06.698Z",
-      "join": "857177253321375744"
-    }
-  ],
+  "drops": [],
   "adminLog": [
     {
       "t": "2026-12-07T00:00:19.019Z",
