@@ -49,9 +49,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 5078,
+      "coins": 5145,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T01:00:17.996Z",
+      "incomeAt": "2026-12-07T01:08:04.103Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -64,8 +64,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 516,
-      "frac": 0.7027326166666716,
+      "earned": 583,
+      "frac": 0.9386673666666638,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -78,9 +78,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 5640,
+      "coins": 6065,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T01:00:17.996Z",
+      "incomeAt": "2026-12-07T01:08:04.103Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -96,8 +96,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 1007,
-      "frac": 0.8881982583332606,
+      "earned": 1432,
+      "frac": 0.0028417833332810005,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -110,17 +110,38 @@
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 10143,
+      "coins": 10257,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T01:00:17.996Z",
+      "incomeAt": "2026-12-07T01:08:04.103Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 143,
-      "frac": 0.21037947499998855,
+      "earned": 257,
+      "frac": 0.5231212249999686,
       "earnedMark": 141
+    },
+    "1439776289795080233": {
+      "name": "Larped_fallen",
+      "coins": 6000,
+      "lastDaily": "2026-12-07T01:08:04.103Z",
+      "incomeAt": "2026-12-07T01:08:04.104Z",
+      "badges": {
+        "first": "2026-12-01T22:00:15.513Z",
+        "legend": "2026-12-01T22:00:15.513Z",
+        "fortress": "2026-12-02T00:03:20.585Z",
+        "golden": "2026-12-02T02:00:15.236Z",
+        "trader": "2026-12-02T02:08:16.070Z",
+        "collector": "2026-12-03T00:00:16.660Z",
+        "rich": "2026-12-04T00:00:19.559Z",
+        "busted": "2026-12-04T00:01:39.201Z",
+        "holiday": "2026-12-04T03:00:19.755Z",
+        "fullhouse": "2026-12-05T05:00:15.027Z"
+      },
+      "starter": "pending",
+      "streak": 1,
+      "bestStreak": 1
     }
   },
   "swaps": {},
