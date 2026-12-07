@@ -28,7 +28,7 @@
       "name": "fallen",
       "coins": 6071,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:03:30.949Z",
+      "incomeAt": "2026-12-07T00:03:33.259Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -42,7 +42,7 @@
       "streak": 1,
       "bestStreak": 1,
       "earned": 9,
-      "frac": 0.3153419333333334,
+      "frac": 0.4538649333333334,
       "stats": {
         "pets": 1
       },
@@ -52,9 +52,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 4657,
+      "coins": 4658,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:03:30.949Z",
+      "incomeAt": "2026-12-07T00:03:33.259Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -70,8 +70,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 24,
-      "frac": 0.3666178333333292,
+      "earned": 25,
+      "frac": 0.031705333333329255,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -633,9 +633,9 @@
     "endsAt": "2027-01-03T04:59:00.000Z"
   },
   "topCat": {
-    "uid": "1168525748085198848",
-    "since": "2026-12-07T00:02:43.539Z",
-    "synced": true
+    "uid": "1240469379414622300",
+    "since": "2026-12-07T00:03:33.259Z",
+    "synced": false
   },
   "topCatAnnouncedAt": "2026-12-07T00:00:51.572Z"
 }
