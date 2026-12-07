@@ -26,9 +26,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6071,
+      "coins": 5573,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:03:34.884Z",
+      "incomeAt": "2026-12-07T00:04:03.437Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -41,10 +41,11 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 9,
-      "frac": 0.5513107666666667,
+      "earned": 11,
+      "frac": 0.26353899999999975,
       "stats": {
-        "pets": 1
+        "pets": 1,
+        "shopSpent": 500
       },
       "petTimes": [
         1796601657135
@@ -52,9 +53,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 4658,
+      "coins": 4666,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:03:34.884Z",
+      "incomeAt": "2026-12-07T00:04:03.437Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -70,8 +71,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 25,
-      "frac": 0.4995699166666625,
+      "earned": 33,
+      "frac": 0.7204544999999936,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -85,6 +86,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T00:04:03.438Z",
+      "text": "fallen bought a Fish Treat"
+    },
     {
       "t": "2026-12-07T00:02:41.664Z",
       "text": "BigMexicanWomen bought a Fish Treat"
@@ -323,7 +328,8 @@
   },
   "respawn": [],
   "treats": {
-    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T02:02:41.663Z"
+    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T02:02:41.663Z",
+    "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T02:04:03.437Z"
   },
   "adventDay": "2026-12-6",
   "inviteCodes": {},
