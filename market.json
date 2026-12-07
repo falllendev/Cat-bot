@@ -26,9 +26,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6068,
+      "coins": 6071,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:02:46.356Z",
+      "incomeAt": "2026-12-07T00:03:30.949Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -41,8 +41,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 6,
-      "frac": 0.6412483666666668,
+      "earned": 9,
+      "frac": 0.3153419333333334,
       "stats": {
         "pets": 1
       },
@@ -52,9 +52,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 4389,
+      "coins": 4657,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:02:46.356Z",
+      "incomeAt": "2026-12-07T00:03:30.949Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -70,12 +70,16 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 11,
-      "frac": 0.5275499166666653,
+      "earned": 24,
+      "frac": 0.3666178333333292,
       "stats": {
-        "shopSpent": 1622
+        "shopSpent": 1622,
+        "pets": 1
       },
-      "yarnUntil": "2026-12-07T02:02:32.840Z"
+      "yarnUntil": "2026-12-07T02:02:32.840Z",
+      "petTimes": [
+        1796601810949
+      ]
     }
   },
   "swaps": {},
@@ -310,7 +314,8 @@
   "economy": 2,
   "jailed": {},
   "petAt": {
-    "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:57.135Z"
+    "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:57.135Z",
+    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T00:03:30.949Z"
   },
   "board": {
     "channelId": "1577132032327417948",
