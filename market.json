@@ -26,9 +26,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 5573,
+      "coins": 4574,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:04:03.437Z",
+      "incomeAt": "2026-12-07T00:04:17.549Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -41,21 +41,22 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 11,
-      "frac": 0.26353899999999975,
+      "earned": 12,
+      "frac": 0.9560381999999998,
       "stats": {
         "pets": 1,
-        "shopSpent": 500
+        "shopSpent": 1500
       },
       "petTimes": [
         1796601657135
-      ]
+      ],
+      "yarnUntil": "2026-12-07T02:04:17.549Z"
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 4666,
+      "coins": 4670,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:04:03.437Z",
+      "incomeAt": "2026-12-07T00:04:17.549Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -71,8 +72,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 33,
-      "frac": 0.7204544999999936,
+      "earned": 37,
+      "frac": 0.7835344999999929,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -86,6 +87,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T00:04:17.549Z",
+      "text": "fallen bought a Yarn Ball"
+    },
     {
       "t": "2026-12-07T00:04:03.438Z",
       "text": "fallen bought a Fish Treat"
