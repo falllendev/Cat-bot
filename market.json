@@ -141,9 +141,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 33619,
+      "coins": 33644,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -156,8 +156,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 29057,
-      "frac": 0.7513766833310598,
+      "earned": 29082,
+      "frac": 0.5401333333310596,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -170,9 +170,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 25969,
+      "coins": 25996,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -188,8 +188,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 26034,
-      "frac": 0.7072253500007832,
+      "earned": 26061,
+      "frac": 0.8088493750007828,
       "stats": {
         "shopSpent": 7571,
         "pets": 3
@@ -204,23 +204,23 @@
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 18565,
+      "coins": 18571,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 8565,
-      "frac": 0.8700031166664903,
+      "earned": 8571,
+      "frac": 0.07538949166649012,
       "earnedMark": 8270
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 11009,
+      "coins": 11012,
       "lastDaily": "2026-12-07T01:08:04.103Z",
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -236,15 +236,15 @@
       "starter": "cat-mx988ksz-2yw5.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 5009,
-      "frac": 0.2669735666666302,
+      "earned": 5012,
+      "frac": 0.91968066666663,
       "earnedMark": 4801
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 15353,
+      "coins": 15362,
       "lastDaily": "2026-12-07T01:25:34.122Z",
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -258,21 +258,21 @@
       "starter": "IMG_0821.jpeg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 9353,
-      "frac": 0.7633242999998373,
+      "earned": 9362,
+      "frac": 0.03848664999983775,
       "earnedMark": 8883
     },
     "1127085919481118860": {
       "name": "USA",
-      "coins": 6004,
+      "coins": 6006,
       "lastDaily": "2026-12-07T10:17:55.532Z",
-      "incomeAt": "2026-12-07T10:18:49.882Z",
+      "incomeAt": "2026-12-07T10:19:09.559Z",
       "starter": "IMG_0208.jpeg",
       "streak": 1,
       "bestStreak": 1,
       "badges": {},
-      "earned": 4,
-      "frac": 0.5851957333333333
+      "earned": 6,
+      "frac": 0.31545993333333344
     }
   },
   "swaps": {},
@@ -650,7 +650,8 @@
   "adventDay": "2026-12-6",
   "inviteCodes": {
     "HqPMb79t8e": "1168525748085198848",
-    "DH2ebQQ6j6": "1127085919481118860"
+    "DH2ebQQ6j6": "1127085919481118860",
+    "s35jVtZJJZ": "1240469379414622300"
   },
   "memberSeen": {
     "155149108183695360": "2026-12-06T22:32:02.140Z",
@@ -716,7 +717,8 @@
     "mfCDWHZ9e": 4,
     "vTEemDdMp": 0,
     "zGfYu2sut": 1,
-    "DH2ebQQ6j6": 0
+    "DH2ebQQ6j6": 0,
+    "s35jVtZJJZ": 0
   },
   "invites": {
     "1540189015938965555": {
