@@ -5,7 +5,26 @@
   "ownership": {},
   "acquired": {},
   "forSale": {},
-  "users": {},
+  "users": {
+    "1168525748085198848": {
+      "name": "fallen",
+      "coins": 6000,
+      "lastDaily": "2026-12-07T00:00:49.684Z",
+      "incomeAt": "2026-12-07T00:00:49.684Z",
+      "badges": {
+        "first": "2026-12-02T02:02:33.754Z",
+        "trader": "2026-12-02T02:02:33.754Z",
+        "busted": "2026-12-03T13:05:23.579Z",
+        "golden": "2026-12-04T17:08:22.265Z",
+        "rich": "2026-12-04T18:00:16.886Z",
+        "holiday": "2026-12-04T18:00:16.886Z",
+        "collector": "2026-12-06T20:17:30.922Z"
+      },
+      "starter": "pending",
+      "streak": 1,
+      "bestStreak": 1
+    }
+  },
   "swaps": {},
   "listing": null,
   "log": [
