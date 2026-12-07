@@ -22,19 +22,21 @@
   },
   "ownership": {
     "cat-mx9fm1pn-g1q0.jpg": "1168525748085198848",
-    "cat-mx7k0u30-gaeu.jpg": "1240469379414622300"
+    "cat-mx7k0u30-gaeu.jpg": "1240469379414622300",
+    "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": "1322382727579959340"
   },
   "acquired": {
     "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:55.609Z",
-    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T00:01:17.713Z"
+    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T00:01:17.713Z",
+    "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": "2026-12-07T00:50:34.820Z"
   },
   "forSale": {},
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 4987,
+      "coins": 4991,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:50:09.460Z",
+      "incomeAt": "2026-12-07T00:50:34.819Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -47,8 +49,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 425,
-      "frac": 0.513362283333354,
+      "earned": 429,
+      "frac": 0.3150990333333539,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -60,9 +62,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 5463,
+      "coins": 5470,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:50:09.460Z",
+      "incomeAt": "2026-12-07T00:50:34.819Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -78,8 +80,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 830,
-      "frac": 0.10457658333325792,
+      "earned": 837,
+      "frac": 0.40585533333325685,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -88,11 +90,30 @@
       "petTimes": [
         1796601810949
       ]
+    },
+    "1322382727579959340": {
+      "name": "Hayato",
+      "coins": 10000,
+      "lastDaily": null,
+      "incomeAt": "2026-12-07T00:50:34.820Z",
+      "starter": "pending",
+      "badges": {
+        "first": "2026-12-07T00:50:34.877Z",
+        "holiday": "2026-12-07T00:50:34.877Z"
+      }
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T00:50:34.877Z",
+      "text": "Hayato earned 🐾 First Paws, 🎄 Holiday Spirit"
+    },
+    {
+      "t": "2026-12-07T00:50:34.820Z",
+      "text": "Hayato claimed Cat #3"
+    },
     {
       "t": "2026-12-07T00:50:07.648Z",
       "text": "📣 Hayato joined the server (invited by a member)"
@@ -128,15 +149,7 @@
   ],
   "settings": {},
   "paused": false,
-  "drops": [
-    {
-      "photo": "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg",
-      "messageId": "1579298939172032513",
-      "channelId": "1539772559975915580",
-      "at": "2026-12-07T00:50:07.648Z",
-      "join": "1322382727579959340"
-    }
-  ],
+  "drops": [],
   "adminLog": [
     {
       "t": "2026-12-07T00:00:19.019Z",
