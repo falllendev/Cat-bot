@@ -41,9 +41,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 4991,
+      "coins": 4992,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:50:37.279Z",
+      "incomeAt": "2026-12-07T00:50:40.711Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -56,8 +56,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 429,
-      "frac": 0.6838940333333539,
+      "earned": 430,
+      "frac": 0.198408033333354,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -69,9 +69,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 5471,
+      "coins": 5472,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:50:37.279Z",
+      "incomeAt": "2026-12-07T00:50:40.711Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -87,8 +87,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 838,
-      "frac": 0.11413033333325684,
+      "earned": 839,
+      "frac": 0.10226033333325679,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -100,16 +100,16 @@
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 10000,
+      "coins": 10001,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T00:50:37.279Z",
+      "incomeAt": "2026-12-07T00:50:40.711Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 0,
-      "frac": 0.40235387499999997
+      "earned": 1,
+      "frac": 0.24636847499999992
     }
   },
   "swaps": {},
@@ -694,11 +694,11 @@
     "endsAt": "2027-01-03T04:59:00.000Z"
   },
   "topCat": {
-    "uid": "1240469379414622300",
-    "since": "2026-12-07T00:03:33.259Z",
-    "synced": true
+    "uid": "1322382727579959340",
+    "since": "2026-12-07T00:50:40.711Z",
+    "synced": false
   },
-  "topCatAnnouncedAt": "2026-12-07T00:00:51.572Z",
+  "topCatAnnouncedAt": "2026-12-07T00:50:40.711Z",
   "joinDropTimes": [
     "2026-12-07T00:50:07.648Z"
   ]
