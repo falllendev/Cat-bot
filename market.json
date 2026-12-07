@@ -57,9 +57,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 5237,
+      "coins": 5238,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T01:18:38.593Z",
+      "incomeAt": "2026-12-07T01:18:43.167Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -72,8 +72,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 675,
-      "frac": 0.4638498666666635,
+      "earned": 676,
+      "frac": 0.1236493666666636,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -86,9 +86,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 7395,
+      "coins": 7897,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T01:18:38.593Z",
+      "incomeAt": "2026-12-07T01:18:43.167Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -104,38 +104,39 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 2009,
-      "frac": 0.3305801999999858,
+      "earned": 2013,
+      "frac": 0.49250091666665163,
       "stats": {
         "shopSpent": 1622,
-        "pets": 2
+        "pets": 3
       },
       "yarnUntil": "2026-12-07T02:02:32.840Z",
       "petTimes": [
         1796601810949,
-        1796606318594
+        1796606318594,
+        1796606323167
       ],
       "earnedMark": 1003
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 10413,
+      "coins": 10414,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T01:18:38.593Z",
+      "incomeAt": "2026-12-07T01:18:43.167Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 413,
-      "frac": 0.13179372499993747,
+      "earned": 414,
+      "frac": 0.2535672249999372,
       "earnedMark": 141
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
       "coins": 6031,
       "lastDaily": "2026-12-07T01:08:04.103Z",
-      "incomeAt": "2026-12-07T01:18:38.593Z",
+      "incomeAt": "2026-12-07T01:18:43.167Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -152,7 +153,7 @@
       "streak": 1,
       "bestStreak": 1,
       "earned": 31,
-      "frac": 0.7606917333333278
+      "frac": 0.9906114666666612
     }
   },
   "swaps": {},
@@ -420,7 +421,7 @@
   "jailed": {},
   "petAt": {
     "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:57.135Z",
-    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T00:03:30.949Z",
+    "cat-mx7k0u30-gaeu.jpg": "2026-12-07T01:18:43.167Z",
     "IMG_2938.jpeg": "2026-12-07T01:18:38.594Z"
   },
   "board": {
