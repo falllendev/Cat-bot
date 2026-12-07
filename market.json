@@ -19,9 +19,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6000,
+      "coins": 6062,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:00:55.607Z",
+      "incomeAt": "2026-12-07T00:00:57.134Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -33,7 +33,15 @@
       },
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
-      "bestStreak": 1
+      "bestStreak": 1,
+      "earned": 0,
+      "frac": 0.0915691,
+      "stats": {
+        "pets": 1
+      },
+      "petTimes": [
+        1796601657135
+      ]
     }
   },
   "swaps": {},
@@ -255,7 +263,9 @@
   ],
   "economy": 2,
   "jailed": {},
-  "petAt": {},
+  "petAt": {
+    "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:57.135Z"
+  },
   "board": {
     "channelId": "1577132032327417948",
     "messageId": "1577135076981080125"
