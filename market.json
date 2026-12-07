@@ -1,28 +1,34 @@
 {
   "version": 1,
-  "nextId": 5,
+  "nextId": 6,
   "photos": {
     "cat-mx9fm1pn-g1q0.jpg": {
       "id": 1,
       "tier": "Common",
-      "value": 1799,
+      "value": 1731,
       "holiday": 2026
     },
     "cat-mx7k0u30-gaeu.jpg": {
       "id": 2,
       "tier": "Common",
-      "value": 3455
+      "value": 3511
     },
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": {
       "id": 3,
       "tier": "Uncommon",
-      "value": 3927,
+      "value": 3922,
       "holiday": 2026
     },
     "IMG_0891.jpeg": {
       "id": 4,
       "tier": "Common",
-      "value": 2469
+      "value": 2455
+    },
+    "IMG_2938.jpeg": {
+      "id": 5,
+      "tier": "Rare",
+      "value": 8231,
+      "holiday": 2026
     }
   },
   "ownership": {
@@ -41,9 +47,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 4992,
+      "coins": 5077,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:50:42.423Z",
+      "incomeAt": "2026-12-07T01:00:10.881Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -56,8 +62,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 430,
-      "frac": 0.45506536666668734,
+      "earned": 515,
+      "frac": 0.6763938666666718,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -65,13 +71,14 @@
       "petTimes": [
         1796601657135
       ],
-      "yarnUntil": "2026-12-07T02:04:17.549Z"
+      "yarnUntil": "2026-12-07T02:04:17.549Z",
+      "earnedMark": 515
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 5472,
+      "coins": 5636,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:50:42.423Z",
+      "incomeAt": "2026-12-07T01:00:10.881Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -87,8 +94,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 839,
-      "frac": 0.5951736666665901,
+      "earned": 1003,
+      "frac": 0.2637061666665943,
       "stats": {
         "shopSpent": 1622,
         "pets": 1
@@ -96,24 +103,31 @@
       "yarnUntil": "2026-12-07T02:02:32.840Z",
       "petTimes": [
         1796601810949
-      ]
+      ],
+      "earnedMark": 1003
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 10001,
+      "coins": 10141,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T00:50:42.423Z",
+      "incomeAt": "2026-12-07T01:00:10.881Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 1,
-      "frac": 0.6673920749999999
+      "earned": 141,
+      "frac": 0.4654257249999887,
+      "earnedMark": 141
     }
   },
   "swaps": {},
-  "listing": null,
+  "listing": {
+    "photo": "IMG_2938.jpeg",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-12-07T01:00:10.882Z"
+  },
   "log": [
     {
       "t": "2026-12-07T00:50:37.286Z",
@@ -701,5 +715,6 @@
   "topCatAnnouncedAt": "2026-12-07T00:50:40.711Z",
   "joinDropTimes": [
     "2026-12-07T00:50:07.648Z"
-  ]
+  ],
+  "lastWasRespawn": false
 }
