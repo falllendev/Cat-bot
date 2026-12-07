@@ -26,9 +26,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6066,
+      "coins": 6067,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:02:05.536Z",
+      "incomeAt": "2026-12-07T00:02:32.839Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -41,8 +41,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 4,
-      "frac": 0.19340903333333348,
+      "earned": 5,
+      "frac": 0.8306789333333335,
       "stats": {
         "pets": 1
       },
@@ -52,9 +52,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 6005,
+      "coins": 5008,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T00:02:05.536Z",
+      "incomeAt": "2026-12-07T00:02:32.839Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -70,13 +70,21 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 5,
-      "frac": 0.5076154999999989
+      "earned": 8,
+      "frac": 0.652010999999999,
+      "stats": {
+        "shopSpent": 1000
+      },
+      "yarnUntil": "2026-12-07T02:02:32.840Z"
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2026-12-07T00:02:32.840Z",
+      "text": "BigMexicanWomen bought a Yarn Ball"
+    },
     {
       "t": "2026-12-07T00:01:17.713Z",
       "text": "🎁 BigMexicanWomen got a starter cat: Cat #2"
