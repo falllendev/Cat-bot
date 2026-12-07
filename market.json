@@ -10,7 +10,7 @@
       "name": "fallen",
       "coins": 6000,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:00:51.571Z",
+      "incomeAt": "2026-12-07T00:00:53.637Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -557,7 +557,7 @@
   "topCat": {
     "uid": "1168525748085198848",
     "since": "2026-12-07T00:00:51.572Z",
-    "synced": false
+    "synced": true
   },
   "topCatAnnouncedAt": "2026-12-07T00:00:51.572Z"
 }
