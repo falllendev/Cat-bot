@@ -161,9 +161,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 36752,
+      "coins": 36876,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -176,8 +176,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 32190,
-      "frac": 0.27497514999808903,
+      "earned": 32314,
+      "frac": 0.4231664416647476,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -190,9 +190,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 29597,
+      "coins": 30530,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -208,39 +208,40 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 29662,
-      "frac": 0.7664051000005725,
+      "earned": 29822,
+      "frac": 0.024774775000565796,
       "stats": {
         "shopSpent": 7571,
-        "pets": 3
+        "pets": 4
       },
       "yarnUntil": "2026-12-07T11:04:57.978Z",
       "petTimes": [
         1796601810949,
         1796606318594,
-        1796606323167
+        1796606323167,
+        1796641317948
       ],
       "earnedMark": 29657
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 19223,
+      "coins": 19251,
       "lastDaily": null,
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z"
       },
-      "earned": 9223,
-      "frac": 0.7173086999998641,
+      "earned": 9251,
+      "frac": 0.24785992499986875,
       "earnedMark": 9222
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 11470,
+      "coins": 11490,
       "lastDaily": "2026-12-07T01:08:04.103Z",
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -256,15 +257,15 @@
       "starter": "cat-mx988ksz-2yw5.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 5470,
-      "frac": 0.892224433333211,
+      "earned": 5490,
+      "frac": 0.29214873333321023,
       "earnedMark": 5470
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 16399,
+      "coins": 16441,
       "lastDaily": "2026-12-07T01:25:34.122Z",
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -278,21 +279,21 @@
       "starter": "IMG_0821.jpeg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 10399,
-      "frac": 0.5035479999998178,
+      "earned": 10441,
+      "frac": 0.49615291666648176,
       "earnedMark": 10398
     },
     "1127085919481118860": {
       "name": "USA",
-      "coins": 6223,
+      "coins": 6232,
       "lastDaily": "2026-12-07T10:17:55.532Z",
-      "incomeAt": "2026-12-07T11:00:16.536Z",
+      "incomeAt": "2026-12-07T11:01:57.947Z",
       "starter": "IMG_0208.jpeg",
       "streak": 1,
       "bestStreak": 1,
       "badges": {},
-      "earned": 223,
-      "frac": 0.24109480000001504,
+      "earned": 232,
+      "frac": 0.043569600000013864,
       "earnedMark": 222
     }
   },
@@ -670,7 +671,7 @@
   "petAt": {
     "cat-mx9fm1pn-g1q0.jpg": "2026-12-07T00:00:57.135Z",
     "cat-mx7k0u30-gaeu.jpg": "2026-12-07T01:18:43.167Z",
-    "IMG_2938.jpeg": "2026-12-07T01:18:38.594Z"
+    "IMG_2938.jpeg": "2026-12-07T11:01:57.948Z"
   },
   "board": {
     "channelId": "1577132032327417948",
