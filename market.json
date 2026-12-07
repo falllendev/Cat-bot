@@ -19,9 +19,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 6062,
+      "coins": 6063,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-07T00:00:57.134Z",
+      "incomeAt": "2026-12-07T00:01:15.362Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -34,14 +34,35 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 0,
-      "frac": 0.0915691,
+      "earned": 1,
+      "frac": 0.18464150000000012,
       "stats": {
         "pets": 1
       },
       "petTimes": [
         1796601657135
       ]
+    },
+    "1240469379414622300": {
+      "name": "BigMexicanWomen",
+      "coins": 6000,
+      "lastDaily": "2026-12-07T00:01:15.362Z",
+      "incomeAt": "2026-12-07T00:01:15.362Z",
+      "badges": {
+        "first": "2026-12-01T22:59:49.088Z",
+        "legend": "2026-12-01T22:59:49.088Z",
+        "fortress": "2026-12-01T22:59:49.088Z",
+        "collector": "2026-12-01T23:01:06.727Z",
+        "golden": "2026-12-01T23:01:06.727Z",
+        "trader": "2026-12-02T02:07:02.716Z",
+        "spender": "2026-12-02T11:03:05.957Z",
+        "rich": "2026-12-02T22:00:14.322Z",
+        "holiday": "2026-12-04T09:00:47.684Z",
+        "fullhouse": "2026-12-04T11:33:44.309Z"
+      },
+      "starter": "pending",
+      "streak": 1,
+      "bestStreak": 1
     }
   },
   "swaps": {},
