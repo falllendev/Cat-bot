@@ -1,664 +1,670 @@
 {
   "version": 1,
-  "nextId": 121,
+  "nextId": 122,
   "photos": {
     "cat-mx9fm1pn-g1q0.jpg": {
       "id": 1,
       "tier": "Common",
-      "value": 1240,
+      "value": 1220,
       "holiday": 2026
     },
     "cat-mx7k0u30-gaeu.jpg": {
       "id": 2,
       "tier": "Common",
-      "value": 2749
+      "value": 2756
     },
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg": {
       "id": 3,
       "tier": "Uncommon",
-      "value": 4071,
+      "value": 4041,
       "holiday": 2026
     },
     "IMG_0891.jpeg": {
       "id": 4,
       "tier": "Common",
-      "value": 1767
+      "value": 1801
     },
     "IMG_2938.jpeg": {
       "id": 5,
       "tier": "Rare",
-      "value": 8012,
+      "value": 8102,
       "holiday": 2026
     },
     "cat-mx988ksz-2yw5.jpg": {
       "id": 6,
       "tier": "Common",
-      "value": 2236,
+      "value": 2294,
       "holiday": 2026
     },
     "IMG_0821.jpeg": {
       "id": 7,
       "tier": "Common",
-      "value": 2237
+      "value": 2291
     },
     "IMG_0372.jpeg": {
       "id": 8,
       "tier": "Uncommon",
-      "value": 5617,
+      "value": 5461,
       "holiday": 2026
     },
     "IMG_0266.jpeg": {
       "id": 9,
       "tier": "Common",
-      "value": 4028
+      "value": 4101
     },
     "IMG_1759.jpeg": {
       "id": 10,
       "tier": "Uncommon",
-      "value": 4574
+      "value": 4587
     },
     "cat-mx9fm2z9-rmh2.jpg": {
       "id": 11,
       "tier": "Rare",
-      "value": 7009
+      "value": 7124
     },
     "IMG_0235.JPG": {
       "id": 12,
       "tier": "Rare",
-      "value": 11331
+      "value": 11716
     },
     "cat-mx9fm45t-m0up.jpg": {
       "id": 13,
       "tier": "Common",
-      "value": 2305,
+      "value": 2362,
       "holiday": 2026
     },
     "cat-mx83e95v-3f38.jpg": {
       "id": 14,
       "tier": "Common",
-      "value": 1630
+      "value": 1591
     },
     "IMG_0193 2.jpeg": {
       "id": 15,
       "tier": "Golden",
-      "value": 32203
+      "value": 31259
     },
     "cat-mx1ajps9-6240.jpg": {
       "id": 16,
       "tier": "Common",
-      "value": 2534
+      "value": 2642
     },
     "IMG_0960.jpeg": {
       "id": 17,
       "tier": "Common",
-      "value": 1296
+      "value": 1338
     },
     "IMG_0208.jpeg": {
       "id": 18,
       "tier": "Common",
-      "value": 2859
+      "value": 2814
     },
     "IMG_4999.jpeg": {
       "id": 19,
       "tier": "Common",
-      "value": 1782
+      "value": 1853
     },
     "cat-mx7k0xek-m9go.jpg": {
       "id": 20,
       "tier": "Common",
-      "value": 3332
+      "value": 3497
     },
     "IMG_0401.jpeg": {
       "id": 21,
       "tier": "Common",
-      "value": 3428
+      "value": 3464
     },
     "IMG_5148 3.jpeg": {
       "id": 22,
       "tier": "Common",
-      "value": 4206
+      "value": 4133
     },
     "IMG_2685.jpeg": {
       "id": 23,
       "tier": "Rare",
-      "value": 12511,
+      "value": 12363,
       "holiday": 2026
     },
     "cat-mx1ajqvf-3767.jpg": {
       "id": 24,
       "tier": "Common",
-      "value": 4284
+      "value": 4486
     },
     "cat-mx1ajf94-8sf8.jpg": {
       "id": 25,
       "tier": "Common",
-      "value": 2965
+      "value": 3067
     },
     "IMG_0841.jpeg": {
       "id": 26,
       "tier": "Common",
-      "value": 3339,
+      "value": 3251,
       "holiday": 2026
     },
     "IMG_2598.jpeg": {
       "id": 27,
       "tier": "Common",
-      "value": 1547,
+      "value": 1490,
       "holiday": 2026
     },
     "IMG_0363.jpeg": {
       "id": 28,
       "tier": "Rare",
-      "value": 6588
+      "value": 6910
     },
     "cat-mx1ajgns-q0f9.jpg": {
       "id": 29,
       "tier": "Common",
-      "value": 2132
+      "value": 2217
     },
     "IMG_0035.jpeg": {
       "id": 30,
       "tier": "Golden",
-      "value": 49728
+      "value": 51886
     },
     "IMG_0397.jpeg": {
       "id": 31,
       "tier": "Common",
-      "value": 2927
+      "value": 2995
     },
     "cat-mx83e7r2-xt6j.jpg": {
       "id": 32,
       "tier": "Common",
-      "value": 2778
+      "value": 2671
     },
     "cat-mx1ajlz0-hl4h.jpg": {
       "id": 33,
       "tier": "Common",
-      "value": 2364,
+      "value": 2406,
       "holiday": 2026
     },
     "cat-mx7k0vom-z5jk.jpg": {
       "id": 34,
       "tier": "Rare",
-      "value": 6583,
+      "value": 6432,
       "holiday": 2026
     },
     "IMG_7199.jpeg": {
       "id": 35,
       "tier": "Common",
-      "value": 2070
+      "value": 1999
     },
     "IMG_0398.jpeg": {
       "id": 36,
       "tier": "Rare",
-      "value": 7523
+      "value": 7256
     },
     "cat-mx1ajkpd-qj39.jpg": {
       "id": 37,
       "tier": "Uncommon",
-      "value": 4656
+      "value": 4461
     },
     "cat-mx1ajoiu-j6z1.jpg": {
       "id": 38,
       "tier": "Common",
-      "value": 1745
+      "value": 1829
     },
     "IMG_0996.jpeg": {
       "id": 39,
       "tier": "Common",
-      "value": 2343,
+      "value": 2400,
       "holiday": 2026
     },
     "IMG_0402.jpeg": {
       "id": 40,
       "tier": "Common",
-      "value": 2364,
+      "value": 2367,
       "holiday": 2026
     },
     "cat-mx8yux20-2ad8.jpg": {
       "id": 41,
       "tier": "Legendary",
-      "value": 15663,
+      "value": 15238,
       "holiday": 2026
     },
     "IMG_2607.jpeg": {
       "id": 42,
       "tier": "Common",
-      "value": 2433
+      "value": 2480
     },
     "IMG_0382.jpeg": {
       "id": 43,
       "tier": "Common",
-      "value": 2696
+      "value": 2797
     },
     "cat-mx1ajrx0-66sy.jpg": {
       "id": 44,
       "tier": "Common",
-      "value": 2054
+      "value": 2083
     },
     "cat-mx1ajdub-4miw.jpg": {
       "id": 45,
       "tier": "Uncommon",
-      "value": 5389
+      "value": 5181
     },
     "IMG_0053.jpeg": {
       "id": 46,
       "tier": "Rare",
-      "value": 10138,
+      "value": 10267,
       "holiday": 2026
     },
     "IMG_0397 2.jpeg": {
       "id": 47,
       "tier": "Rare",
-      "value": 7087
+      "value": 7082
     },
     "IMG_4253.jpeg": {
       "id": 48,
       "tier": "Common",
-      "value": 3237
+      "value": 3191
     },
     "cat-mx1as1zm-9uai.jpg": {
       "id": 49,
       "tier": "Common",
-      "value": 1920
+      "value": 1895
     },
     "IMG_2618.jpeg": {
       "id": 50,
       "tier": "Rare",
-      "value": 6959
+      "value": 6815
     },
     "IMG_0235 2.JPG": {
       "id": 51,
       "tier": "Rare",
-      "value": 11368
+      "value": 11918
     },
     "IMG_0822.jpeg": {
       "id": 52,
       "tier": "Common",
-      "value": 2134
+      "value": 2071
     },
     "cat-mx8yusnc-r5mg.jpg": {
       "id": 53,
       "tier": "Common",
-      "value": 3040,
+      "value": 3009,
       "holiday": 2026
     },
     "cat-mx7ksisf-eire.jpg": {
       "id": 54,
       "tier": "Common",
-      "value": 1912
+      "value": 1940
     },
     "IMG_0192.jpeg": {
       "id": 55,
       "tier": "Uncommon",
-      "value": 4489,
+      "value": 4608,
       "holiday": 2026
     },
     "IMG_0856.JPG": {
       "id": 56,
       "tier": "Common",
-      "value": 2809
+      "value": 2777
     },
     "IMG_2650.jpeg": {
       "id": 57,
       "tier": "Common",
-      "value": 1394
+      "value": 1454
     },
     "IMG_0838.jpeg": {
       "id": 58,
       "tier": "Rare",
-      "value": 11662,
+      "value": 11393,
       "holiday": 2026
     },
     "cat-mx1aji2s-ntdt.jpg": {
       "id": 59,
       "tier": "Common",
-      "value": 2752
+      "value": 2645
     },
     "IMG_0905.jpeg": {
       "id": 60,
       "tier": "Common",
-      "value": 1591
+      "value": 1605
     },
     "IMG_0193.jpeg": {
       "id": 61,
       "tier": "Uncommon",
-      "value": 6012
+      "value": 5792
     },
     "IMG_2619.jpeg": {
       "id": 62,
       "tier": "Common",
-      "value": 2304
+      "value": 2206
     },
     "IMG_0057.jpeg": {
       "id": 63,
       "tier": "Uncommon",
-      "value": 4522
+      "value": 4454
     },
     "IMG_0359.jpeg": {
       "id": 64,
       "tier": "Common",
-      "value": 3038
+      "value": 3177
     },
     "IMG_3978.jpeg": {
       "id": 65,
       "tier": "Common",
-      "value": 2776
+      "value": 2875
     },
     "IMG_5569.jpeg": {
       "id": 66,
       "tier": "Rare",
-      "value": 12419
+      "value": 11944
     },
     "IMG_0179.jpeg": {
       "id": 67,
       "tier": "Common",
-      "value": 2346,
+      "value": 2373,
       "holiday": 2026
     },
     "cat-mx7kqf30-lrjc.jpg": {
       "id": 68,
       "tier": "Uncommon",
-      "value": 4565,
+      "value": 4354,
       "holiday": 2026
     },
     "cat-mx8yuvc2-06ar.jpg": {
       "id": 69,
       "tier": "Rare",
-      "value": 8025
+      "value": 8342
     },
     "IMG_5376.jpeg": {
       "id": 70,
       "tier": "Uncommon",
-      "value": 3062
+      "value": 3048
     },
     "IMG_0409.jpeg": {
       "id": 71,
       "tier": "Common",
-      "value": 1560
+      "value": 1568
     },
     "IMG_4314.jpeg": {
       "id": 72,
       "tier": "Common",
-      "value": 3541
+      "value": 3528
     },
     "IMG_0407.jpeg": {
       "id": 73,
       "tier": "Common",
-      "value": 2405
+      "value": 2497
     },
     "IMG_0839.jpeg": {
       "id": 74,
       "tier": "Common",
-      "value": 1113
+      "value": 1165
     },
     "IMG_4331.jpeg": {
       "id": 75,
       "tier": "Common",
-      "value": 2361,
+      "value": 2454,
       "holiday": 2026
     },
     "IMG_0862.jpeg": {
       "id": 76,
       "tier": "Common",
-      "value": 3928
+      "value": 3907
     },
     "IMG_0404.jpeg": {
       "id": 77,
       "tier": "Uncommon",
-      "value": 5333
+      "value": 5480
     },
     "cat-mx2fyknf-gxnw.jpg": {
       "id": 78,
       "tier": "Uncommon",
-      "value": 4982,
+      "value": 5147,
       "holiday": 2026
     },
     "IMG_0368.jpeg": {
       "id": 79,
       "tier": "Golden",
-      "value": 37001
+      "value": 36527
     },
     "IMG_5148.jpeg": {
       "id": 80,
       "tier": "Rare",
-      "value": 9416
+      "value": 8982
     },
     "cat-mx1ajjas-kd0f.jpg": {
       "id": 81,
       "tier": "Golden",
-      "value": 40959,
+      "value": 41189,
       "beds": 1
     },
     "IMG_0054.jpeg": {
       "id": 82,
       "tier": "Uncommon",
-      "value": 4917
+      "value": 5122
     },
     "cat-mx8yuu0x-kz12.jpg": {
       "id": 83,
       "tier": "Uncommon",
-      "value": 4632
+      "value": 4833
     },
     "cat-mx1ajn74-gar1.jpg": {
       "id": 84,
       "tier": "Common",
-      "value": 1674
+      "value": 1639
     },
     "cat-mx2g40xu-lno7.jpg": {
       "id": 85,
       "tier": "Common",
-      "value": 2847
+      "value": 2748
     },
     "IMG_4316.jpeg": {
       "id": 86,
       "tier": "Legendary",
-      "value": 25932
+      "value": 25621
     },
     "cat-mx8121f6-8f0y.jpg": {
       "id": 87,
       "tier": "Common",
-      "value": 2889
+      "value": 2947
     },
     "IMG_0907.jpeg": {
       "id": 88,
       "tier": "Golden",
-      "value": 37842
+      "value": 38255
     },
     "IMG_0295.jpeg": {
       "id": 89,
       "tier": "Uncommon",
-      "value": 6627,
+      "value": 6450,
       "holiday": 2026
     },
     "IMG_0889.jpeg": {
       "id": 90,
       "tier": "Common",
-      "value": 2800
+      "value": 2693
     },
     "IMG_5148.jpeg#e2": {
       "id": 91,
       "tier": "Uncommon",
-      "value": 5967,
+      "value": 6195,
       "edition": 2
     },
     "IMG_2650.jpeg#e2": {
       "id": 92,
       "tier": "Common",
-      "value": 2104,
+      "value": 2008,
       "edition": 2
     },
     "IMG_0035.jpeg#e2": {
       "id": 93,
       "tier": "Uncommon",
-      "value": 4446,
+      "value": 4643,
       "edition": 2
     },
     "80602208322__BF242D97-FC5E-4C40-B718-8C41FF62EE3A.jpeg#e2": {
       "id": 94,
       "tier": "Common",
-      "value": 3645,
+      "value": 3604,
       "edition": 2
     },
     "cat-mx2g40xu-lno7.jpg#e2": {
       "id": 95,
       "tier": "Common",
-      "value": 1564,
+      "value": 1553,
       "edition": 2
     },
     "IMG_5148 3.jpeg#e2": {
       "id": 96,
       "tier": "Common",
-      "value": 4039,
+      "value": 4072,
       "edition": 2
     },
     "IMG_4999.jpeg#e2": {
       "id": 97,
       "tier": "Common",
-      "value": 2161,
+      "value": 2117,
       "edition": 2
     },
     "cat-mx8yuvc2-06ar.jpg#e2": {
       "id": 98,
       "tier": "Common",
-      "value": 2391,
+      "value": 2466,
       "edition": 2
     },
     "IMG_0841.jpeg#e2": {
       "id": 99,
       "tier": "Rare",
-      "value": 9293,
+      "value": 8883,
       "edition": 2
     },
     "cat-mx2fyknf-gxnw.jpg#e2": {
       "id": 100,
       "tier": "Uncommon",
-      "value": 6635,
+      "value": 6716,
       "edition": 2,
       "holiday": 2026
     },
     "IMG_0891.jpeg#e2": {
       "id": 101,
       "tier": "Golden",
-      "value": 36515,
+      "value": 36889,
       "edition": 2,
       "holiday": 2026
     },
     "cat-mx1ajdub-4miw.jpg#e2": {
       "id": 102,
       "tier": "Common",
-      "value": 1871,
+      "value": 1796,
       "edition": 2
     },
     "cat-mx1ajkpd-qj39.jpg#e2": {
       "id": 103,
       "tier": "Common",
-      "value": 3025,
+      "value": 3173,
       "edition": 2
     },
     "cat-mx7k0u30-gaeu.jpg#e2": {
       "id": 104,
       "tier": "Common",
-      "value": 2672,
+      "value": 2737,
       "edition": 2,
       "holiday": 2026
     },
     "cat-mx8yusnc-r5mg.jpg#e2": {
       "id": 105,
       "tier": "Rare",
-      "value": 14413,
+      "value": 14260,
       "edition": 2
     },
     "IMG_4316.jpeg#e2": {
       "id": 106,
       "tier": "Common",
-      "value": 1914,
+      "value": 1824,
       "edition": 2,
       "holiday": 2026
     },
     "cat-mx1ajlz0-hl4h.jpg#e2": {
       "id": 107,
       "tier": "Rare",
-      "value": 7371,
+      "value": 7387,
       "edition": 2
     },
     "IMG_0398.jpeg#e2": {
       "id": 108,
       "tier": "Common",
-      "value": 1558,
+      "value": 1494,
       "edition": 2,
       "holiday": 2026
     },
     "IMG_5376.jpeg#e2": {
       "id": 109,
       "tier": "Common",
-      "value": 3417,
+      "value": 3464,
       "edition": 2
     },
     "IMG_0401.jpeg#e2": {
       "id": 110,
       "tier": "Common",
-      "value": 1770,
+      "value": 1764,
       "edition": 2
     },
     "IMG_0397.jpeg#e2": {
       "id": 111,
       "tier": "Uncommon",
-      "value": 5747,
+      "value": 5847,
       "edition": 2
     },
     "IMG_2618.jpeg#e2": {
       "id": 112,
       "tier": "Uncommon",
-      "value": 5317,
+      "value": 5425,
       "edition": 2
     },
     "cat-mx1ajn74-gar1.jpg#e2": {
       "id": 113,
       "tier": "Rare",
-      "value": 12229,
+      "value": 11906,
       "edition": 2
     },
     "IMG_2607.jpeg#e2": {
       "id": 114,
       "tier": "Uncommon",
-      "value": 4690,
+      "value": 4784,
       "edition": 2
     },
     "IMG_0409.jpeg#e2": {
       "id": 115,
       "tier": "Common",
-      "value": 2006,
+      "value": 2042,
       "edition": 2
     },
     "IMG_0235 2.JPG#e2": {
       "id": 116,
       "tier": "Common",
-      "value": 2841,
+      "value": 2922,
       "edition": 2
     },
     "IMG_4253.jpeg#e2": {
       "id": 117,
       "tier": "Uncommon",
-      "value": 5068,
+      "value": 4940,
       "edition": 2
     },
     "cat-mx1ajqvf-3767.jpg#e2": {
       "id": 118,
       "tier": "Common",
-      "value": 3535,
+      "value": 3563,
       "edition": 2
     },
     "IMG_0402.jpeg#e2": {
       "id": 119,
       "tier": "Common",
-      "value": 1985,
+      "value": 2040,
       "edition": 2
     },
     "cat-mx83e7r2-xt6j.jpg#e2": {
       "id": 120,
       "tier": "Common",
-      "value": 3349,
+      "value": 3480,
+      "edition": 2
+    },
+    "IMG_4331.jpeg#e2": {
+      "id": 121,
+      "tier": "Common",
+      "value": 1942,
       "edition": 2
     }
   },
@@ -904,9 +910,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 632940,
+      "coins": 638216,
       "lastDaily": "2026-12-07T00:00:49.684Z",
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-02T02:02:33.754Z",
         "trader": "2026-12-02T02:02:33.754Z",
@@ -919,8 +925,8 @@
       "starter": "cat-mx9fm1pn-g1q0.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 628378,
-      "frac": 0.0517713999793159,
+      "earned": 633654,
+      "frac": 0.9133367833128432,
       "stats": {
         "pets": 1,
         "shopSpent": 1500
@@ -929,13 +935,13 @@
         1796601657135
       ],
       "yarnUntil": "2026-12-07T02:04:17.549Z",
-      "earnedMark": 625857
+      "earnedMark": 633654
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 2841056,
+      "coins": 2867157,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -952,8 +958,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 3341506,
-      "frac": 0.0629208548580209,
+      "earned": 3367607,
+      "frac": 0.9625712348570232,
       "stats": {
         "shopSpent": 740035,
         "pets": 41,
@@ -973,16 +979,16 @@
         1796965247809,
         1796965252998
       ],
-      "earnedMark": 3328375,
+      "earnedMark": 3367607,
       "protectedUntil": "2026-12-12T21:59:19.224Z",
       "extraSlots": 8,
       "catnip": 4
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 1973187,
+      "coins": 1997158,
       "lastDaily": null,
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
@@ -992,9 +998,9 @@
         "trader": "2026-12-10T00:50:14.816Z",
         "spender": "2026-12-10T02:02:51.145Z"
       },
-      "earned": 2215204,
-      "frac": 0.03778180327026348,
-      "earnedMark": 2203144,
+      "earned": 2239175,
+      "frac": 0.9742530166040524,
+      "earnedMark": 2239175,
       "stats": {
         "trades": 1,
         "shopSpent": 264017,
@@ -1003,9 +1009,9 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 585853,
+      "coins": 594236,
       "lastDaily": "2026-12-07T01:08:04.103Z",
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -1021,18 +1027,18 @@
       "starter": "cat-mx988ksz-2yw5.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 581853,
-      "frac": 0.6691469033221438,
-      "earnedMark": 577636,
+      "earned": 590236,
+      "frac": 0.6814563066545816,
+      "earnedMark": 590236,
       "stats": {
         "trades": 1
       }
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 841637,
+      "coins": 851391,
       "lastDaily": "2026-12-09T05:01:20.143Z",
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -1046,29 +1052,29 @@
       "starter": "IMG_0821.jpeg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 916707,
-      "frac": 0.954077366644924,
-      "earnedMark": 911801,
+      "earned": 926461,
+      "frac": 0.6091654333104088,
+      "earnedMark": 926461,
       "extraSlots": 5
     },
     "1127085919481118860": {
       "name": "USA",
-      "coins": 41414,
+      "coins": 41642,
       "lastDaily": "2026-12-07T10:17:55.532Z",
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "starter": "IMG_0208.jpeg",
       "streak": 1,
       "bestStreak": 1,
       "badges": {},
-      "earned": 35414,
-      "frac": 0.3874274333315668,
-      "earnedMark": 35299
+      "earned": 35642,
+      "frac": 0.5678388333315638,
+      "earnedMark": 35642
     },
     "985177485975126027": {
       "name": "DRL ItzSwiftAM",
-      "coins": 691712,
+      "coins": 705210,
       "lastDaily": null,
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-06T12:15:18.614Z",
         "holiday": "2026-12-06T12:15:18.614Z",
@@ -1077,9 +1083,9 @@
         "golden": "2026-12-10T23:00:20.641Z"
       },
       "starter": "cat-mx1ajgns-q0f9.jpg",
-      "earned": 654212,
-      "frac": 0.16202936665831658,
-      "earnedMark": 647421,
+      "earned": 667710,
+      "frac": 0.8011832333231723,
+      "earnedMark": 667710,
       "stats": {
         "invites": 1
       },
@@ -1087,9 +1093,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 36430,
+      "coins": 37317,
       "lastDaily": null,
-      "incomeAt": "2026-12-11T18:20:17.917Z",
+      "incomeAt": "2026-12-11T19:00:12.255Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -1098,14 +1104,23 @@
         "collector": "2026-12-06T00:00:34.610Z"
       },
       "starter": "cat-mx2g40xu-lno7.jpg",
-      "earned": 31430,
-      "frac": 0.6057293666647183,
-      "earnedMark": 30984
+      "earned": 32317,
+      "frac": 0.30890203333137833,
+      "earnedMark": 32317
     }
   },
   "swaps": {},
-  "listing": null,
+  "listing": {
+    "photo": "IMG_4331.jpeg#e2",
+    "messageId": null,
+    "channelId": "1539772559975915580",
+    "postedAt": "2026-12-11T19:00:12.256Z"
+  },
   "log": [
+    {
+      "t": "2026-12-11T19:00:12.281Z",
+      "text": "💸 Payday: cats paid out 132,285 coins to 8 players"
+    },
     {
       "t": "2026-12-11T18:20:17.918Z",
       "text": "fallen claimed Cat #120"
@@ -1261,10 +1276,6 @@
     {
       "t": "2026-12-10T23:00:23.220Z",
       "text": "DRL ItzSwiftAM claimed Cat #100"
-    },
-    {
-      "t": "2026-12-10T23:00:20.641Z",
-      "text": "DRL ItzSwiftAM earned 📚 Collector, ✨ Golden Touch"
     }
   ],
   "settings": {},
