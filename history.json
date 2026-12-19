@@ -1,5 +1,10 @@
 [
   {
+    "photo": "IMG_7199.jpeg",
+    "timestamp": "2026-12-19T05:00:32.639Z",
+    "golden": true
+  },
+  {
     "photo": "IMG_0821.jpeg",
     "timestamp": "2026-12-19T04:00:32.100Z"
   },
@@ -798,9 +803,5 @@
   {
     "photo": "IMG_0235.JPG",
     "timestamp": "2026-12-10T22:00:27.699Z"
-  },
-  {
-    "photo": "IMG_0905.jpeg",
-    "timestamp": "2026-12-10T21:00:27.828Z"
   }
 ]
