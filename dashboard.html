@@ -1241,7 +1241,7 @@ function renderAdmin(st, doneScope, doneMsg) {
   const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal"
     : (k.startsWith("HOLIDAY_") || k.startsWith("ADVENT_")) ? "event"
     : (k.startsWith("JOIN_") || k.startsWith("INVITE_") || k === "MIN_ACCOUNT_AGE_DAYS" || k === "STARTER_CAT") ? "invite"
-    : (k.startsWith("FUSE_") || k === "MYSTERY_LISTINGS") ? "fuse" : "main";
+    : (k.startsWith("FUSE_") || k === "MYSTERY_LISTINGS" || k === "ULTRA_ANNOUNCE") ? "fuse" : "main";
   const setRowsFor = g => Object.entries(st.tunable).filter(([k]) => group(k) === g).map(([k, lim]) =>
     `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
   const setRows = setRowsFor("main");
