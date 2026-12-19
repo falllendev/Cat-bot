@@ -900,7 +900,9 @@ async function loadMarket() {
     let listingHtml = '<div class="loading">No open listing right now.</div>';
     if (m.listing && photos[m.listing.photo]) {
       const p = photos[m.listing.photo];
-      listingHtml = `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo.replace(/#e\d+$/, ""))}" alt="" /><div><strong>Cat #${p.id}</strong> (${esc(p.tier)})${p.edition > 1 ? " · Edition " + p.edition : ""}<br>Worth about ${Math.round(p.value).toLocaleString()} coins<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`;
+      listingHtml = m.listing.mystery
+        ? `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo.replace(/#e\d+$/, ""))}" alt="" /><div><strong>❓ Mystery cat #${p.id}</strong>${p.edition > 1 ? " · Edition " + p.edition : ""}<br>Rarity is rolled when someone claims it<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`
+        : `<div class="listing-box"><img src="${RAW}/${encodeURIComponent(m.listing.photo.replace(/#e\d+$/, ""))}" alt="" /><div><strong>Cat #${p.id}</strong> (${esc(p.tier)})${p.edition > 1 ? " · Edition " + p.edition : ""}<br>Worth about ${Math.round(p.value).toLocaleString()} coins<br><span style="color:var(--muted)">Waiting to be claimed</span></div></div>`;
     }
     const sales = Object.entries(forSale).filter(([f]) => photos[f]).map(([f, s]) =>
       `<div class="history-item"><span>Cat #${photos[f].id} (${esc(photos[f].tier)})<br><span class="when">by ${esc(users[s.seller] ? users[s.seller].name : "someone")}</span></span><span class="when">${s.price.toLocaleString()} coins</span></div>`).join("");
@@ -1238,7 +1240,8 @@ function renderAdmin(st, doneScope, doneMsg) {
   // settings
   const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal"
     : (k.startsWith("HOLIDAY_") || k.startsWith("ADVENT_")) ? "event"
-    : (k.startsWith("JOIN_") || k.startsWith("INVITE_") || k === "MIN_ACCOUNT_AGE_DAYS" || k === "STARTER_CAT") ? "invite" : "main";
+    : (k.startsWith("JOIN_") || k.startsWith("INVITE_") || k === "MIN_ACCOUNT_AGE_DAYS" || k === "STARTER_CAT") ? "invite"
+    : (k.startsWith("FUSE_") || k === "MYSTERY_LISTINGS") ? "fuse" : "main";
   const setRowsFor = g => Object.entries(st.tunable).filter(([k]) => group(k) === g).map(([k, lim]) =>
     `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
   const setRows = setRowsFor("main");
@@ -1296,6 +1299,8 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div class="set-grid">${setRowsFor("pet")}</div>
         <h3 class="set-head">🥷 /steal and 🛡️ /protect</h3>
         <div class="set-grid">${setRowsFor("steal")}</div>
+        <h3 class="set-head">🔀 /fuse and ❓ mystery cats</h3>
+        <div class="set-grid">${setRowsFor("fuse")}</div>
         <h3 class="set-head">📣 Invites, welcome drops and starter cats</h3>
         <div class="set-grid">${setRowsFor("invite")}</div>
         <h3 class="set-head">🎄 December event</h3>
