@@ -1,5 +1,9 @@
 [
   {
+    "photo": "IMG_0235.JPG",
+    "timestamp": "2026-12-20T17:00:29.394Z"
+  },
+  {
     "photo": "IMG_0179.jpeg",
     "timestamp": "2026-12-20T16:00:30.273Z"
   },
@@ -797,10 +801,5 @@
   {
     "photo": "cat-mx2fyknf-gxnw.jpg",
     "timestamp": "2026-12-12T10:00:26.647Z"
-  },
-  {
-    "photo": "cat-mx8yux20-2ad8.jpg",
-    "timestamp": "2026-12-12T09:00:27.335Z",
-    "golden": true
   }
 ]
