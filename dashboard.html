@@ -3,17 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cat-bot Dashboard</title>
+<title>Cat-bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
+  /* "Cat eyes in the dark": night-blue, with the bot's own gold (its embeds and trophies) as the one accent */
   :root {
-    --cream: #FBF7F0;
-    --ink: #2B2420;
-    --clay: #C4623E;
-    --moss: #6B7A5E;
-    --paper: #FFFFFF;
-    --line: #E8E0D3;
-    --muted: #8A8073;
-    --amber: #D8A144;
+    --night: #161B2E;     /* page */
+    --paper: #20263D;     /* panels */
+    --cream: #121626;     /* input wells */
+    --ink: #ECEEF6;       /* text */
+    --muted: #9AA2C0;     /* secondary text */
+    --line: #323A58;      /* hairlines */
+    --clay: #F5B700;      /* accent: cat-eye gold */
+    --on-accent: #161B2E; /* text on gold */
+    --moss: #7FD6A0;      /* success */
+    --danger: #FF8A8A;    /* errors and destructive */
+    --amber: #F5B700;
+    --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body {
@@ -373,18 +383,120 @@
     .admin-stats .stat .num { font-size: 1.45rem; }
     .admin-stats .stat .label { font-size: 0.62rem; letter-spacing: 0.02em; }
   }
+
+  /* ================= redesign: cat eyes in the dark ================= */
+  body { background: var(--night); color: var(--ink); font-family: var(--text); }
+  h1, h2, h3, .num, .page-tab, .admin-tab, .sec-head, .brand, button { font-family: var(--display); }
+  a { color: var(--clay); }
+  code { background: var(--cream); color: var(--ink); border-radius: 4px; padding: 1px 5px; }
+  ::selection { background: var(--clay); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+
+  header.top { max-width: 1100px; margin: 0 auto; padding: 22px 24px 10px; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
+  .brand .paw { color: var(--clay); font-size: 0.8em; }
+  .next-cat { color: var(--muted); font-size: 0.92rem; }
+  .next-cat strong { color: var(--clay); font-family: var(--display); font-weight: 700; }
+
+  .page-tabs { position: sticky; top: 0; z-index: 20; max-width: 1100px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 6px; background: var(--night); border-bottom: 1px solid var(--line); }
+  .page-tab { background: transparent; border: 0; color: var(--muted); font-size: 1rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .page-tab:hover { color: var(--ink); }
+  .page-tab.on { background: var(--clay); color: var(--on-accent); }
+  [data-page][hidden] { display: none !important; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 22px 24px 64px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
+  .card h2 { font-weight: 700; letter-spacing: -0.01em; }
+  .sub, .token-note, .upload-hint { color: var(--muted); }
+
+  /* the hero: the latest cat, big */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: end; margin: 6px 0 28px; }
+  .hero-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); text-decoration: none; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-empty { color: var(--muted); padding: 24px; text-align: center; }
+  .hero-side { display: flex; flex-direction: column; gap: 12px; padding-bottom: 6px; }
+  .hero-title { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; margin: 0; }
+  .hero-when { color: var(--muted); margin: 0 0 8px; font-size: 1rem; }
+  .hero-when strong { color: var(--ink); }
+  .hero-side button { width: 100%; padding: 14px 18px; font-size: 1.02rem; }
+
+  button { border-radius: 12px; font-weight: 700; }
+  button.primary { background: var(--clay); color: var(--on-accent); }
+  button.primary:hover { opacity: 1; filter: brightness(1.08); }
+  button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button.ghost:hover { border-color: var(--clay); }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+  button.danger:hover { background: rgba(255, 138, 138, 0.12); }
+  input, textarea, select { background: var(--cream); color: var(--ink); border-color: var(--line); }
+  input::placeholder, textarea::placeholder { color: #6B7395; }
+  .status-msg.ok { background: rgba(127, 214, 160, 0.12); color: var(--moss); }
+  .status-msg.err { background: rgba(255, 138, 138, 0.12); color: var(--danger); }
+  .check input { accent-color: var(--clay); }
+
+  .stat .label, .market-grid h3 { text-transform: none; letter-spacing: 0; }
+  .stat .num { font-family: var(--display); }
+  #triggerStatus:empty { display: none; }
+  #triggerStatus { flex: 1 1 100%; }
+  .stat .num { color: var(--clay); font-weight: 800; letter-spacing: -0.03em; }
+  .history-list { max-height: 360px; overflow-y: auto; }
+  .gallery img, .listing-box img { border-color: var(--line); }
+
+  details.fold > summary { cursor: pointer; font-family: var(--display); font-weight: 700; color: var(--clay); padding: 6px 0; list-style: none; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::before { content: "▸ "; }
+  details.fold[open] > summary::before { content: "▾ "; }
+
+  /* the admin panel inside the Market tab */
+  .admin-tabs { background: var(--paper); }
+  .admin-tab { background: var(--cream); color: var(--ink); }
+  .admin-tab.on { background: var(--clay); border-color: var(--clay); color: var(--on-accent); }
+  section.admin-section { background: var(--night); }
+  .admin-section, .admin-player { background: var(--night); }
+  .admin-filter { background: var(--cream); color: var(--ink); }
+
+  @media (max-width: 760px) {
+    header.top { padding: 16px 16px 6px; }
+    .brand { font-size: 1.4rem; }
+    .page-tabs { padding: 8px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .page-tab { font-size: 0.85rem; padding: 9px 4px; text-align: center; }
+    main { padding: 16px 12px 48px; }
+    .hero { grid-template-columns: 1fr; gap: 16px; margin-top: 0; }
+    .hero-title { font-size: 2.4rem; }
+    .hero-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .hero-side .hero-title, .hero-side .hero-when { flex: 1 1 100%; }
+    .hero-side button { flex: 1 1 140px; width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 
-<header>
-  <h1><span class="paw">🐾</span> Cat-bot Dashboard</h1>
-  <p>falllendev / Cat-bot &mdash; runs on GitHub Actions, posts to Discord</p>
+<header class="top">
+  <div class="brand"><span class="paw" aria-hidden="true">🐾</span>Cat-bot</div>
+  <div class="next-cat" id="nextCat" aria-live="polite"></div>
 </header>
+
+<nav class="page-tabs" role="tablist" aria-label="Dashboard sections">
+  <button type="button" class="page-tab" role="tab" data-page="home"><span aria-hidden="true">🐱</span> Home</button>
+  <button type="button" class="page-tab" role="tab" data-page="market"><span aria-hidden="true">🛒</span> Market</button>
+  <button type="button" class="page-tab" role="tab" data-page="bot"><span aria-hidden="true">⚙️</span> Bot</button>
+  <button type="button" class="page-tab" role="tab" data-page="stats"><span aria-hidden="true">📊</span> Stats</button>
+</nav>
 
 <main>
 
-  <div class="card">
+  <section class="hero" data-page="home" aria-label="Latest cat">
+    <a class="hero-photo" id="heroLink" target="_blank" rel="noopener"><img id="heroImg" alt="The latest cat the bot posted" hidden /><span class="hero-empty" id="heroEmpty">The latest cat shows up here after the first post.</span></a>
+    <div class="hero-side">
+      <h1 class="hero-title">Latest cat</h1>
+      <p class="hero-when" id="heroWhen">Loading...</p>
+      <button class="primary" id="heroPostBtn">Post a cat now</button>
+      <button class="ghost" id="heroAddBtn">Add photos</button>
+      <div id="triggerStatus"></div>
+    </div>
+  </section>
+
+  <div class="card" data-page="bot">
     <h2>Access token</h2>
     <p class="sub">Needed only for posting now or saving settings below. Stored just in this browser, never sent anywhere but GitHub.</p>
     <div class="field">
@@ -395,20 +507,19 @@
     <div class="token-note" id="tokenStatus"></div>
   </div>
 
-  <div class="card">
-    <h2>Post now</h2>
-    <p class="sub">Triggers the same workflow that runs every hour.</p>
-    <button class="primary" id="triggerBtn">Post a cat photo now</button>
-    <div id="triggerStatus"></div>
-    <div class="pause-row">
+  <div class="card" data-page="home">
+    <h2>Hourly posts</h2>
+    <p class="sub">A cat goes out at the top of every hour.</p>
+    <button class="primary" id="triggerBtn" hidden>Post a cat photo now</button>
+    <div class="pause-row" style="border-top:0;margin-top:4px;padding-top:0">
       <div class="pause-state" id="pauseState">Checking hourly posts...</div>
       <button class="ghost" id="pauseBtn" disabled>Pause hourly posts</button>
     </div>
     <div id="pauseStatus"></div>
-    <div class="token-note">While paused, the hourly runs skip posting. "Post a cat photo now" still works.</div>
+    <div class="token-note">While paused, the hourly runs skip posting. "Post a cat now" still works.</div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="home" id="addPhotosCard">
     <h2>Add photos</h2>
     <p class="sub">Pick photos from your phone or computer. They go straight into the repo and join the hourly pool right away.</p>
     <input type="file" id="photoInput" accept="image/*" multiple hidden />
@@ -422,7 +533,7 @@
     <div class="upload-hint">Photos are resized to 2000px and re-saved as JPEG, which also removes GPS location and other hidden metadata (the repo is public). iPhone HEIC photos work too.</div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="bot">
     <h2>Message settings</h2>
     <p class="sub">Edits <code>config.json</code> in the repo. The next post will use these.</p>
     <div class="field">
@@ -437,7 +548,7 @@
     <div id="configStatus"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="bot">
     <h2>Post extras</h2>
     <p class="sub">Little extras that can go with each hourly photo. Greetings use Detroit time.</p>
     <label class="check"><input type="checkbox" id="optGreetings" checked /> Time-of-day greeting (good morning, late night cat...)</label>
@@ -447,9 +558,10 @@
     <div id="optionsStatus"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="bot">
     <h2>Hourly ping roles</h2>
     <p class="sub">Each hour (UTC) can ping a different role, so people only get pinged during their chosen time slot. Leave a slot blank to use the fallback role above instead.</p>
+    <details class="fold" id="hourFold"><summary>Show the 24 hourly slots</summary>
     <div class="hour-groups">
       <div class="hour-group">
         <h3>12 AM – 11 AM (UTC)</h3>
@@ -461,24 +573,25 @@
       </div>
     </div>
     <button class="primary" id="saveHourRolesBtn" style="margin-top:8px;">Save hourly roles</button>
+    </details>
     <div id="hourRolesStatus"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="stats">
     <h2>History &amp; stats</h2>
     <p class="sub">Pulled from <code>history.json</code> and <code>stats.json</code>, updated after every post.</p>
     <div class="stat-row" id="statRow"><div class="loading">Loading...</div></div>
     <div class="history-list" id="historyList"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="stats">
     <h2>Photo stats</h2>
     <p class="sub">How often each photo has been posted. Counts start from the latest history and grow from here.</p>
     <div class="stat-row" id="photoStatRow"><div class="loading">Loading...</div></div>
     <div class="mini-list" id="topPhotos"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="market">
     <h2>Cat market</h2>
     <p class="sub">Live from <code>market.json</code>. Players trade with slash commands in Discord.</p>
     <div id="marketBody"><div class="loading">Loading market...</div></div>
@@ -486,7 +599,7 @@
   </div>
 
 
-  <div class="card" id="adminCard">
+  <div class="card" id="adminCard" data-page="market">
     <h2>Market admin</h2>
     <p class="sub key-ui">Give or take coins and cats, spawn cats, change the economy, pause the market. Needs your <code>ADMIN_KEY</code> from Vercel. It's stored only in this browser and sent only to your own Vercel app.</p>
     <div class="field key-ui">
@@ -501,7 +614,7 @@
     <div id="adminBody" hidden style="margin-top:20px;"></div>
   </div>
 
-  <div class="card">
+  <div class="card" data-page="home">
     <h2>Photo gallery</h2>
     <p class="sub" id="gallerySub">Every image currently in the repo.</p>
     <div class="row" style="margin-bottom:14px;">
@@ -632,7 +745,7 @@ async function loadGallery() {
 async function deletePhoto(i) {
   const item = galleryItems[i];
   if (!item) return;
-  if (!getToken()) { setGalleryStatus("err", "Save your access token above first."); return; }
+  if (!getToken()) { setGalleryStatus("err", "Save your access token in the ⚙️ Bot tab first."); return; }
   if (!confirm(`Delete this photo?\n\n${item.name}\n\nIt leaves the hourly pool right away. (Old copies stay in the repo's history.)`)) return;
   setGalleryStatus("", "Deleting...");
   try {
@@ -664,6 +777,46 @@ document.getElementById("gallery").addEventListener("click", (e) => {
 });
 
 // ---- History & stats ----
+// ---- Page tabs (the last one used is remembered in this browser) ----
+const PAGES = ["home", "market", "bot", "stats"];
+let page = (() => { try { const p = localStorage.getItem("catbot_page"); return PAGES.includes(p) ? p : "home"; } catch (e) { return "home"; } })();
+function showPage(p) {
+  page = PAGES.includes(p) ? p : "home";
+  document.querySelectorAll(".page-tab").forEach(b => { const on = b.dataset.page === page; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  document.querySelectorAll("main > [data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
+  try { localStorage.setItem("catbot_page", page); } catch (e) { /* storage blocked */ }
+}
+document.querySelector(".page-tabs").addEventListener("click", e => { const t = e.target.closest(".page-tab"); if (t) showPage(t.dataset.page); });
+showPage(page);
+document.getElementById("heroPostBtn").addEventListener("click", e => {
+  const b = e.currentTarget;
+  b.disabled = true; setTimeout(() => { b.disabled = false; }, 5000);   // one tap = one cat
+  document.getElementById("triggerBtn").click();
+});
+document.getElementById("heroAddBtn").addEventListener("click", () => { document.getElementById("addPhotosCard").scrollIntoView({ behavior: "smooth", block: "start" }); document.getElementById("pickPhotosBtn").click(); });
+
+// "Next cat at 2:00 PM": the bot posts at the top of every hour
+function updateNextCat() {
+  const el = document.getElementById("nextCat");
+  const next = new Date(); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
+  const mins = Math.max(1, Math.round((next - Date.now()) / 60000));
+  el.innerHTML = `Next cat at <strong>${next.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</strong>, in ${mins} min`;
+}
+updateNextCat();
+setInterval(updateNextCat, 30000);
+
+// The big latest-cat photo on Home
+function showHero(last) {
+  const img = document.getElementById("heroImg"), empty = document.getElementById("heroEmpty"), when = document.getElementById("heroWhen");
+  if (!last) { when.textContent = "Nothing posted yet."; return; }
+  const url = `${RAW}/${encodeURIComponent(last.photo)}`;
+  img.src = url; img.hidden = false; empty.hidden = true;
+  document.getElementById("heroLink").href = url;
+  const t = new Date(last.timestamp);
+  const mins = Math.round((Date.now() - t) / 60000);
+  when.innerHTML = `${last.golden ? "✨ A golden cat, posted " : "Posted "}<strong>${mins < 60 ? `${Math.max(mins, 0)} min ago` : t.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}</strong>`;
+}
+
 async function loadHistory() {
   const statRow = document.getElementById("statRow");
   const listEl = document.getElementById("historyList");
@@ -687,6 +840,7 @@ async function loadHistory() {
     Object.entries(counts).forEach(([name, c]) => { if (c > favCount) { favCount = c; favPhoto = name; } });
     const last = history[0];
     const lastWhen = last ? new Date(last.timestamp).toLocaleString() : "-";
+    showHero(last);
 
     statRow.innerHTML = `
       <div class="stat"><div class="num">${total}</div><div class="label">Total posts (all-time)</div></div>
@@ -699,7 +853,8 @@ async function loadHistory() {
       return `<div class="history-item"><span>${h.golden ? "&#10024; " : ""}${esc(h.photo)}</span><span class="when">${when}</span></div>`;
     }).join("") || '<div class="loading">No posts logged yet.</div>';
   } catch (e) {
-    statRow.innerHTML = '<div class="loading">No history yet &mdash; it appears after the first post.</div>';
+    statRow.innerHTML = '<div class="loading">No history yet. It appears after the first post.</div>';
+    showHero(null);
     listEl.innerHTML = "";
   }
 }
@@ -760,7 +915,7 @@ document.getElementById("saveConfigBtn").addEventListener("click", async () => {
   const statusEl = document.getElementById("configStatus");
   const token = getToken();
   if (!token) {
-    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token in the ⚙️ Bot tab first.</div>';
     return;
   }
   const roleId = document.getElementById("roleId").value.trim();
@@ -809,7 +964,7 @@ document.getElementById("saveHourRolesBtn").addEventListener("click", async () =
   const statusEl = document.getElementById("hourRolesStatus");
   const token = getToken();
   if (!token) {
-    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token in the ⚙️ Bot tab first.</div>';
     return;
   }
   const hourRoles = {};
@@ -832,7 +987,7 @@ document.getElementById("triggerBtn").addEventListener("click", async () => {
   const statusEl = document.getElementById("triggerStatus");
   const token = getToken();
   if (!token) {
-    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token in the ⚙️ Bot tab first.</div>';
     return;
   }
   statusEl.innerHTML = '<div class="loading">Triggering workflow...</div>';
@@ -883,7 +1038,7 @@ async function loadOptions() {
 pauseBtn.addEventListener("click", async () => {
   const statusEl = document.getElementById("pauseStatus");
   if (!getToken()) {
-    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token in the ⚙️ Bot tab first.</div>';
     return;
   }
   const next = !paused;
@@ -902,7 +1057,7 @@ pauseBtn.addEventListener("click", async () => {
 document.getElementById("saveOptionsBtn").addEventListener("click", async () => {
   const statusEl = document.getElementById("optionsStatus");
   if (!getToken()) {
-    statusEl.innerHTML = '<div class="status-msg err">Save your access token above first.</div>';
+    statusEl.innerHTML = '<div class="status-msg err">Save your access token in the ⚙️ Bot tab first.</div>';
     return;
   }
   const features = {
@@ -1157,7 +1312,7 @@ clearBtn.addEventListener("click", () => { clearQueue(false); showUploadStatus("
 uploadBtn.addEventListener("click", async () => {
   if (uploading) return;
   if (!getToken()) {
-    showUploadStatus("err", "Save your access token above first.");
+    showUploadStatus("err", "Save your access token in the ⚙️ Bot tab first.");
     return;
   }
   uploading = true;
