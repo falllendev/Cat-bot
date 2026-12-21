@@ -1340,7 +1340,7 @@ function renderAdmin(st, doneScope, doneMsg) {
   const serverRows = (st.servers || []).length
     ? st.servers.map(g => `<div class="cat-line"><span>${esc(g.name)} · <code>#${esc(g.channelId)}</code>${g.pings ? " · 🔔 pings" : ""}${g.fails ? ` · ⚠️ ${g.fails} failed post${g.fails === 1 ? "" : "s"}` : ""}</span><button class="danger" data-act="removeServer" data-guild="${esc(g.id)}" data-name="${esc(g.name)}">Remove</button></div>`).join("")
     : `<div class="token-note" style="margin-top:0">No other servers yet.</div>`;
-  const addBotLink = st.appId ? `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(st.appId)}&scope=bot+applications.commands&permissions=268454912` : "";
+  const addBotLink = st.appId ? `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(st.appId)}&scope=bot+applications.commands&permissions=268520464` : "";
   const panelRows = (st.rolePanels || []).length
     ? st.rolePanels.map(rp => `<div class="cat-line"><span><strong>${esc(rp.title)}</strong> · <code>#${esc(rp.channelId)}</code> · ${rp.buttons.map(b => esc((b.emoji ? b.emoji + " " : "") + b.label)).join(", ")}</span><button class="danger" data-act="rpDelete" data-msg="${esc(rp.id)}" data-name="${esc(rp.title)}">Delete</button></div>`).join("")
     : `<div class="token-note" style="margin-top:12px">No role messages yet.</div>`;
@@ -1472,7 +1472,7 @@ function renderAdmin(st, doneScope, doneMsg) {
       <div class="admin-inner" data-scope="servers">
         ${serverRows}
         <div class="field"><button class="ghost" data-act="registerCommands">Update slash commands</button></div>
-        <div class="token-note">Another server's admins run <code>/setup channel:#their-channel</code> and get an hourly cat photo there, with a line pointing people to this server. Market commands used there tell people to join here instead.${addBotLink ? `<br>Link to add the bot to a server: <a href="${esc(addBotLink)}" target="_blank" rel="noopener">${esc(addBotLink)}</a>` : ""}</div>
+        <div class="token-note">Another server's admins run <code>/setup</code>: the bot makes a 🐱hourly-cats channel (only mods and the bot can post) with a 🔔 ping role button, and posts a cat there every hour, with a line pointing people to this server. Market commands used there tell people to join here instead.${addBotLink ? `<br>Link to add the bot to a server: <a href="${esc(addBotLink)}" target="_blank" rel="noopener">${esc(addBotLink)}</a>` : ""}</div>
         <div data-status></div>
       </div>
     </section>
