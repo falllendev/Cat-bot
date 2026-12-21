@@ -467,13 +467,45 @@
     .hero-side button { flex: 1 1 140px; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+  /* the lock screen */
+  body.locked > header.top, body.locked > .page-tabs, body.locked > main { display: none !important; }
+  body:not(.locked) > .gate { display: none; }
+  .gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+  .gate-box { width: 100%; max-width: 420px; }
+  .gate-box .brand { margin-bottom: 28px; }
+  .gate-box h1 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1; letter-spacing: -0.04em; font-weight: 800; margin: 0 0 12px; }
+  .gate-box form { display: grid; gap: 8px; margin-top: 18px; }
+  .gate-box label { color: var(--muted); font-size: 0.9rem; }
+  .gate-box input { font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); width: 100%; }
+  .gate-box button { padding: 13px; font-size: 1rem; margin-top: 4px; }
+  .top-right { display: flex; align-items: center; gap: 12px; }
+  .lock-btn { padding: 6px 12px; font-size: 0.85rem; min-height: 0 !important; }
 </style>
 </head>
-<body>
+<body class="locked">
+
+<!-- Nothing else on the page loads until a real key is entered here -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <div class="brand"><span class="paw" aria-hidden="true">🐾</span>Cat-bot</div>
+    <h1 id="gateTitle">This dashboard is locked</h1>
+    <p class="sub">Paste your admin key (the <code>ADMIN_KEY</code> from Vercel) or a GitHub token that can edit the Cat-bot repo. It's remembered in this browser.</p>
+    <form id="gateForm" autocomplete="off">
+      <label for="gateKey">Admin key or GitHub token</label>
+      <input type="password" id="gateKey" autocomplete="off" />
+      <button class="primary" id="gateBtn" type="submit">Unlock</button>
+    </form>
+    <div id="gateStatus" aria-live="polite"></div>
+  </div>
+</section>
 
 <header class="top">
   <div class="brand"><span class="paw" aria-hidden="true">🐾</span>Cat-bot</div>
-  <div class="next-cat" id="nextCat" aria-live="polite"></div>
+  <div class="top-right">
+    <div class="next-cat" id="nextCat" aria-live="polite"></div>
+    <button class="ghost lock-btn" id="lockBtn" type="button">🔒 Lock</button>
+  </div>
 </header>
 
 <nav class="page-tabs" role="tablist" aria-label="Dashboard sections">
@@ -1869,14 +1901,76 @@ adminBody.addEventListener("click", async e => {
   }
 });
 
-if (getAdminKey()) adminUnlock(false);
-
-loadGallery();
-loadHistory();
-loadConfig();
-loadHourRoles();
-loadOptions();
-loadMarket();
+// ---- The lock: nothing loads until a real key is checked ----
+let started = false;
+function startDashboard() {
+  if (started) return;
+  started = true;
+  document.body.classList.remove("locked");
+  if (getAdminKey()) adminUnlock(false);
+  loadGallery();
+  loadHistory();
+  loadConfig();
+  loadHourRoles();
+  loadOptions();
+  loadMarket();
+}
+const looksLikeGithubToken = (k) => /^(ghp_|github_pat_|gho_|ghu_)/.test(k);
+// "admin" or "github" if the key is real, null if not; throws if it couldn't be checked
+async function checkKey(k) {
+  if (looksLikeGithubToken(k)) {
+    let r;
+    try { r = await fetch(API, { headers: { Authorization: `Bearer ${k}`, Accept: "application/vnd.github+json" } }); }
+    catch (e) { throw new Error("Couldn't reach GitHub to check the token. Check your connection and try again."); }
+    if (!r.ok) return null;
+    const repo = await r.json().catch(() => ({}));
+    return repo.permissions?.push ? "github" : null;   // only a token that can edit the Cat-bot repo
+  }
+  let r;
+  try { r = await fetch(ADMIN_API, { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": k }, body: JSON.stringify({ action: "state" }) }); }
+  catch (e) { throw new Error("Couldn't reach the bot to check the key. Check your connection and try again."); }
+  return r.ok ? "admin" : null;
+}
+function gateMsg(kind, text) {
+  document.getElementById("gateStatus").innerHTML = text ? `<div class="status-msg ${kind}">${esc(text)}</div>` : "";
+}
+document.getElementById("gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const k = document.getElementById("gateKey").value.trim();
+  if (!k) return gateMsg("err", "Paste your admin key or GitHub token first.");
+  const btn = document.getElementById("gateBtn");
+  btn.disabled = true; gateMsg("ok", "Checking...");
+  try {
+    const kind = await checkKey(k);
+    if (!kind) return gateMsg("err", looksLikeGithubToken(k) ? "That GitHub token can't edit the Cat-bot repo, so it can't open the dashboard." : "That key doesn't match ADMIN_KEY in Vercel.");
+    if (kind === "admin") setAdminKey(k); else localStorage.setItem("catbot_token", k);
+    document.getElementById("gateKey").value = "";
+    gateMsg("ok", "");
+    startDashboard();
+  } catch (err) {
+    gateMsg("err", err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+document.getElementById("lockBtn").addEventListener("click", () => {
+  if (!confirm("Lock the dashboard? This browser forgets your admin key and GitHub token, so you'll need to paste one again.")) return;
+  try { localStorage.removeItem("catbot_admin_key"); localStorage.removeItem("catbot_token"); } catch (e) { /* storage blocked */ }
+  location.reload();
+});
+// A key saved earlier opens it straight away (after a quick check that it still works)
+// (tries each saved key, so a saved GitHub token still gets you in while the bot itself is down)
+(async () => {
+  const saved = [getAdminKey(), getToken()].filter(Boolean);
+  if (!saved.length) return;
+  gateMsg("ok", "Checking your saved key...");
+  let problem = null;
+  for (const k of saved) {
+    try { if (await checkKey(k)) { gateMsg("ok", ""); startDashboard(); return; } }
+    catch (err) { problem = err.message; }
+  }
+  gateMsg("err", problem || "Your saved key doesn't work anymore. Paste a new one.");
+})();
 </script>
 
 </body>
