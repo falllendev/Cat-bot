@@ -329,6 +329,50 @@
     input[type=text], input[type=password], input[type=number], input[type=date], input[type=color], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
     .row button { flex: 1 1 140px; }
   }
+
+  /* ---- admin panel: tabs and cards ---- */
+  #adminCard.unlocked .key-ui { display: none; }
+  #adminCard.unlocked > .row { margin-top: -6px; }
+  #adminCard.unlocked #adminForgetBtn { padding: 6px 12px; font-size: 0.8rem; }
+  #adminCard.unlocked #adminStatus .status-msg { display: inline-block; padding: 4px 10px; margin: 0 0 0 8px; font-size: 0.8rem; }
+  #adminCard.unlocked > .row, #adminCard.unlocked #adminStatus { display: inline-block; vertical-align: middle; }
+  .admin-tabs {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -4px 16px; padding: 8px 4px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tab {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--cream); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .admin-tab:hover { border-color: var(--clay); }
+  .admin-tab.on { background: var(--clay); border-color: var(--clay); color: #fff; }
+  section.admin-section { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(43, 36, 32, 0.05); }
+  .sec-head { margin: 0; padding: 14px 16px 10px; font-size: 1rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .sec-head .hint { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+  section.admin-section > .admin-inner { border-top: 1px solid var(--line); }
+  .admin-filter { width: 100%; margin: 12px 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); font-size: 16px; }
+  .admin-stats-note { color: var(--muted); }
+  .rp-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .rp-row select { flex: 2 1 180px; min-width: 0; }
+  .rp-row input { flex: 2 1 140px; min-width: 0; }
+  .rp-row input.rp-emoji { flex: 0 0 70px; }
+  .rp-row button { flex: 0 0 auto; padding: 8px 12px; }
+  .rp-row + .rp-row { border-top: 1px dashed var(--line); padding-top: 10px; }
+  .admin-tab { display: inline-flex; align-items: center; gap: 6px; }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 600px) {
+    .admin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; overflow: visible; }
+    .admin-tab { flex-direction: column; gap: 2px; padding: 7px 2px; border-radius: 10px; font-size: 0.72rem; }
+    .admin-tab .ti { font-size: 1.15rem; line-height: 1; }
+    .admin-stats { gap: 6px; }
+    .admin-stats .stat .num { font-size: 1.45rem; }
+    .admin-stats .stat .label { font-size: 0.62rem; letter-spacing: 0.02em; }
+  }
 </style>
 </head>
 <body>
@@ -444,13 +488,13 @@
 
   <div class="card" id="adminCard">
     <h2>Market admin</h2>
-    <p class="sub">Give or take coins and cats, spawn cats, change the economy, pause the market. Needs your <code>ADMIN_KEY</code> from Vercel. It's stored only in this browser and sent only to your own Vercel app.</p>
-    <div class="field">
+    <p class="sub key-ui">Give or take coins and cats, spawn cats, change the economy, pause the market. Needs your <code>ADMIN_KEY</code> from Vercel. It's stored only in this browser and sent only to your own Vercel app.</p>
+    <div class="field key-ui">
       <label for="adminKey">Admin key</label>
       <input type="password" id="adminKey" autocomplete="off" placeholder="the ADMIN_KEY you made for Vercel" />
     </div>
     <div class="row">
-      <button class="primary" id="adminUnlockBtn">Unlock admin panel</button>
+      <button class="primary key-ui" id="adminUnlockBtn">Unlock admin panel</button>
       <button class="ghost" id="adminForgetBtn">Forget key</button>
     </div>
     <div id="adminStatus"></div>
@@ -1184,11 +1228,47 @@ async function adminCall(payload) {
   return data;
 }
 
+// The admin panel's tabs (the last one used is remembered in this browser)
+const ADMIN_TABS = [
+  { id: "players", icon: "👥", label: "Players" },
+  { id: "cats", icon: "🐱", label: "Cats" },
+  { id: "economy", icon: "💰", label: "Economy" },
+  { id: "server", icon: "📢", label: "Server" },
+  { id: "safety", icon: "🛟", label: "Safety" },
+];
+let adminTab = (() => { try { return localStorage.getItem("catbot_admin_tab") || "players"; } catch (e) { return "players"; } })();
+function applyAdminTab() {
+  if (!ADMIN_TABS.some(t => t.id === adminTab)) adminTab = "players";
+  adminBody.querySelectorAll(".admin-tab").forEach(b => { const on = b.dataset.tab === adminTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  adminBody.querySelectorAll(".admin-section[data-tab]").forEach(sec => { sec.hidden = sec.dataset.tab !== adminTab; });
+}
+adminBody.addEventListener("click", e => {
+  const t = e.target.closest(".admin-tab");
+  if (!t) return;
+  adminTab = t.dataset.tab;
+  try { localStorage.setItem("catbot_admin_tab", adminTab); } catch (err) { /* storage blocked */ }
+  applyAdminTab();
+});
+// 🔎 the search boxes on Players and Economy
+adminBody.addEventListener("input", e => {
+  const f = e.target.closest("[data-filter]");
+  if (!f) return;
+  const q = f.value.trim().toLowerCase();
+  if (f.dataset.filter === "players") {
+    adminBody.querySelectorAll(".admin-player").forEach(p => { p.hidden = q && !p.querySelector("summary").textContent.toLowerCase().includes(q); });
+  } else {
+    const scope = f.closest("[data-scope]");
+    scope.querySelectorAll(".set-grid > div").forEach(row => { row.hidden = q && !row.textContent.toLowerCase().includes(q); });
+    scope.querySelectorAll(".set-grid").forEach(g => { const any = [...g.children].some(r => !r.hidden); g.hidden = !any; const h = g.previousElementSibling; if (h && h.classList.contains("set-head")) h.hidden = !any; });
+  }
+});
+
 function optionHtml(value, text) { return `<option value="${esc(value)}">${esc(text)}</option>`; }
 
 const mins = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? " " + (m % 60) + "m" : ""}` : `${m}m`;
 
 function renderAdmin(st, doneScope, doneMsg) {
+  document.getElementById("adminCard").classList.add("unlocked");
   const prevOpen = new Set([...adminBody.querySelectorAll("details[open]")].map(d => d.dataset.key));
   const firstTime = adminBody.children.length === 0;
   adminState = st;
@@ -1242,7 +1322,8 @@ function renderAdmin(st, doneScope, doneMsg) {
   const group = k => k.startsWith("PET_") ? "pet" : (k.startsWith("STEAL_") || k.startsWith("PROTECT_")) ? "steal"
     : (k.startsWith("HOLIDAY_") || k.startsWith("ADVENT_")) ? "event"
     : (k.startsWith("JOIN_") || k.startsWith("INVITE_") || k === "MIN_ACCOUNT_AGE_DAYS" || k === "STARTER_CAT") ? "invite"
-    : (k.startsWith("FUSE_") || k === "MYSTERY_LISTINGS" || k === "ULTRA_ANNOUNCE") ? "fuse" : "main";
+    : (k.startsWith("FUSE_") || k === "MYSTERY_LISTINGS" || k === "ULTRA_ANNOUNCE") ? "fuse"
+    : (k.startsWith("BANK_")) ? "bank" : "main";
   const setRowsFor = g => Object.entries(st.tunable).filter(([k]) => group(k) === g).map(([k, lim]) =>
     `<div><label for="set-${k}">${esc(lim.label)}</label><input type="number" id="set-${k}" data-set="${k}" min="${lim.min}" max="${lim.max}" step="${lim.int ? 1 : "any"}" inputmode="decimal" value="${st.settings[k]}" /><div class="when">default ${st.defaults[k]}</div></div>`).join("");
   const setRows = setRowsFor("main");
@@ -1260,6 +1341,9 @@ function renderAdmin(st, doneScope, doneMsg) {
     ? st.servers.map(g => `<div class="cat-line"><span>${esc(g.name)} · <code>#${esc(g.channelId)}</code>${g.fails ? ` · ⚠️ ${g.fails} failed post${g.fails === 1 ? "" : "s"}` : ""}</span><button class="danger" data-act="removeServer" data-guild="${esc(g.id)}" data-name="${esc(g.name)}">Remove</button></div>`).join("")
     : `<div class="token-note" style="margin-top:0">No other servers yet.</div>`;
   const addBotLink = st.appId ? `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(st.appId)}&scope=bot+applications.commands&permissions=19456` : "";
+  const panelRows = (st.rolePanels || []).length
+    ? st.rolePanels.map(rp => `<div class="cat-line"><span><strong>${esc(rp.title)}</strong> · <code>#${esc(rp.channelId)}</code> · ${rp.buttons.map(b => esc((b.emoji ? b.emoji + " " : "") + b.label)).join(", ")}</span><button class="danger" data-act="rpDelete" data-msg="${esc(rp.id)}" data-name="${esc(rp.title)}">Delete</button></div>`).join("")
+    : `<div class="token-note" style="margin-top:12px">No role messages yet.</div>`;
   const shopRows = (st.roleShop || []).length
     ? (st.roleShop || []).map(r => `<div class="cat-line"><span><span style="color:#${(r.color || 0).toString(16).padStart(6, "0")}">●</span> ${esc(r.name)} · ${fmt(r.price)} coins</span><span class="row" style="flex-wrap:nowrap"><input type="number" min="1" step="1" inputmode="numeric" placeholder="new price" data-price-for="${esc(r.roleId)}" style="width:120px" /><button class="ghost" data-act="rolePrice" data-role="${esc(r.roleId)}">Set</button><button class="danger" data-act="removeRole" data-role="${esc(r.roleId)}" data-name="${esc(r.name)}">Remove</button></span></div>`).join("")
     : '<div class="loading" style="padding:6px 0">No roles yet. Add one below.</div>';
@@ -1269,48 +1353,69 @@ function renderAdmin(st, doneScope, doneMsg) {
     : '<div class="loading" style="padding:10px 0">Nothing yet.</div>';
 
   adminBody.innerHTML = `
-    <div class="stat-row">
+    <div class="stat-row admin-stats">
       <div class="stat"><div class="num">${st.players.length}</div><div class="label">Players</div></div>
       <div class="stat"><div class="num">${st.cats.filter(c => c.owner).length}</div><div class="label">Cats owned</div></div>
       <div class="stat"><div class="num">${st.paused ? "Paused" : "Live"}</div><div class="label">Market</div></div>
+      <div class="stat"><div class="num">${(st.servers || []).length}</div><div class="label">Other servers</div></div>
     </div>
 
-    <details class="admin-section" data-key="players"><summary>Players <span class="hint">coins, cats, slots</span></summary>
+    <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+      ${ADMIN_TABS.map(t => `<button type="button" class="admin-tab" role="tab" data-tab="${t.id}"><span class="ti" aria-hidden="true">${t.icon}</span><span>${t.label}</span></button>`).join("")}
+    </nav>
+
+    <section class="admin-section" data-key="players" data-tab="players">
+      <h3 class="sec-head">👥 Players <span class="hint">coins, cats, slots</span></h3>
       <div class="admin-inner">
+        <input type="search" class="admin-filter" data-filter="players" placeholder="🔎 Find a player" aria-label="Find a player" />
         ${players}
         <div class="field" data-scope="add" style="margin-top:18px"><label>Add a player by Discord ID (Discord, then Settings, then Advanced, then Developer Mode, then right-click them, then Copy User ID)</label>
           <div class="row"><input type="text" inputmode="numeric" placeholder="18-digit Discord ID" data-in="newId" /><button class="ghost" data-act="addPlayer">Add player</button></div>
           <div data-status></div></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="spawn"><summary>Spawn a cat <span class="hint">post a special drop now</span></summary>
+    </section>
+    <section class="admin-section" data-key="spawn" data-tab="cats">
+      <h3 class="sec-head">🐱 Spawn a cat <span class="hint">post a special drop now</span></h3>
       <div class="admin-inner" data-scope="spawn">
         <div class="field"><label for="spawnFile">Photo</label><select id="spawnFile" data-in="spawnFile">${spawnPhotos}</select></div>
         <img class="spawn-preview" id="spawnPreview" alt="" hidden />
         <div class="field"><label for="spawnTier">Rarity</label><select id="spawnTier" data-in="spawnTier">${spawnTiers}</select></div>
         <div class="field"><label for="spawnValue">Value in coins (optional)</label><input type="number" id="spawnValue" min="1" step="1" inputmode="numeric" placeholder="leave empty to roll one" data-in="spawnValue" /></div>
-        <div class="field"><label for="spawnUltraCode">💎 Ultra code (only needed when the rarity is Ultra)</label><input type="password" id="spawnUltraCode" autocomplete="off" data-in="spawnUltraCode" placeholder="${st.ultraCodeSet ? "your Ultra code" : "set one below first"}" /></div>
+        <div class="field"><label for="spawnUltraCode">💎 Ultra code (only needed when the rarity is Ultra)</label><input type="password" id="spawnUltraCode" autocomplete="off" data-in="spawnUltraCode" placeholder="${st.ultraCodeSet ? "your Ultra code" : "set it in the 💎 Ultra code card first"}" /></div>
         <div class="field"><button class="primary" data-act="spawn">Spawn in #cat-market</button></div>
-        <h3 class="set-head">😈 Troll drop</h3>
-        <div class="token-note" style="margin-top:0">Posts a drop that looks like a rare cat (uses the photo picked above, or a random one). It's really a Common. No Ultra code needed, since it isn't a real Ultra.</div>
+        <div class="token-note">It stays claimable until someone takes it or a later hourly tick closes it (at least 30 minutes).</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="troll" data-tab="cats">
+      <h3 class="sec-head">😈 Troll drop <span class="hint">fake rare drops</span></h3>
+      <div class="admin-inner" data-scope="troll">
+        <div class="token-note" style="margin-top:12px">Looks like a rare cat in #cat-market, but it's really a Common. No Ultra code needed, since it isn't a real Ultra.</div>
+        <div class="field"><label for="trollFile">Photo</label><select id="trollFile" data-in="trollFile">${spawnPhotos}</select></div>
         <div class="field"><label for="trollTier">Pretends to be</label><select id="trollTier" data-in="trollTier">${trollTiers}</select></div>
         <div class="field"><label for="trollMode">When someone clicks Claim</label><select id="trollMode" data-in="trollMode"><option value="common">It turns out to be a plain Common (they keep it)</option><option value="vanish">It vanishes (nobody gets anything)</option></select></div>
         <div class="field"><button class="ghost" data-act="troll">Spawn troll drop</button></div>
-        <div class="token-note">It stays claimable until someone takes it or a later hourly tick closes it (at least ${"30"} minutes).</div>
-        <h3 class="set-head">💎 Ultra code ${st.ultraCodeSet ? "(set)" : "(not set yet)"}</h3>
-        <div class="token-note" style="margin-top:0">Ultra cats can only be spawned with this code (on top of your admin key), or made by players fusing Goldens. Pick something only you know, at least 6 characters. It's stored scrambled, so nobody can read it from the bot's files.</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="ultra" data-tab="cats">
+      <h3 class="sec-head">💎 Ultra code <span class="hint">${st.ultraCodeSet ? "set" : "not set yet"}</span></h3>
+      <div class="admin-inner" data-scope="ultra">
+        <div class="token-note" style="margin-top:12px">Ultra cats can only be spawned with this code (on top of your admin key), or made by players fusing Goldens. Pick something only you know, at least 6 characters. It's stored scrambled, so nobody can read it from the bot's files.</div>
         ${st.ultraCodeSet ? `<div class="field"><label for="ultraOld">Current Ultra code</label><input type="password" id="ultraOld" autocomplete="off" data-in="ultraOld" /></div>` : ""}
         <div class="field"><label for="ultraNew">${st.ultraCodeSet ? "New" : "Your"} Ultra code</label><input type="password" id="ultraNew" autocomplete="new-password" data-in="ultraNew" /></div>
         <div class="field"><button class="ghost" data-act="ultraCode">${st.ultraCodeSet ? "Change Ultra code" : "Save Ultra code"}</button></div>
         <div data-status></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="settings"><summary>Economy <span class="hint">income, slots, pets, stealing</span></summary>
+    </section>
+    <section class="admin-section" data-key="settings" data-tab="economy">
+      <h3 class="sec-head">💰 Economy <span class="hint">every number in the game</span></h3>
       <div class="admin-inner" data-scope="settings">
+        <input type="search" class="admin-filter" data-filter="settings" placeholder="🔎 Find a setting (like pet, steal, bank)" aria-label="Find a setting" />
         <div class="set-grid">${setRows}</div>
         <div class="set-grid" style="margin-top:20px">${tierRows}</div>
+        <h3 class="set-head">🏦 /bank</h3>
+        <div class="set-grid">${setRowsFor("bank")}</div>
         <h3 class="set-head">🐾 /pet</h3>
         <div class="set-grid">${setRowsFor("pet")}</div>
         <h3 class="set-head">🥷 /steal and 🛡️ /protect</h3>
@@ -1325,15 +1430,11 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div class="token-note">Income per hour = a cat's value x the income share x its rarity number, and it is paid out every minute. Changes apply from the moment you save.</div>
         <div data-status></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="controls"><summary>Market controls <span class="hint">pause, announce, leaderboard</span></summary>
+    </section>
+    <section class="admin-section" data-key="controls" data-tab="server">
+      <h3 class="sec-head">📢 Announce and leaderboard</h3>
       <div class="admin-inner" data-scope="controls">
-        <div class="pause-row" style="border-top:0;margin-top:14px;padding-top:0">
-          <div class="pause-state">${st.paused ? "⏸️ The market is paused. No new cats, income or trades." : "▶️ The market is running."}</div>
-          <button class="ghost" data-act="pause" data-paused="${st.paused ? "false" : "true"}">${st.paused ? "Resume market" : "Pause market"}</button>
-        </div>
-        <div class="field"><label for="announceText">Announcement for #cat-market</label><textarea id="announceText" maxlength="1500" data-in="announce" placeholder="Double income this weekend!"></textarea></div>
+        <div class="field" style="margin-top:12px"><label for="announceText">Announcement for #cat-market</label><textarea id="announceText" maxlength="1500" data-in="announce" placeholder="Double income this weekend!"></textarea></div>
         <button class="ghost" data-act="announce">Post announcement</button>
         <div class="pause-row">
           <div class="pause-state">${!st.board || !st.board.configured ? "🏆 Leaderboard channel: not set up (add LEADERBOARD_CHANNEL_ID in Vercel)" : st.board.posted ? "🏆 Leaderboard channel: live" : "🏆 Leaderboard channel: ready, posts on the next change"}</div>
@@ -1341,9 +1442,42 @@ function renderAdmin(st, doneScope, doneMsg) {
         </div>
         <div data-status></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="season"><summary>Season <span class="hint">${seasonHint}</span></summary>
+    </section>
+    <section class="admin-section" data-key="rolepanels" data-tab="server">
+      <h3 class="sec-head">🎭 Role buttons <span class="hint">${(st.rolePanels || []).length} posted</span></h3>
+      <div class="admin-inner" data-scope="rolepanels">
+        ${panelRows}
+        <div class="rp-form" data-rp hidden></div>
+        <div class="field"><button class="ghost" data-act="rpLoad">New role message</button></div>
+        <div class="token-note">Posts a message with buttons people tap to get or remove a role (Discord bots like this one can't see emoji reactions, so it uses buttons). Roles with moderator powers, bot roles and roles above the bot's own role can't be used.</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="roleshop" data-tab="server">
+      <h3 class="sec-head">👑 Role shop <span class="hint">${(st.roleShop || []).length} role${(st.roleShop || []).length === 1 ? "" : "s"} for sale</span></h3>
+      <div class="admin-inner" data-scope="roleshop">
+        ${shopRows}
+        <h3 class="set-head">Add a role</h3>
+        <div class="field"><label for="roleName">Role name (exactly how it shows in Discord)</label><input type="text" id="roleName" maxlength="100" data-in="roleName" placeholder="your role name" /></div>
+        <div class="field"><label for="rolePrice">Price in coins</label><input type="number" id="rolePrice" min="1" step="1" inputmode="numeric" data-in="rolePrice" placeholder="e.g. 1000000" /></div>
+        <div class="field"><label for="roleColor">Color</label><input type="color" id="roleColor" data-in="roleColor" value="#f5b700" style="height:44px;padding:4px" /></div>
+        <label class="check"><input type="checkbox" data-in="roleHoist" /> Show buyers separately in the member list</label>
+        <div class="field"><button class="primary" data-act="addRole">Add to shop</button></div>
+        <div class="token-note">The bot creates the role in Discord. Players buy it with <code>/roles</code>; the coins are gone for good. Taking a role out of the shop doesn't take it away from people who bought it.</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="servers" data-tab="server">
+      <h3 class="sec-head">🌐 Other servers <span class="hint">${(st.servers || []).length} getting hourly photos</span></h3>
+      <div class="admin-inner" data-scope="servers">
+        ${serverRows}
+        <div class="field"><button class="ghost" data-act="registerCommands">Update slash commands</button></div>
+        <div class="token-note">Another server's admins run <code>/setup channel:#their-channel</code> and get an hourly cat photo there, with a line pointing people to this server. Market commands used there tell people to join here instead.${addBotLink ? `<br>Link to add the bot to a server: <a href="${esc(addBotLink)}" target="_blank" rel="noopener">${esc(addBotLink)}</a>` : ""}</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="season" data-tab="server">
+      <h3 class="sec-head">🗓️ Season <span class="hint">${seasonHint}</span></h3>
       <div class="admin-inner" data-scope="season">
         <div class="pause-state" style="margin-top:14px">${seasonState}</div>
         ${pastSeasons}
@@ -1356,36 +1490,26 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div class="field"><button class="danger" data-act="endSeason">End season ${st.season?.number || 1} now</button></div>
         <div data-status></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="roleshop"><summary>Role shop <span class="hint">${(st.roleShop || []).length} role${(st.roleShop || []).length === 1 ? "" : "s"} for sale</span></summary>
-      <div class="admin-inner" data-scope="roleshop">
-        ${shopRows}
-        <h3 class="set-head">Add a role</h3>
-        <div class="field"><label for="roleName">Role name (exactly how it shows in Discord)</label><input type="text" id="roleName" maxlength="100" data-in="roleName" placeholder="your role name" /></div>
-        <div class="field"><label for="rolePrice">Price in coins</label><input type="number" id="rolePrice" min="1" step="1" inputmode="numeric" data-in="rolePrice" placeholder="e.g. 1000000" /></div>
-        <div class="field"><label for="roleColor">Color</label><input type="color" id="roleColor" data-in="roleColor" value="#f5b700" style="height:44px;padding:4px" /></div>
-        <label class="check"><input type="checkbox" data-in="roleHoist" /> Show buyers separately in the member list</label>
-        <div class="field"><button class="primary" data-act="addRole">Add to shop</button></div>
-        <div class="token-note">The bot creates the role in Discord. Players buy it with <code>/roles</code>; the coins are gone for good. Taking a role out of the shop doesn't take it away from people who bought it.</div>
+    </section>
+    <section class="admin-section" data-key="pause" data-tab="safety">
+      <h3 class="sec-head">⏯️ Pause the market <span class="hint">${st.paused ? "paused" : "running"}</span></h3>
+      <div class="admin-inner" data-scope="pause">
+        <div class="pause-row" style="border-top:0;margin-top:14px;padding-top:0">
+          <div class="pause-state">${st.paused ? "⏸️ The market is paused. No new cats, income or trades." : "▶️ The market is running."}</div>
+          <button class="ghost" data-act="pause" data-paused="${st.paused ? "false" : "true"}">${st.paused ? "Resume market" : "Pause market"}</button>
+        </div>
+        <div class="token-note">Pausing stops new cats, income, claims and trades in the main server. Hourly photos in other servers keep going.</div>
         <div data-status></div>
       </div>
-    </details>
-
-    <details class="admin-section" data-key="servers"><summary>🌐 Other servers <span class="hint">${(st.servers || []).length} getting hourly photos</span></summary>
-      <div class="admin-inner" data-scope="servers">
-        ${serverRows}
-        <div class="field"><button class="ghost" data-act="registerCommands">Update slash commands</button></div>
-        <div class="token-note">Another server's admins run <code>/setup channel:#their-channel</code> and get an hourly cat photo there, with a line pointing people to this server. Market commands used there tell people to join here instead.${addBotLink ? `<br>Link to add the bot to a server: <a href="${esc(addBotLink)}" target="_blank" rel="noopener">${esc(addBotLink)}</a>` : ""}</div>
-        <div data-status></div>
-      </div>
-    </details>
-
-    <details class="admin-section" data-key="log"><summary>Admin log <span class="hint">your last changes</span></summary>
+    </section>
+    <section class="admin-section" data-key="log" data-tab="safety">
+      <h3 class="sec-head">📜 Admin log <span class="hint">your last changes</span></h3>
       <div class="admin-inner"><div class="admin-log">${log}</div></div>
-    </details>`;
+    </section>
+  `;
 
-  const open = firstTime ? new Set(["players"]) : prevOpen;
+  applyAdminTab();
+  const open = prevOpen;
   adminBody.querySelectorAll("details").forEach(d => { if (open.has(d.dataset.key)) d.open = true; });
   adminBody.hidden = false;
   if (doneScope && doneMsg) {
@@ -1405,6 +1529,7 @@ async function adminUnlock(fromClick) {
     renderAdmin(data.state);
   } catch (e) {
     adminBody.hidden = true; adminBody.innerHTML = "";
+    document.getElementById("adminCard").classList.remove("unlocked");
     setStatusIn(status, "err", e.message);
   } finally { btn.disabled = false; }
 }
@@ -1427,6 +1552,34 @@ adminBody.addEventListener("change", e => {
   const img = document.getElementById("spawnPreview");
   if (e.target.value) { img.src = `${RAW}/${encodeURIComponent(e.target.value)}`; img.hidden = false; } else { img.hidden = true; }
 });
+
+// 🎭 The "New role message" form (filled from the server's roles and channels)
+let rpOptions = null;
+function rpRowHtml() {
+  const roles = rpOptions.roles.map(r => `<option value="${esc(r.id)}"${r.blocked ? " disabled" : ""}>${esc(r.name)}${r.blocked ? ` (can't use: ${esc(r.blocked)})` : ""}</option>`).join("");
+  return `<div class="rp-row" data-rp-row><select aria-label="Role"><option value="">Pick a role</option>${roles}</select><input type="text" data-rp-label maxlength="80" placeholder="Button text (optional)" aria-label="Button text" /><input type="text" data-rp-emoji maxlength="8" placeholder="Emoji" aria-label="Emoji" class="rp-emoji" /><button type="button" class="ghost" data-act="rpRemoveRow" aria-label="Remove this button">✕</button></div>`;
+}
+async function rolePanelForm(act, btn, scopeEl, status) {
+  const box = scopeEl.querySelector("[data-rp]");
+  if (act === "rpRemoveRow") { const rows = box.querySelectorAll("[data-rp-row]"); if (rows.length > 1) btn.closest("[data-rp-row]").remove(); return; }
+  if (act === "rpAddRow") {
+    if (box.querySelectorAll("[data-rp-row]").length >= 25) return setStatusIn(status, "err", "A message can hold up to 25 buttons.");
+    box.querySelector("[data-rp-rows]").insertAdjacentHTML("beforeend", rpRowHtml()); return;
+  }
+  btn.disabled = true; setStatusIn(status, "ok", "Loading your roles and channels...");
+  try { rpOptions = await adminCall({ action: "rolePanelOptions" }); }
+  catch (e) { btn.disabled = false; return setStatusIn(status, "err", e.message); }
+  btn.disabled = false; setStatusIn(status, "ok", "");
+  box.innerHTML = `
+    <div class="field"><label for="rpChannel">Channel</label><select id="rpChannel" data-in="rpChannel">${rpOptions.channels.map(c => optionHtml(c.id, "#" + c.name)).join("")}</select></div>
+    <div class="field"><label for="rpTitle">Title</label><input type="text" id="rpTitle" data-in="rpTitle" maxlength="200" placeholder="Pick your roles" /></div>
+    <div class="field"><label for="rpText">Message (optional)</label><textarea id="rpText" data-in="rpText" maxlength="1500" placeholder="Tap a button to get pinged for hourly cats!"></textarea></div>
+    <label style="margin-top:14px">Buttons</label>
+    <div data-rp-rows>${rpRowHtml()}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="ghost" data-act="rpAddRow">+ Add a button</button><button class="primary" data-act="rpPost">Post role message</button></div>`;
+  box.hidden = false;
+  btn.hidden = true;
+}
 
 adminBody.addEventListener("click", async e => {
   const btn = e.target.closest("button[data-act]");
@@ -1485,7 +1638,17 @@ adminBody.addEventListener("click", async e => {
     const v = input("spawnValue").value.trim();
     if (v !== "") { if (!/^\d+$/.test(v)) return bad("Value must be a whole number."); payload.value = Number(v); }
   } else if (act === "troll") {
-    payload = { action: "spawn", file: input("spawnFile").value || undefined, troll: { tier: input("trollTier").value, mode: input("trollMode").value } };
+    payload = { action: "spawn", file: input("trollFile").value || undefined, troll: { tier: input("trollTier").value, mode: input("trollMode").value } };
+  } else if (act === "rpLoad" || act === "rpAddRow" || act === "rpRemoveRow") {
+    return rolePanelForm(act, btn, scopeEl, status);
+  } else if (act === "rpPost") {
+    const rows = [...scopeEl.querySelectorAll("[data-rp-row]")].map(r => ({ roleId: r.querySelector("select").value, label: r.querySelector("[data-rp-label]").value.trim(), emoji: r.querySelector("[data-rp-emoji]").value.trim() }));
+    if (!input("rpTitle").value.trim()) return bad("Give the message a title.");
+    if (!rows.length || rows.some(r => !r.roleId)) return bad("Pick a role for every button.");
+    payload = { action: "postRolePanel", channelId: input("rpChannel").value, title: input("rpTitle").value.trim(), text: input("rpText").value.trim(), buttons: rows };
+  } else if (act === "rpDelete") {
+    if (!confirm(`Delete the role message "${btn.dataset.name}"? People keep roles they already picked.`)) return;
+    payload = { action: "deleteRolePanel", messageId: btn.dataset.msg };
   } else if (act === "saveSettings") {
     const values = { TIER_INCOME: {} };
     for (const el of scopeEl.querySelectorAll("[data-set]")) {
