@@ -49,8 +49,8 @@
     },
     "IMG_4999.jpeg": {
       "id": 19,
-      "tier": "Common",
-      "value": 1535,
+      "tier": "Rare",
+      "value": 7893,
       "bankSoldBy": "1240469379414622300",
       "bankSoldAt": "2026-12-18T19:25:10.099Z"
     },
@@ -1212,7 +1212,8 @@
     "IMG_0905.jpeg#e4": "1439776289795080233",
     "cat-mx1aji2s-ntdt.jpg": "1364738258881220712",
     "IMG_0397.jpeg": "1240469379414622300",
-    "IMG_0905.jpeg#e2": "1240469379414622300"
+    "IMG_0905.jpeg#e2": "1240469379414622300",
+    "IMG_4999.jpeg": "1322382727579959340"
   },
   "acquired": {
     "cat-mx9fm1pn-g1q0.jpg": "2026-12-19T20:04:11.878Z",
@@ -1324,7 +1325,8 @@
     "IMG_0905.jpeg#e4": "2026-12-21T23:00:29.402Z",
     "cat-mx1aji2s-ntdt.jpg": "2026-12-22T00:00:24.584Z",
     "IMG_0397.jpeg": "2026-12-22T00:08:00.132Z",
-    "IMG_0905.jpeg#e2": "2026-12-22T00:07:44.387Z"
+    "IMG_0905.jpeg#e2": "2026-12-22T00:07:44.387Z",
+    "IMG_4999.jpeg": "2026-12-22T01:00:18.386Z"
   },
   "forSale": {
     "cat-mx7k0u30-gaeu.jpg": {
@@ -1346,9 +1348,9 @@
   "users": {
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 22750,
+      "coins": 22756,
       "lastDaily": "2026-12-20T19:23:52.788Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "streak": 1,
       "bestStreak": 1,
       "badges": {
@@ -1356,8 +1358,8 @@
         "holiday": "2026-12-20T20:00:17.902Z"
       },
       "earnedMark": 61749,
-      "earned": 61750,
-      "frac": 0.860697666665305,
+      "earned": 61756,
+      "frac": 0.9621899999986372,
       "bankBuyTimes": [
         1797890676305,
         1797890678098,
@@ -1371,9 +1373,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 15401317,
+      "coins": 15401647,
       "lastDaily": "2026-12-07T00:01:15.362Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -1393,8 +1395,8 @@
       "starter": "cat-mx7k0u30-gaeu.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 23158996,
-      "frac": 0.7297299852045995,
+      "earned": 23159326,
+      "frac": 0.4571436102044686,
       "stats": {
         "shopSpent": 3979333,
         "pets": 104,
@@ -1426,9 +1428,9 @@
     },
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 9387539,
+      "coins": 9387659,
       "lastDaily": "2026-12-21T21:59:48.254Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_0891.jpeg",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
@@ -1445,8 +1447,8 @@
         "ultra": "2026-12-20T17:35:11.783Z",
         "fortress": "2026-12-21T22:04:55.104Z"
       },
-      "earned": 16868813,
-      "frac": 0.2461587673845358,
+      "earned": 16868933,
+      "frac": 0.18959649905121978,
       "earnedMark": 16868777,
       "stats": {
         "trades": 3,
@@ -1479,9 +1481,9 @@
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 17106359,
+      "coins": 17106400,
       "lastDaily": "2026-12-14T00:49:44.857Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -1501,8 +1503,8 @@
       "starter": "cat-mx988ksz-2yw5.jpg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 5401962,
-      "frac": 0.06144738063451172,
+      "earned": 5402003,
+      "frac": 0.9440676356345037,
       "earnedMark": 5401949,
       "stats": {
         "trades": 9,
@@ -1528,9 +1530,9 @@
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 764167,
+      "coins": 764279,
       "lastDaily": "2026-12-09T05:01:20.143Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -1547,8 +1549,8 @@
       "starter": "IMG_0821.jpeg",
       "streak": 1,
       "bestStreak": 1,
-      "earned": 12910729,
-      "frac": 0.44270905139914873,
+      "earned": 12910841,
+      "frac": 0.6236301347324797,
       "earnedMark": 12910695,
       "extraSlots": 20,
       "stats": {
@@ -1572,20 +1574,20 @@
       "name": "USA",
       "coins": 110800,
       "lastDaily": "2026-12-07T10:17:55.532Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_0208.jpeg",
       "streak": 1,
       "bestStreak": 1,
       "badges": {},
       "earned": 104800,
-      "frac": 0.28058283332935324,
+      "frac": 0.5618919999960199,
       "earnedMark": 104800
     },
     "985177485975126027": {
       "name": "DRL ItzSwiftAM",
-      "coins": 9040053,
+      "coins": 9040094,
       "lastDaily": null,
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "badges": {
         "first": "2026-12-06T12:15:18.614Z",
         "holiday": "2026-12-06T12:15:18.614Z",
@@ -1598,8 +1600,8 @@
         "trader": "2026-12-14T19:22:38.592Z"
       },
       "starter": "cat-mx1ajgns-q0f9.jpg",
-      "earned": 6810487,
-      "frac": 0.7272564764689147,
+      "earned": 6810528,
+      "frac": 0.3083241348022483,
       "earnedMark": 6810475,
       "stats": {
         "invites": 1,
@@ -1609,9 +1611,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 4234182,
+      "coins": 4234216,
       "lastDaily": "2026-12-19T18:49:35.260Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -1626,8 +1628,8 @@
         "recruiter": "2026-12-20T21:25:05.151Z"
       },
       "starter": "cat-mx2g40xu-lno7.jpg",
-      "earned": 1924490,
-      "frac": 0.8922044649089003,
+      "earned": 1924524,
+      "frac": 0.0657902232422316,
       "earnedMark": 1924480,
       "streak": 1,
       "bestStreak": 1,
@@ -1648,9 +1650,9 @@
     },
     "1180613742128537621": {
       "name": "Glaprise",
-      "coins": 1539844,
+      "coins": 1539874,
       "lastDaily": "2026-12-21T19:02:13.431Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "cat-mx7kqf30-lrjc.jpg#e2",
       "badges": {
         "first": "2026-12-11T20:01:27.737Z",
@@ -1661,8 +1663,8 @@
         "alchemist": "2026-12-20T17:33:44.485Z",
         "legend": "2026-12-20T17:34:51.623Z"
       },
-      "earned": 2479931,
-      "frac": 0.3137753048895391,
+      "earned": 2479961,
+      "frac": 0.43660548822287026,
       "earnedMark": 2479922,
       "streak": 1,
       "bestStreak": 1,
@@ -1685,9 +1687,9 @@
     },
     "1359297552884826233": {
       "name": "sawu",
-      "coins": 3410733,
+      "coins": 3410748,
       "lastDaily": "2026-12-14T00:49:46.105Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_0397 2.jpeg#e2",
       "badges": {
         "first": "2026-12-14T00:10:56.099Z",
@@ -1701,8 +1703,8 @@
         "alchemist": "2026-12-21T19:30:52.524Z",
         "legend": "2026-12-21T19:35:23.274Z"
       },
-      "earned": 1213081,
-      "frac": 0.22029974330616042,
+      "earned": 1213096,
+      "frac": 0.4212686433061599,
       "stats": {
         "trades": 4,
         "invites": 1,
@@ -1728,9 +1730,9 @@
     },
     "1507535105034293328": {
       "name": "𝐿𝑜𝓌𝒸𝒽",
-      "coins": 768063,
+      "coins": 768069,
       "lastDaily": "2026-12-14T00:50:35.759Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_0996.jpeg",
       "streak": 1,
       "bestStreak": 1,
@@ -1739,8 +1741,8 @@
         "trader": "2026-12-14T00:55:07.387Z",
         "holiday": "2026-12-14T00:55:07.387Z"
       },
-      "earned": 756583,
-      "frac": 0.9602977999743445,
+      "earned": 756589,
+      "frac": 0.7261478416410103,
       "stats": {
         "trades": 1
       },
@@ -1749,28 +1751,28 @@
     },
     "915765255823560745": {
       "name": "Jonathan",
-      "coins": 55795,
+      "coins": 55796,
       "lastDaily": "2026-12-14T01:21:42.906Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_0841.jpeg#e3",
       "streak": 1,
       "bestStreak": 1,
       "badges": {},
-      "earned": 49795,
-      "frac": 0.9070835666647759,
+      "earned": 49796,
+      "frac": 0.1426682333314424,
       "earnedMark": 49795
     },
     "672949506458779658": {
       "name": "DRL pioww",
-      "coins": 39031,
+      "coins": 39032,
       "lastDaily": "2026-12-16T07:02:37.414Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_4314.jpeg#e2",
       "badges": {
         "first": "2026-12-16T07:00:18.725Z"
       },
-      "earned": 32481,
-      "frac": 0.9203684333320193,
+      "earned": 32482,
+      "frac": 0.29369109999868614,
       "stealReadyAt": "2026-12-16T19:00:50.395Z",
       "streak": 1,
       "bestStreak": 1,
@@ -1784,9 +1786,9 @@
     },
     "1428213825936822372": {
       "name": "Voidrush",
-      "coins": 32408,
+      "coins": 32409,
       "lastDaily": "2026-12-20T15:48:56.252Z",
-      "incomeAt": "2026-12-22T01:00:12.739Z",
+      "incomeAt": "2026-12-22T01:00:18.384Z",
       "starter": "IMG_4331.jpeg",
       "streak": 1,
       "bestStreak": 1,
@@ -1796,8 +1798,8 @@
         "trader": "2026-12-20T15:52:32.593Z",
         "busted": "2026-12-20T15:56:47.762Z"
       },
-      "earned": 23909,
-      "frac": 0.5257329333325131,
+      "earned": 23910,
+      "frac": 0.9428160999991797,
       "stats": {
         "trades": 4,
         "rolesBought": 1,
@@ -1812,15 +1814,12 @@
     }
   },
   "swaps": {},
-  "listing": {
-    "photo": "IMG_4999.jpeg",
-    "messageId": "1584737288133546026",
-    "channelId": "1539772559975915580",
-    "postedAt": "2026-12-22T01:00:11.042Z",
-    "respawn": true,
-    "mystery": true
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2026-12-22T01:00:18.386Z",
+      "text": "Hayato claimed Cat #19 (mystery: Rare)"
+    },
     {
       "t": "2026-12-22T01:00:11.059Z",
       "text": "💸 Payday: cats paid out 456,369 coins to 14 players"
@@ -1976,10 +1975,6 @@
     {
       "t": "2026-12-21T22:00:15.617Z",
       "text": "🎲 Hayato bought a random cat from the bank: Cat #49 (Uncommon)"
-    },
-    {
-      "t": "2026-12-21T22:00:12.315Z",
-      "text": "💸 Payday: cats paid out 395,106 coins to 14 players"
     }
   ],
   "settings": {
