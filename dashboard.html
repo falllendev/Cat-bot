@@ -1114,7 +1114,7 @@ async function loadMarket() {
     let m = null;
     if (getToken()) {
       const r = await fetch(`${API}/contents/market.json`, { headers: ghHeaders(true) });
-      if (r.ok) m = decodeContent(await r.json());
+      if (r.ok) { const data = await r.json(); if (data.content) m = decodeContent(data); }   // past 1 MB GitHub sends no content: the raw copy below is used instead
       else if (r.status === 404) { el.innerHTML = '<div class="loading">The market hasn\'t started yet. It begins with the first hourly market tick.</div>'; return; }
     }
     if (!m) {
