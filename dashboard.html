@@ -1568,7 +1568,7 @@ function renderAdmin(st, doneScope, doneMsg) {
         <img class="spawn-preview" id="spawnPreview" alt="" hidden />
         <div class="field"><label for="spawnTier">Rarity</label><select id="spawnTier" data-in="spawnTier">${spawnTiers}</select></div>
         <div class="field"><label for="spawnValue">Value in coins (optional)</label><input type="number" id="spawnValue" min="1" step="1" inputmode="numeric" placeholder="leave empty to roll one" data-in="spawnValue" /></div>
-        <div class="field"><label for="spawnUltraCode">💎 Ultra code (only needed when the rarity is Ultra)</label><input type="password" id="spawnUltraCode" autocomplete="off" data-in="spawnUltraCode" placeholder="${st.ultraCodeSet ? "your Ultra code" : "set it in the 💎 Ultra code card first"}" /></div>
+        <div class="field"><label for="spawnUltraCode">💎👑 Ultra/Godly code (only needed when the rarity is Ultra or Godly)</label><input type="password" id="spawnUltraCode" autocomplete="off" data-in="spawnUltraCode" placeholder="${st.ultraCodeSet ? "your Ultra code" : "set it in the 💎 Ultra code card first"}" /></div>
         <div class="field"><button class="primary" data-act="spawn">Spawn in #cat-market</button></div>
         <div class="token-note">It stays claimable until someone takes it or a later hourly tick closes it (at least 30 minutes).</div>
         <div data-status></div>
@@ -1586,12 +1586,12 @@ function renderAdmin(st, doneScope, doneMsg) {
       </div>
     </section>
     <section class="admin-section" data-key="ultra" data-tab="cats">
-      <h3 class="sec-head">💎 Ultra code <span class="hint">${st.ultraCodeSet ? "set" : "not set yet"}</span></h3>
+      <h3 class="sec-head">💎👑 Ultra/Godly code <span class="hint">${st.ultraCodeSet ? "set" : "not set yet"}${st.godly ? ` · 👑 ${st.godly.crafted} of ${st.godly.max} Godlies crafted` : ""}</span></h3>
       <div class="admin-inner" data-scope="ultra">
-        <div class="token-note" style="margin-top:12px">Ultra cats can only be spawned with this code (on top of your admin key), or made by players fusing Goldens. Pick something only you know, at least 6 characters. It's stored scrambled, so nobody can read it from the bot's files.</div>
-        ${st.ultraCodeSet ? `<div class="field"><label for="ultraOld">Current Ultra code</label><input type="password" id="ultraOld" autocomplete="off" data-in="ultraOld" /></div>` : ""}
-        <div class="field"><label for="ultraNew">${st.ultraCodeSet ? "New" : "Your"} Ultra code</label><input type="password" id="ultraNew" autocomplete="new-password" data-in="ultraNew" /></div>
-        <div class="field"><button class="ghost" data-act="ultraCode">${st.ultraCodeSet ? "Change Ultra code" : "Save Ultra code"}</button></div>
+        <div class="token-note" style="margin-top:12px">Ultra and Godly cats can only be spawned with this code (on top of your admin key), or made by players fusing (Goldens into Ultras, Ultras into Godlies). Pick something only you know, at least 6 characters. It's stored scrambled, so nobody can read it from the bot's files.</div>
+        ${st.ultraCodeSet ? `<div class="field"><label for="ultraOld">Current Ultra/Godly code</label><input type="password" id="ultraOld" autocomplete="off" data-in="ultraOld" /></div>` : ""}
+        <div class="field"><label for="ultraNew">${st.ultraCodeSet ? "New" : "Your"} Ultra/Godly code</label><input type="password" id="ultraNew" autocomplete="new-password" data-in="ultraNew" /></div>
+        <div class="field"><button class="ghost" data-act="ultraCode">${st.ultraCodeSet ? "Change Ultra/Godly code" : "Save Ultra/Godly code"}</button></div>
         <div data-status></div>
       </div>
     </section>
@@ -1817,9 +1817,9 @@ adminBody.addEventListener("click", async e => {
     payload = { action: "coins", userId: id, mode: "add", amount: 0 };
   } else if (act === "spawn") {
     payload = { action: "spawn", file: input("spawnFile").value || undefined, tier: input("spawnTier").value || undefined };
-    if (payload.tier === "Ultra") {
+    if (payload.tier === "Ultra" || payload.tier === "Godly") {
       const code = input("spawnUltraCode").value;
-      if (!code) return bad("Type your Ultra code to spawn an Ultra cat.");
+      if (!code) return bad(`Type your Ultra/Godly code to spawn ${payload.tier === "Godly" ? "a Godly" : "an Ultra"} cat.`);
       payload.ultraCode = code;
     }
     const v = input("spawnValue").value.trim();
@@ -1854,7 +1854,7 @@ adminBody.addEventListener("click", async e => {
     payload = { action: "pause", paused: btn.dataset.paused === "true" };
   } else if (act === "ultraCode") {
     const code = input("ultraNew").value;
-    if (code.length < 6) return bad("The Ultra code must be at least 6 characters.");
+    if (code.length < 6) return bad("The Ultra/Godly code must be at least 6 characters.");
     payload = { action: "ultraCode", code, oldCode: input("ultraOld") ? input("ultraOld").value : undefined };
   } else if (act === "endSeason") {
     if (input("seasonConfirm").value.trim() !== "END SEASON") return bad("Type END SEASON (in capitals) to confirm.");
