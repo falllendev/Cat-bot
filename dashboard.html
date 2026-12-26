@@ -1689,6 +1689,14 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div data-status></div>
       </div>
     </section>
+    <section class="admin-section" data-key="gifts" data-tab="safety">
+      <h3 class="sec-head">🎁 Gifts <span class="hint">${(st.gifts || []).length ? "undo one in a click" : "none yet"}</span></h3>
+      <div class="admin-inner" data-scope="gifts">
+        ${(st.gifts || []).map(g => `<div class="cat-line"><span>${esc(g.name)}${g.why ? " (" + esc(g.why) + ")" : ""}: ${g.cats.map(c => c.id === null ? "a fused cat" : `#${c.id} ${esc(c.tier)}${c.owned ? "" : " (not theirs now)"}`).join(", ")}</span>
+          ${g.undone ? `<span class="hint">undone</span>` : `<button class="ghost" data-act="undoGift" data-id="${esc(g.id)}" data-name="${esc(g.name)}">Undo</button>`}</div>`).join("") || `<div class="token-note">Gifts Claude sets up for players show up here.</div>`}
+        <div data-status></div>
+      </div>
+    </section>
     <section class="admin-section" data-key="log" data-tab="safety">
       <h3 class="sec-head">📜 Admin log <span class="hint">your last changes</span></h3>
       <div class="admin-inner"><div class="admin-log">${log}</div></div>
@@ -1850,6 +1858,9 @@ adminBody.addEventListener("click", async e => {
   } else if (act === "resetSettings") {
     if (!confirm("Put every economy number back to its default?")) return;
     payload = { action: "resetSettings" };
+  } else if (act === "undoGift") {
+    if (!confirm(`Undo the gift to ${btn.dataset.name}? The gifted cats they still have are taken back.`)) return;
+    payload = { action: "undoGift", id: btn.dataset.id };
   } else if (act === "pause") {
     payload = { action: "pause", paused: btn.dataset.paused === "true" };
   } else if (act === "ultraCode") {
