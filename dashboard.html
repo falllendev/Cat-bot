@@ -4,26 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cat-bot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-  /* "Cat eyes in the dark": night-blue, with the bot's own gold (its embeds and trophies) as the one accent */
+  /* The original look: warm paper, ink, a clay accent and a classic serif for headings */
   :root {
-    --night: #161B2E;     /* page */
-    --paper: #20263D;     /* panels */
-    --cream: #121626;     /* input wells */
-    --ink: #ECEEF6;       /* text */
-    --muted: #9AA2C0;     /* secondary text */
-    --line: #323A58;      /* hairlines */
-    --clay: #F5B700;      /* accent: cat-eye gold */
-    --on-accent: #161B2E; /* text on gold */
-    --moss: #7FD6A0;      /* success */
-    --danger: #FF8A8A;    /* errors and destructive */
-    --amber: #F5B700;
-    --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --cream: #FBF7F0;     /* page and input wells */
+    --night: #FBF7F0;     /* (same as the page; kept so older rules still work) */
+    --ink: #2B2420;
+    --clay: #C4623E;      /* accent */
+    --on-accent: #FFFFFF; /* text on the accent */
+    --moss: #6B7A5E;      /* success */
+    --danger: #B5482B;    /* errors and destructive */
+    --paper: #FFFFFF;     /* cards */
+    --line: #E8E0D3;
+    --muted: #8A8073;
+    --amber: #D8A144;
+    --display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
     --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   body {
@@ -89,7 +86,7 @@
     display: block;
     margin-bottom: 4px;
   }
-  input[type=text], input[type=password], input[type=number], input[type=date], input[type=color], select, textarea {
+  input[type=text], input[type=password], input[type=number], input[type=date], input[type=datetime-local], input[type=color], select, textarea {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     width: 100%;
     padding: 10px 12px;
@@ -336,7 +333,7 @@
     main { padding: 16px; gap: 16px; }
     .card { padding: 20px 16px; }
     button { min-height: 44px; }
-    input[type=text], input[type=password], input[type=number], input[type=date], input[type=color], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+    input[type=text], input[type=password], input[type=number], input[type=date], input[type=datetime-local], input[type=color], select, textarea { font-size: 16px; } /* stops iOS zooming in on focus */
     .row button { flex: 1 1 140px; }
   }
 
@@ -376,109 +373,119 @@
   .admin-tab { display: inline-flex; align-items: center; gap: 6px; }
   .admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 600px) {
-    .admin-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; overflow: visible; }
-    .admin-tab { flex-direction: column; gap: 2px; padding: 7px 2px; border-radius: 10px; font-size: 0.72rem; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; overflow: visible; }
+    .admin-tab { flex-direction: column; gap: 2px; padding: 7px 1px; border-radius: 10px; font-size: 0.64rem; letter-spacing: -0.01em; }
     .admin-tab .ti { font-size: 1.15rem; line-height: 1; }
     .admin-stats { gap: 6px; }
     .admin-stats .stat .num { font-size: 1.45rem; }
     .admin-stats .stat .label { font-size: 0.62rem; letter-spacing: 0.02em; }
   }
 
-  /* ================= redesign: cat eyes in the dark ================= */
-  body { background: var(--night); color: var(--ink); font-family: var(--text); }
-  h1, h2, h3, .num, .page-tab, .admin-tab, .sec-head, .brand, button { font-family: var(--display); }
+  /* ================= the original look, on the newer layout (tabs, latest cat, lock screen) ================= */
+  body { background: var(--cream); color: var(--ink); font-family: var(--display); }
+  h1, h2, h3, .num, .brand, .hero-title { font-family: var(--display); }
   a { color: var(--clay); }
-  code { background: var(--cream); color: var(--ink); border-radius: 4px; padding: 1px 5px; }
-  ::selection { background: var(--clay); color: var(--on-accent); }
+  code { background: #F3ECE0; color: var(--ink); border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
+  ::selection { background: #F0D5C9; color: var(--ink); }
   :focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
 
-  header.top { max-width: 1100px; margin: 0 auto; padding: 22px 24px 10px; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .brand { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
-  .brand .paw { color: var(--clay); font-size: 0.8em; }
-  .next-cat { color: var(--muted); font-size: 0.92rem; }
-  .next-cat strong { color: var(--clay); font-family: var(--display); font-weight: 700; }
+  header.top { max-width: 1000px; margin: 0 auto; padding: 40px 32px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 0; }
+  .brand { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 12px; }
+  .brand .paw { color: var(--clay); font-size: 0.55em; }
+  .next-cat { color: var(--muted); font-family: var(--text); font-size: 0.92rem; }
+  .next-cat strong { color: var(--clay); font-weight: 600; }
 
-  .page-tabs { position: sticky; top: 0; z-index: 20; max-width: 1100px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 6px; background: var(--night); border-bottom: 1px solid var(--line); }
-  .page-tab { background: transparent; border: 0; color: var(--muted); font-size: 1rem; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .page-tabs { position: sticky; top: 0; z-index: 20; max-width: 1000px; margin: 0 auto; padding: 0 32px; display: flex; gap: 4px; background: var(--cream); border-bottom: 1px solid var(--line); }
+  .page-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--muted); font-family: var(--text); font-size: 0.95rem; font-weight: 600; padding: 12px 14px 10px; margin-bottom: -1px; cursor: pointer; }
   .page-tab:hover { color: var(--ink); }
-  .page-tab.on { background: var(--clay); color: var(--on-accent); }
+  .page-tab.on { color: var(--clay); border-bottom-color: var(--clay); }
   [data-page][hidden] { display: none !important; }
 
-  main { max-width: 1100px; margin: 0 auto; padding: 22px 24px 64px; }
-  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
-  .card h2 { font-weight: 700; letter-spacing: -0.01em; }
-  .sub, .token-note, .upload-hint { color: var(--muted); }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 32px 64px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: none; }
+  .card h2 { font-weight: 600; }
 
-  /* the hero: the latest cat, big */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: end; margin: 6px 0 28px; }
-  .hero-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); text-decoration: none; }
+  /* the latest cat */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: 0 0 28px; }
+  .hero-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--cream); border: 1px solid var(--line); text-decoration: none; }
   .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-empty { color: var(--muted); padding: 24px; text-align: center; }
-  .hero-side { display: flex; flex-direction: column; gap: 12px; padding-bottom: 6px; }
-  .hero-title { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; margin: 0; }
-  .hero-when { color: var(--muted); margin: 0 0 8px; font-size: 1rem; }
+  .hero-empty { color: var(--muted); padding: 24px; text-align: center; font-family: var(--text); }
+  .hero-side { display: flex; flex-direction: column; gap: 10px; }
+  .hero-title { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
+  .hero-when { color: var(--muted); margin: 0 0 6px; font-family: var(--text); font-size: 0.95rem; }
   .hero-when strong { color: var(--ink); }
-  .hero-side button { width: 100%; padding: 14px 18px; font-size: 1.02rem; }
+  .hero-side button { width: 100%; }
 
-  button { border-radius: 12px; font-weight: 700; }
-  button.primary { background: var(--clay); color: var(--on-accent); }
-  button.primary:hover { opacity: 1; filter: brightness(1.08); }
+  button { font-family: var(--text); border-radius: 8px; font-weight: 600; }
+  button.primary { background: var(--clay); color: #fff; }
+  button.primary:hover { opacity: 0.9; filter: none; }
   button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  button.ghost:hover { border-color: var(--clay); }
-  button.danger { border-color: var(--danger); color: var(--danger); }
-  button.danger:hover { background: rgba(255, 138, 138, 0.12); }
+  button.ghost:hover { background: var(--cream); border-color: var(--line); }
+  button.danger { border-color: var(--clay); color: var(--clay); }
+  button.danger:hover { background: #F7E7E2; }
   input, textarea, select { background: var(--cream); color: var(--ink); border-color: var(--line); }
-  input::placeholder, textarea::placeholder { color: #6B7395; }
-  .status-msg.ok { background: rgba(127, 214, 160, 0.12); color: var(--moss); }
-  .status-msg.err { background: rgba(255, 138, 138, 0.12); color: var(--danger); }
-  .check input { accent-color: var(--clay); }
+  input::placeholder, textarea::placeholder { color: #A89F92; }
+  .status-msg.ok { background: #EBF1E6; color: var(--moss); }
+  .status-msg.err { background: #F7E7E2; color: var(--danger); }
 
-  .stat .label, .market-grid h3 { text-transform: none; letter-spacing: 0; }
-  .stat .num { font-family: var(--display); }
+  .stat .num { font-family: var(--display); color: var(--clay); font-weight: 400; letter-spacing: 0; }
   #triggerStatus:empty { display: none; }
   #triggerStatus { flex: 1 1 100%; }
-  .stat .num { color: var(--clay); font-weight: 800; letter-spacing: -0.03em; }
   .history-list { max-height: 360px; overflow-y: auto; }
-  .gallery img, .listing-box img { border-color: var(--line); }
 
-  details.fold > summary { cursor: pointer; font-family: var(--display); font-weight: 700; color: var(--clay); padding: 6px 0; list-style: none; }
+  details.fold > summary { cursor: pointer; font-family: var(--text); font-weight: 600; color: var(--clay); padding: 6px 0; list-style: none; }
   details.fold > summary::-webkit-details-marker { display: none; }
   details.fold > summary::before { content: "▸ "; }
   details.fold[open] > summary::before { content: "▾ "; }
 
-  /* the admin panel inside the Market tab */
+  /* the admin panel */
   .admin-tabs { background: var(--paper); }
-  .admin-tab { background: var(--cream); color: var(--ink); }
-  .admin-tab.on { background: var(--clay); border-color: var(--clay); color: var(--on-accent); }
-  section.admin-section { background: var(--night); }
-  .admin-section, .admin-player { background: var(--night); }
+  .admin-tab { background: var(--cream); color: var(--ink); font-family: var(--text); }
+  .admin-tab.on { background: var(--clay); border-color: var(--clay); color: #fff; }
+  section.admin-section, .admin-section { background: var(--paper); }
+  .admin-player { background: var(--cream); }
+  .sec-head { font-family: var(--text); }
   .admin-filter { background: var(--cream); color: var(--ink); }
 
   @media (max-width: 760px) {
-    header.top { padding: 16px 16px 6px; }
-    .brand { font-size: 1.4rem; }
-    .page-tabs { padding: 8px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-    .page-tab { font-size: 0.85rem; padding: 9px 4px; text-align: center; }
+    header.top { padding: 24px 16px 12px; }
+    .page-tabs { padding: 0 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .page-tab { font-size: 0.85rem; padding: 12px 4px 10px; text-align: center; }
     main { padding: 16px 12px 48px; }
-    .hero { grid-template-columns: 1fr; gap: 16px; margin-top: 0; }
-    .hero-title { font-size: 2.4rem; }
+    .hero { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
     .hero-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
     .hero-side .hero-title, .hero-side .hero-when { flex: 1 1 100%; }
     .hero-side button { flex: 1 1 140px; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
+  /* new admin tools */
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
+  table.tbl { border-collapse: collapse; width: 100%; font-family: var(--text); font-size: 0.85rem; }
+  table.tbl th, table.tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  table.tbl th:nth-child(-n+2), table.tbl td:nth-child(-n+2) { text-align: left; }
+  table.tbl th { color: var(--muted); font-weight: 600; background: var(--cream); }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  .tier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px 12px; }
+  .tier-grid input { padding: 8px 10px; }
+  .preview-list { margin-top: 12px; border-top: 1px solid var(--line); font-family: var(--text); font-size: 0.86rem; }
+  .preview-list .history-item span:first-child { color: var(--muted); flex: 0 0 auto; min-width: 150px; }
+  .preview-list .history-item span:last-child { text-align: left; flex: 1; }
+  .pass-note { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #F7EDE3; font-family: var(--text); font-size: 0.9rem; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; font-size: 0.86rem; margin: 6px 0 10px; }
+  .info-grid b { font-weight: 600; }
+
   /* the lock screen */
   body.locked > header.top, body.locked > .page-tabs, body.locked > main { display: none !important; }
   body:not(.locked) > .gate { display: none; }
   .gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
-  .gate-box { width: 100%; max-width: 420px; }
-  .gate-box .brand { margin-bottom: 28px; }
-  .gate-box h1 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1; letter-spacing: -0.04em; font-weight: 800; margin: 0 0 12px; }
-  .gate-box form { display: grid; gap: 8px; margin-top: 18px; }
-  .gate-box label { color: var(--muted); font-size: 0.9rem; }
-  .gate-box input { font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); width: 100%; }
-  .gate-box button { padding: 13px; font-size: 1rem; margin-top: 4px; }
+  .gate-box { width: 100%; max-width: 440px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px; }
+  .gate-box .brand { margin-bottom: 18px; }
+  .gate-box h1 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; margin: 0 0 8px; }
+  .gate-box .sub { font-family: var(--text); font-size: 0.88rem; color: var(--muted); margin: 0; }
+  .gate-box form { display: grid; gap: 6px; margin-top: 20px; }
+  .gate-box input { font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); width: 100%; }
+  .gate-box button { padding: 11px; margin-top: 8px; }
   .top-right { display: flex; align-items: center; gap: 12px; }
   .lock-btn { padding: 6px 12px; font-size: 0.85rem; min-height: 0 !important; }
 </style>
@@ -1420,6 +1427,8 @@ const ADMIN_TABS = [
   { id: "players", icon: "👥", label: "Players" },
   { id: "cats", icon: "🐱", label: "Cats" },
   { id: "economy", icon: "💰", label: "Economy" },
+  { id: "events", icon: "🎉", label: "Events" },
+  { id: "season", icon: "📈", label: "Season" },
   { id: "server", icon: "📢", label: "Server" },
   { id: "safety", icon: "🛟", label: "Safety" },
 ];
@@ -1453,6 +1462,33 @@ adminBody.addEventListener("input", e => {
 function optionHtml(value, text) { return `<option value="${esc(value)}">${esc(text)}</option>`; }
 
 const mins = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? " " + (m % 60) + "m" : ""}` : `${m}m`;
+
+// 🔍 everything about one player, folded inside their card
+function playerDetails(p) {
+  const i = p.info;
+  if (!i) return "";
+  const when = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const beds = i.beds.length ? i.beds.map(b => `#${b.id}: ${b.beds} bed${b.beds === 1 ? "" : "s"} (${fmt(b.cost)})`).join(", ") : "none";
+  const invited = i.invited.length ? i.invited.map(x => `${esc(x.name)} (${esc(x.status)})`).join(", ") : "nobody yet";
+  const recent = i.recent.length ? i.recent.map(r => `<div class="history-item"><span>${esc(r.text)}</span><span class="when">${when(r.t)}</span></div>`).join("") : '<div class="loading" style="padding:6px 0">Nothing yet (tracked from Dec 29).</div>';
+  return `<details class="fold" style="margin-top:14px"><summary>🔍 Details</summary>
+    <div class="info-grid">
+      <div>Claims this season: <b>${fmt(i.stats.claims)}</b></div><div>Bank buys: <b>${fmt(i.stats.bankBuys)}</b></div>
+      <div>Fusions: <b>${fmt(i.stats.fusions)}</b></div><div>Trades: <b>${fmt(i.stats.trades)}</b></div>
+      <div>Pets: <b>${fmt(i.stats.pets)}</b></div><div>Badges: <b>${fmt(i.badges)}</b></div>
+    </div>
+    <div class="info-grid">
+      <div>Shop spending: <b>${fmt(i.spent.total)}</b></div><div>On beds: <b>${fmt(i.spent.bed)}</b></div>
+      <div>On treats: <b>${fmt(i.spent.treat)}</b></div><div>On yarn: <b>${fmt(i.spent.yarn)}</b></div>
+      <div>Bed refunds: <b>${fmt(i.spent.bedRefunds)}</b></div>
+    </div>
+    <div class="token-note" style="margin-top:0">Per-item spending is counted from Dec 29 on; the total covers the whole season.</div>
+    <div class="info-grid" style="grid-template-columns:1fr"><div>🛏️ Beds on their cats now: ${beds}</div>
+      <div>📨 Invited by: ${i.invitedBy ? esc(i.invitedBy) : "nobody (or before tracking)"}. They invited: ${invited}</div>
+      ${i.gifts.length ? `<div>🎁 Gifts: ${i.gifts.map(g => `${g.cats} cat${g.cats === 1 ? "" : "s"}${g.why ? " (" + esc(g.why) + ")" : ""}${g.undone ? ", undone" : ""}`).join("; ")}</div>` : ""}</div>
+    <label>Recent activity</label><div class="mini-list">${recent}</div>
+  </details>`;
+}
 
 function renderAdmin(st, doneScope, doneMsg) {
   document.getElementById("adminCard").classList.add("unlocked");
@@ -1492,6 +1528,7 @@ function renderAdmin(st, doneScope, doneMsg) {
           <div class="row"><input type="number" min="0" step="1" inputmode="numeric" placeholder="hours" data-in="protect" />
             <button class="ghost" data-act="protect" data-uid="${esc(p.id)}">Protect for</button>
             ${p.protectedMinutes ? `<button class="ghost" data-act="unprotect" data-uid="${esc(p.id)}">Remove</button>` : ""}</div></div>
+        ${playerDetails(p)}
         <div class="field"><button class="danger" data-act="resetPlayer" data-uid="${esc(p.id)}">Reset this player</button></div>
         <div data-status></div>
       </div>
@@ -1561,6 +1598,87 @@ function renderAdmin(st, doneScope, doneMsg) {
           <div data-status></div></div>
       </div>
     </section>
+    <section class="admin-section" data-key="giftcats" data-tab="players">
+      <h3 class="sec-head">🎁 Gift cats <span class="hint">brand-new cats for one player</span></h3>
+      <div class="admin-inner" data-scope="giftcats">
+        <div class="field"><label for="giftWho">Player</label><select id="giftWho" data-in="giftWho">${optionHtml("", "Choose a player...")}${st.players.map(p => optionHtml(p.id, p.name)).join("")}</select></div>
+        <label style="margin-top:14px">How many of each</label>
+        <div class="tier-grid">${st.tiers.map(t => `<div><label for="gift-${t}">${esc(t)}</label><input type="number" id="gift-${t}" min="0" max="10" step="1" inputmode="numeric" placeholder="0" data-gift-tier="${esc(t)}" /></div>`).join("")}</div>
+        <div class="field"><label for="giftWhy">Why (shows in the Gifts list)</label><input type="text" id="giftWhy" maxlength="80" data-in="giftWhy" placeholder="boosted the server" /></div>
+        <div class="field"><label for="giftCode">💎👑 Ultra/Godly code (only for Ultra or Godly)</label><input type="password" id="giftCode" autocomplete="off" data-in="giftCode" /></div>
+        <div class="field"><button class="primary" data-act="giftCats">Give cats</button></div>
+        <div class="token-note">They go straight into the player's cats, nothing is posted. If they're out of slots, free slots are added so the gift fits. Undo it any time under Safety → Gifts.</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="invites" data-tab="players">
+      <h3 class="sec-head">📨 Invites <span class="hint">${(st.invites || []).length} tracked</span></h3>
+      <div class="admin-inner">
+        ${(st.invites || []).length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>New member</th><th>Invited by</th><th>Joined</th><th>Reward</th></tr></thead><tbody>${st.invites.map(x => `<tr><td>${esc(x.newcomer)}</td><td>${esc(x.by)}</td><td>${new Date(x.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${x.status === "paid" ? "✅ paid" : x.status === "expired" ? "❌ didn't count" : "⏳ " + esc(x.status)}</td></tr>`).join("")}</tbody></table></div>
+          <div class="token-note">"Didn't count" means the new member left or didn't meet the rules (like the minimum account age) before the reward was due.</div>`
+          : `<div class="token-note">No invites tracked yet.</div>`}
+      </div>
+    </section>
+    <section class="admin-section" data-key="party" data-tab="events">
+      <h3 class="sec-head">🎉 Drop party builder <span class="hint">runs by itself</span></h3>
+      <div class="admin-inner" data-scope="party">
+        <div class="row" style="margin-top:14px"><div style="flex:3 1 200px"><label for="pTitle">Name</label><input type="text" id="pTitle" maxlength="60" data-in="pTitle" placeholder="Valentine's party" /></div>
+          <div style="flex:1 1 80px"><label for="pEmoji">Emoji</label><input type="text" id="pEmoji" maxlength="8" data-in="pEmoji" value="🎉" /></div></div>
+        <div class="row" style="margin-top:12px"><div style="flex:2 1 200px"><label for="pStart">Starts (your time)</label><input type="datetime-local" id="pStart" data-in="pStart" /></div>
+          <div style="flex:1 1 120px"><label for="pEvery">A drop every</label><select id="pEvery" data-in="pEvery">${[5, 10, 15, 20, 30, 60].map(n => `<option value="${n}">${n} minutes</option>`).join("")}</select></div></div>
+        <label style="margin-top:14px">Drops</label>
+        <div class="tier-grid">${st.tiers.filter(t => t !== "Godly").map(t => `<div><label for="pd-${t}">${esc(t)}</label><input type="number" id="pd-${t}" min="0" max="40" step="1" inputmode="numeric" placeholder="0" data-party-tier="${esc(t)}" /></div>`).join("")}
+          <div><label for="pTrolls">😈 Troll drops</label><input type="number" id="pTrolls" min="0" max="20" step="1" inputmode="numeric" placeholder="0" data-in="pTrolls" /></div></div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:1 1 160px"><label for="pOrder">Order</label><select id="pOrder" data-in="pOrder"><option value="rising">Rarer toward the end</option><option value="random">Random</option></select></div>
+          <div style="flex:1 1 160px"><label for="pFinale">Grand finale</label><select id="pFinale" data-in="pFinale"><option value="">None</option><option>Golden</option><option>Ultra</option><option>Godly</option></select></div>
+          <div style="flex:1 1 160px"><label for="pPer">Max party cats per person</label><input type="number" id="pPer" min="0" max="20" step="1" inputmode="numeric" value="3" data-in="pPer" /></div></div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:1 1 160px"><label for="pGift">🎁 Coins for everyone at the start</label><input type="number" id="pGift" min="0" step="1000" inputmode="numeric" placeholder="0 = none" data-in="pGift" /></div>
+          <label class="check" style="flex:1 1 200px;margin:22px 0 0"><input type="checkbox" data-in="pGiftCat" /> and a cat each (Rare or better)</label></div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:1 1 160px"><label for="pAnnounce">Announce it</label><select id="pAnnounce" data-in="pAnnounce"><option value="6">6 hours before</option><option value="1">1 hour before</option><option value="3">3 hours before</option><option value="12">12 hours before</option><option value="24">24 hours before</option><option value="0">Don't announce</option></select></div>
+          <div style="flex:1 1 160px"><label for="pCode">Ultra/Godly code (Godly finale only)</label><input type="password" id="pCode" autocomplete="off" data-in="pCode" /></div></div>
+        <div class="field"><label for="pText">Announcement text (optional, one is written for you)</label><textarea id="pText" maxlength="1800" data-in="pText" placeholder="Leave empty for the automatic one"></textarea></div>
+        <div class="row"><button class="ghost" data-act="partyPreview">Preview</button><button class="primary" data-act="partySave">Schedule party</button></div>
+        <div data-preview></div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="schedule" data-tab="events">
+      <h3 class="sec-head">📅 Scheduled <span class="hint">${(st.schedule || []).filter(x => x.left).length} coming up</span></h3>
+      <div class="admin-inner" data-scope="schedule">
+        ${(st.schedule || []).length ? st.schedule.slice().reverse().map(x => `<div class="cat-line"><span><strong>${esc(x.title)}</strong> · ${x.left ? `next: ${esc(x.next)} · ${x.left} of ${x.steps} steps left` : "done"}
+          <details class="fold"><summary>Steps</summary><div class="preview-list">${x.preview.map(p => `<div class="history-item"><span>${esc(p.when)}</span><span>${esc(p.what)}</span></div>`).join("")}</div></details></span>
+          ${x.left ? `<button class="danger" data-act="cancelScheduled" data-id="${esc(x.id)}" data-name="${esc(x.title)}">Cancel</button>` : ""}</div>`).join("")
+          : `<div class="token-note">Nothing scheduled. Make a party above, or schedule a post in Server → Announce.</div>`}
+        <div class="token-note">The built-in ones (like the New Year party) run too, they just aren't listed here.</div>
+        <div data-status></div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="standings" data-tab="season">
+      <h3 class="sec-head">📈 Standings <span class="hint">${st.seasonStats && st.seasonStats.hoursLeft !== null ? Math.round(st.seasonStats.hoursLeft) + " hours left" : "no end date"}</span></h3>
+      <div class="admin-inner">
+        ${st.seasonStats && st.seasonStats.pass ? `<div class="pass-note">At this pace, <strong>${esc(st.seasonStats.pass.who)}</strong> passes <strong>${esc(st.seasonStats.pass.over)}</strong> around <strong>${esc(st.seasonStats.pass.when)}</strong>.</div>` : ""}
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Player</th><th>Net worth</th><th>Income/h</th><th>With boosts</th><th>Projected</th><th>Claims</th><th>Bank buys</th></tr></thead>
+          <tbody>${(st.seasonStats ? st.seasonStats.rows : []).slice(0, 15).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${fmt(r.worth)}</td><td>${fmt(r.base)}</td><td>${r.boosted > r.base ? fmt(r.boosted) : "–"}</td><td>${r.projected === null ? "–" : fmt(r.projected)}</td><td>${fmt(r.claims)}</td><td>${fmt(r.bankBuys)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="token-note">Projected = net worth now + income without boosts × hours left. Boosts (treats, yarn) cost coins, so they add less than they look.</div>
+      </div>
+    </section>
+    <section class="admin-section" data-key="rewards" data-tab="season">
+      <h3 class="sec-head">🏁 Season-end prizes <span class="hint">${st.seasonRewards ? "set" : "not set"}</span></h3>
+      <div class="admin-inner" data-scope="rewards">
+        <div class="token-note" style="margin-top:12px">A head start for next season, handed out by "End season" right after the wipe. The top 3 also get the trophy role, like before.</div>
+        ${[0, 1, 2].map(i => { const r = (st.seasonRewards && st.seasonRewards.places[i]) || {}; return `<div class="row" style="margin-top:12px"><div style="flex:0 0 34px;font-size:1.4rem">${["🥇", "🥈", "🥉"][i]}</div>
+          <div style="flex:1 1 120px"><label>Extra coins</label><input type="number" min="0" step="1000" inputmode="numeric" value="${r.coins || ""}" placeholder="0" data-rw="${i}" data-rk="coins" /></div>
+          <div style="flex:1 1 90px"><label>Extra slots</label><input type="number" min="0" max="20" step="1" inputmode="numeric" value="${r.slots || ""}" placeholder="0" data-rw="${i}" data-rk="slots" /></div>
+          <div style="flex:1 1 130px"><label>A cat</label><select data-rw="${i}" data-rk="tier">${optionHtml("", "None")}${st.tiers.filter(t => t !== "Ultra" && t !== "Godly").map(t => `<option value="${esc(t)}"${r.tier === t ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></div></div>`; }).join("")}
+        <div class="row" style="margin-top:12px"><div style="flex:3 1 200px"><label for="rwRole">🥇 1st place also gets this role (optional)</label><input type="text" id="rwRole" maxlength="100" data-in="rwRole" value="${esc((st.seasonRewards && st.seasonRewards.roleName) || "")}" placeholder="👑 Season ${(st.season && st.season.number) || 1} Champion" /></div>
+          <div style="flex:1 1 80px"><label for="rwColor">Color</label><input type="color" id="rwColor" data-in="rwColor" value="#${(st.seasonRewards && st.seasonRewards.roleColor) || "c4623e"}" style="height:44px;padding:4px" /></div></div>
+        <div class="field"><button class="primary" data-act="saveRewards">Save prizes</button></div>
+        <div data-status></div>
+      </div>
+    </section>
     <section class="admin-section" data-key="spawn" data-tab="cats">
       <h3 class="sec-head">🐱 Spawn a cat <span class="hint">post a special drop now</span></h3>
       <div class="admin-inner" data-scope="spawn">
@@ -1622,7 +1740,13 @@ function renderAdmin(st, doneScope, doneMsg) {
       <h3 class="sec-head">📢 Announce and leaderboard</h3>
       <div class="admin-inner" data-scope="controls">
         <div class="field" style="margin-top:12px"><label for="announceText">Announcement for #cat-market</label><textarea id="announceText" maxlength="1500" data-in="announce" placeholder="Double income this weekend!"></textarea></div>
-        <button class="ghost" data-act="announce">Post announcement</button>
+        <div class="row"><div style="flex:2 1 190px"><label for="tsWhen">🕒 Add a time that shows in everyone's own time zone</label><input type="datetime-local" id="tsWhen" data-in="tsWhen" /></div>
+          <div style="flex:1 1 150px"><label for="tsStyle">Shown as</label><select id="tsStyle" data-in="tsStyle"><option value="t">7:00 PM</option><option value="R">in 3 hours</option><option value="tR">7:00 PM (in 3 hours)</option><option value="F">Thursday, January 1, 7:00 PM</option><option value="D">January 1, 2027</option></select></div>
+          <button class="ghost" data-act="tsInsert" style="align-self:flex-end">Insert</button></div>
+        <div class="row" style="margin-top:12px"><button class="ghost" data-act="announce">Post now</button>
+          <div style="flex:1 1 190px"><input type="datetime-local" aria-label="When to post it" data-in="postAt" /></div>
+          <button class="ghost" data-act="schedulePost">Schedule</button></div>
+        <div class="token-note">Scheduled posts show up under Events → Scheduled, where you can cancel them.</div>
         <div class="pause-row">
           <div class="pause-state">${!st.board || !st.board.configured ? "🏆 Leaderboard channel: not set up (add LEADERBOARD_CHANNEL_ID in Vercel)" : st.board.posted ? "🏆 Leaderboard channel: live" : "🏆 Leaderboard channel: ready, posts on the next change"}</div>
           <button class="ghost" data-act="board">${st.board && st.board.posted ? "Refresh leaderboard" : "Post leaderboard"}</button>
@@ -1663,7 +1787,7 @@ function renderAdmin(st, doneScope, doneMsg) {
         <div data-status></div>
       </div>
     </section>
-    <section class="admin-section" data-key="season" data-tab="server">
+    <section class="admin-section" data-key="season" data-tab="season">
       <h3 class="sec-head">🗓️ Season <span class="hint">${seasonHint}</span></h3>
       <div class="admin-inner" data-scope="season">
         <div class="pause-state" style="margin-top:14px">${seasonState}</div>
@@ -1892,6 +2016,48 @@ adminBody.addEventListener("click", async e => {
   } else if (act === "removeServer") {
     if (!confirm(`Stop hourly cat photos in "${btn.dataset.name}"?`)) return;
     payload = { action: "removeServer", guildId: btn.dataset.guild };
+  } else if (act === "giftCats") {
+    const userId = input("giftWho").value;
+    if (!userId) return bad("Choose a player first.");
+    const tiers = [];
+    scopeEl.querySelectorAll("[data-gift-tier]").forEach(el => { const n = Math.floor(Number(el.value) || 0); for (let i = 0; i < Math.min(n, 10); i++) tiers.push(el.dataset.giftTier); });
+    if (!tiers.length) return bad("Type how many of a rarity to give.");
+    const name = (adminState.players.find(p => p.id === userId) || {}).name || "them";
+    if (!confirm(`Give ${name} ${tiers.length} cat${tiers.length === 1 ? "" : "s"} (${tiers.join(", ")})?`)) return;
+    payload = { action: "giftCats", userId, tiers, why: input("giftWhy").value.trim(), ultraCode: input("giftCode").value || undefined };
+  } else if (act === "partyPreview" || act === "partySave") {
+    const startRaw = input("pStart").value;
+    if (!startRaw) return bad("Pick when the party starts.");
+    const drops = {};
+    scopeEl.querySelectorAll("[data-party-tier]").forEach(el => { const n = Math.floor(Number(el.value) || 0); if (n) drops[el.dataset.partyTier] = n; });
+    const party = { title: input("pTitle").value.trim() || "Drop party", emoji: input("pEmoji").value.trim() || "🎉", startAt: new Date(startRaw).toISOString(), everyMin: Number(input("pEvery").value),
+      drops, trolls: Number(input("pTrolls").value) || 0, order: input("pOrder").value, finale: input("pFinale").value, perPerson: Number(input("pPer").value) || 0,
+      giftCoins: Number(input("pGift").value) || 0, giftCat: input("pGiftCat").checked, announceHours: Number(input("pAnnounce").value), announceText: input("pText").value.trim() };
+    if (act === "partySave" && !confirm(`Schedule "${party.title}"? It runs by itself (you can cancel it under Scheduled).`)) return;
+    payload = { action: "planParty", party, save: act === "partySave", ultraCode: input("pCode").value || undefined };
+  } else if (act === "cancelScheduled") {
+    if (!confirm(`Cancel ${btn.dataset.name}? Anything it already posted stays.`)) return;
+    payload = { action: "cancelScheduled", id: btn.dataset.id };
+  } else if (act === "saveRewards") {
+    const places = [0, 1, 2].map(i => ({ coins: Number(scopeEl.querySelector(`[data-rw="${i}"][data-rk="coins"]`).value) || 0, slots: Number(scopeEl.querySelector(`[data-rw="${i}"][data-rk="slots"]`).value) || 0, tier: scopeEl.querySelector(`[data-rw="${i}"][data-rk="tier"]`).value }));
+    payload = { action: "seasonRewards", rewards: { places, roleName: input("rwRole").value.trim(), roleColor: input("rwColor").value } };
+  } else if (act === "tsInsert") {
+    const v = input("tsWhen").value;
+    if (!v) return bad("Pick a date and time first.");
+    const unix = Math.floor(new Date(v).getTime() / 1000);
+    const style = input("tsStyle").value;
+    const tag = style === "tR" ? `<t:${unix}:t> (<t:${unix}:R>)` : `<t:${unix}:${style}>`;
+    const ta = input("announce");
+    const at = ta.selectionStart ?? ta.value.length;
+    ta.value = ta.value.slice(0, at) + tag + ta.value.slice(ta.selectionEnd ?? at);
+    ta.focus();
+    return setStatusIn(status, "ok", "Added. Discord shows it in each person's own time.");
+  } else if (act === "schedulePost") {
+    const text = input("announce").value.trim();
+    if (!text) return bad("Type the announcement first.");
+    const v = input("postAt").value;
+    if (!v) return bad("Pick when to post it (the box next to Schedule).");
+    payload = { action: "schedulePost", text: "📢 " + text, at: new Date(v).toISOString() };
   } else if (act === "announce") {
     const text = input("announce").value.trim();
     if (!text) return bad("Type the announcement first.");
@@ -1903,7 +2069,11 @@ adminBody.addEventListener("click", async e => {
   setStatusIn(status, "ok", "Working...");
   try {
     const data = await adminCall(payload);
-    if (data.state) renderAdmin(data.state, scope, data.message);
+    if (data.preview && !data.state) {
+      const box = scopeEl.querySelector("[data-preview]");
+      if (box) box.innerHTML = `<div class="preview-list">${data.preview.map(p => `<div class="history-item"><span>${esc(p.when)}</span><span>${esc(p.what)}</span></div>`).join("")}</div>`;
+      setStatusIn(status, "ok", data.message + " Nothing is scheduled until you press Schedule party.");
+    } else if (data.state) renderAdmin(data.state, scope, data.message);
     else setStatusIn(status, "ok", data.message);
   } catch (err) {
     setStatusIn(status, "err", err.message);
