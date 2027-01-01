@@ -37,9 +37,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 165686,
+      "coins": 147837,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:16:23.169Z",
+      "incomeAt": "2027-01-01T05:16:34.322Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -60,31 +60,37 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 844,
-      "frac": 0.5473814406001338,
+      "earned": 901,
+      "frac": 0.13042499280014397,
       "stats": {
-        "shopSpent": 344244,
+        "shopSpent": 362150,
         "spent_yarn": 8682,
-        "shopBuys": 3,
+        "shopBuys": 4,
         "spent_bed": 325562,
         "beds": 1,
         "pets": 1,
-        "spent_catnip": 10000
+        "spent_catnip": 10000,
+        "spent_treat": 17906
       },
       "week": {
         "n": 0,
         "c": {
-          "shopSpent": 344244,
+          "shopSpent": 362150,
           "spent_yarn": 8682,
-          "shopBuys": 3,
+          "shopBuys": 4,
           "spent_bed": 325562,
           "beds": 1,
           "pets": 1,
-          "spent_catnip": 10000
+          "spent_catnip": 10000,
+          "spent_treat": 17906
         }
       },
       "yarnUntil": "2027-01-01T07:15:15.323Z",
       "recent": [
+        {
+          "t": "2027-01-01T05:16:34.323Z",
+          "text": "Hayato bought a Fish Treat"
+        },
         {
           "t": "2027-01-01T05:16:23.171Z",
           "text": "Hayato bought a Catnip"
@@ -109,9 +115,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 248297,
+      "coins": 248325,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:16:23.169Z",
+      "incomeAt": "2027-01-01T05:16:34.322Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -131,8 +137,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 442,
-      "frac": 0.3413237151999624,
+      "earned": 470,
+      "frac": 0.7754064831999621,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -171,9 +177,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107499,
+      "coins": 107505,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:16:23.169Z",
+      "incomeAt": "2027-01-01T05:16:34.322Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -194,8 +200,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 139,
-      "frac": 0.2624788399999822,
+      "earned": 145,
+      "frac": 0.9311252119999809,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -221,6 +227,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:16:34.323Z",
+      "text": "Hayato bought a Fish Treat"
+    },
     {
       "t": "2027-01-01T05:16:23.171Z",
       "text": "Hayato bought a Catnip"
@@ -467,7 +477,8 @@
   },
   "respawn": [],
   "treats": {
-    "IMG_0821.jpeg": "2027-01-01T07:14:13.210Z"
+    "IMG_0821.jpeg": "2027-01-01T07:14:13.210Z",
+    "IMG_3978.jpeg": "2027-01-01T07:16:34.322Z"
   },
   "adventDay": "2026-12-25",
   "inviteCodes": {
