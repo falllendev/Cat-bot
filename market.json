@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505150,
+      "coins": 505246,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:13:19.205Z",
+      "incomeAt": "2027-01-01T05:13:50.322Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,14 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 150,
-      "frac": 0.50315668799999
+      "earned": 246,
+      "frac": 0.18033914000000095
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 255049,
+      "coins": 256214,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:13:19.205Z",
+      "incomeAt": "2027-01-01T05:13:50.322Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,14 +85,30 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 49,
-      "frac": 0.9142693503999979
+      "earned": 81,
+      "frac": 0.6468382911999981,
+      "stats": {
+        "pets": 1
+      },
+      "week": {
+        "n": 0,
+        "c": {
+          "pets": 1
+        }
+      },
+      "petTimes": [
+        1798780430322
+      ],
+      "quests": {
+        "week": 0,
+        "done": []
+      }
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 106029,
+      "coins": 106047,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:13:19.205Z",
+      "incomeAt": "2027-01-01T05:13:50.322Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -113,8 +129,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 29,
-      "frac": 0.26598810399999095,
+      "earned": 47,
+      "frac": 0.8715892119999893,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -350,7 +366,9 @@
   ],
   "economy": 2,
   "jailed": {},
-  "petAt": {},
+  "petAt": {
+    "IMG_0821.jpeg": "2027-01-01T05:13:50.322Z"
+  },
   "board": {
     "channelId": "1577132032327417948",
     "messageId": "1577135076981080125"
