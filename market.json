@@ -6,7 +6,9 @@
       "id": 1,
       "tier": "Golden",
       "value": 45217,
-      "gift": "season2-prize-1"
+      "gift": "season2-prize-1",
+      "beds": 1,
+      "bedPaid": 325562
     },
     "IMG_0821.jpeg": {
       "id": 2,
@@ -35,9 +37,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 496825,
+      "coins": 171335,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:15.322Z",
+      "incomeAt": "2027-01-01T05:15:30.930Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,23 +60,31 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 507,
-      "frac": 0.53459914000004,
+      "earned": 579,
+      "frac": 0.5207866120000659,
       "stats": {
-        "shopSpent": 8682,
+        "shopSpent": 334244,
         "spent_yarn": 8682,
-        "shopBuys": 1
+        "shopBuys": 2,
+        "spent_bed": 325562,
+        "beds": 1
       },
       "week": {
         "n": 0,
         "c": {
-          "shopSpent": 8682,
+          "shopSpent": 334244,
           "spent_yarn": 8682,
-          "shopBuys": 1
+          "shopBuys": 2,
+          "spent_bed": 325562,
+          "beds": 1
         }
       },
       "yarnUntil": "2027-01-01T07:15:15.323Z",
       "recent": [
+        {
+          "t": "2027-01-01T05:15:30.931Z",
+          "text": "Hayato bought a Cozy Bed"
+        },
         {
           "t": "2027-01-01T05:15:15.323Z",
           "text": "Hayato bought a Yarn Ball"
@@ -87,9 +97,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 248124,
+      "coins": 248164,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:15.322Z",
+      "incomeAt": "2027-01-01T05:15:30.930Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -109,8 +119,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 269,
-      "frac": 0.36838248319998,
+      "earned": 309,
+      "frac": 0.16029173119997608,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -149,9 +159,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107458,
+      "coins": 107468,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:15:15.322Z",
+      "incomeAt": "2027-01-01T05:15:30.930Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -172,8 +182,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 98,
-      "frac": 0.6951292119999835,
+      "earned": 108,
+      "frac": 0.02752700399998176,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -199,6 +209,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:15:30.931Z",
+      "text": "Hayato bought a Cozy Bed"
+    },
     {
       "t": "2027-01-01T05:15:15.323Z",
       "text": "Hayato bought a Yarn Ball"
