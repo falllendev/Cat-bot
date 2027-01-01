@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505246,
+      "coins": 505280,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:13:50.322Z",
+      "incomeAt": "2027-01-01T05:14:01.386Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,14 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 246,
-      "frac": 0.18033914000000095
+      "earned": 280,
+      "frac": 0.19943952399999887
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 256214,
+      "coins": 253346,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:13:50.322Z",
+      "incomeAt": "2027-01-01T05:14:01.386Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,15 +85,21 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 81,
-      "frac": 0.6468382911999981,
+      "earned": 92,
+      "frac": 0.9297107647999976,
       "stats": {
-        "pets": 1
+        "pets": 1,
+        "shopSpent": 2879,
+        "spent_yarn": 2879,
+        "shopBuys": 1
       },
       "week": {
         "n": 0,
         "c": {
-          "pets": 1
+          "pets": 1,
+          "shopSpent": 2879,
+          "spent_yarn": 2879,
+          "shopBuys": 1
         }
       },
       "petTimes": [
@@ -102,13 +108,20 @@
       "quests": {
         "week": 0,
         "done": []
-      }
+      },
+      "yarnUntil": "2027-01-01T07:14:01.387Z",
+      "recent": [
+        {
+          "t": "2027-01-01T05:14:01.387Z",
+          "text": "BigMexicanWomen bought a Yarn Ball"
+        }
+      ]
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 106047,
+      "coins": 106054,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:13:50.322Z",
+      "incomeAt": "2027-01-01T05:14:01.386Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -129,8 +142,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 47,
-      "frac": 0.8715892119999893,
+      "earned": 54,
+      "frac": 0.48702034799998817,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -151,6 +164,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:14:01.387Z",
+      "text": "BigMexicanWomen bought a Yarn Ball"
+    },
     {
       "t": "2027-01-01T05:12:30.260Z",
       "text": "🗓️ Season 3 started"
