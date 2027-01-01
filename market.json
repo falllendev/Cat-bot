@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505316,
+      "coins": 505323,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:13.210Z",
+      "incomeAt": "2027-01-01T05:14:15.582Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,14 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 316,
-      "frac": 0.5553544679999973
+      "earned": 323,
+      "frac": 0.8486756999999994
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 247966,
+      "coins": 247972,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:13.210Z",
+      "incomeAt": "2027-01-01T05:14:15.582Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,8 +85,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 111,
-      "frac": 0.0165714111999975,
+      "earned": 117,
+      "frac": 0.06388104319999766,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -125,9 +125,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 106061,
+      "coins": 107422,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:14:13.210Z",
+      "incomeAt": "2027-01-01T05:14:15.582Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -148,23 +148,28 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 61,
-      "frac": 0.5568737239999875,
+      "earned": 62,
+      "frac": 0.9751494519999875,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
-        "dailies": 1
+        "dailies": 1,
+        "pets": 1
       },
       "week": {
         "n": 0,
         "c": {
-          "dailies": 1
+          "dailies": 1,
+          "pets": 1
         }
       },
       "quests": {
         "week": 0,
         "done": []
-      }
+      },
+      "petTimes": [
+        1798780455582
+      ]
     }
   },
   "swaps": {},
@@ -394,7 +399,8 @@
   "economy": 2,
   "jailed": {},
   "petAt": {
-    "IMG_0821.jpeg": "2027-01-01T05:13:50.322Z"
+    "IMG_0821.jpeg": "2027-01-01T05:13:50.322Z",
+    "IMG_0235 2.JPG": "2027-01-01T05:14:15.582Z"
   },
   "board": {
     "channelId": "1577132032327417948",
