@@ -37,9 +37,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 171352,
+      "coins": 175505,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:34.205Z",
+      "incomeAt": "2027-01-01T05:15:47.406Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -60,14 +60,15 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 596,
-      "frac": 0.13599934700006777,
+      "earned": 663,
+      "frac": 0.10925837440007058,
       "stats": {
         "shopSpent": 334244,
         "spent_yarn": 8682,
         "shopBuys": 2,
         "spent_bed": 325562,
-        "beds": 1
+        "beds": 1,
+        "pets": 1
       },
       "week": {
         "n": 0,
@@ -76,7 +77,8 @@
           "spent_yarn": 8682,
           "shopBuys": 2,
           "spent_bed": 325562,
-          "beds": 1
+          "beds": 1,
+          "pets": 1
         }
       },
       "yarnUntil": "2027-01-01T07:15:15.323Z",
@@ -93,13 +95,16 @@
       "quests": {
         "week": 0,
         "done": []
-      }
+      },
+      "petTimes": [
+        1798780547406
+      ]
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 248172,
+      "coins": 248206,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:34.205Z",
+      "incomeAt": "2027-01-01T05:15:47.406Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -119,8 +124,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 317,
-      "frac": 0.5097601311999762,
+      "earned": 351,
+      "frac": 0.16512878719996849,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -159,9 +164,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107469,
+      "coins": 107477,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:15:34.205Z",
+      "incomeAt": "2027-01-01T05:15:47.406Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -182,8 +187,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 109,
-      "frac": 0.9857281039999816,
+      "earned": 117,
+      "frac": 0.8789228279999826,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -442,7 +447,8 @@
   "jailed": {},
   "petAt": {
     "IMG_0821.jpeg": "2027-01-01T05:13:50.322Z",
-    "IMG_0235 2.JPG": "2027-01-01T05:14:15.582Z"
+    "IMG_0235 2.JPG": "2027-01-01T05:14:15.582Z",
+    "IMG_3978.jpeg": "2027-01-01T05:15:47.406Z"
   },
   "board": {
     "channelId": "1577132032327417948",
