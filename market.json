@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505323,
+      "coins": 496825,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:15.582Z",
+      "incomeAt": "2027-01-01T05:15:15.322Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,38 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 323,
-      "frac": 0.8486756999999994
+      "earned": 507,
+      "frac": 0.53459914000004,
+      "stats": {
+        "shopSpent": 8682,
+        "spent_yarn": 8682,
+        "shopBuys": 1
+      },
+      "week": {
+        "n": 0,
+        "c": {
+          "shopSpent": 8682,
+          "spent_yarn": 8682,
+          "shopBuys": 1
+        }
+      },
+      "yarnUntil": "2027-01-01T07:15:15.323Z",
+      "recent": [
+        {
+          "t": "2027-01-01T05:15:15.323Z",
+          "text": "Hayato bought a Yarn Ball"
+        }
+      ],
+      "quests": {
+        "week": 0,
+        "done": []
+      }
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 247972,
+      "coins": 248124,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:15.582Z",
+      "incomeAt": "2027-01-01T05:15:15.322Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,8 +109,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 117,
-      "frac": 0.06388104319999766,
+      "earned": 269,
+      "frac": 0.36838248319998,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -125,9 +149,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107422,
+      "coins": 107458,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:14:15.582Z",
+      "incomeAt": "2027-01-01T05:15:15.322Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -148,8 +172,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 62,
-      "frac": 0.9751494519999875,
+      "earned": 98,
+      "frac": 0.6951292119999835,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -175,6 +199,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:15:15.323Z",
+      "text": "Hayato bought a Yarn Ball"
+    },
     {
       "t": "2027-01-01T05:14:13.210Z",
       "text": "BigMexicanWomen bought a Fish Treat"
