@@ -168,7 +168,8 @@
     "cat-my8ye7kn-b5gn.jpg": "1322382727579959340",
     "IMG_0822.jpeg": "1322382727579959340",
     "IMG_2650.jpeg": "1439776289795080233",
-    "IMG_2685.jpeg": "1439776289795080233"
+    "IMG_2685.jpeg": "1439776289795080233",
+    "IMG_0363.jpeg": "1439776289795080233"
   },
   "acquired": {
     "IMG_3978.jpeg": "2027-01-01T05:12:30.258Z",
@@ -195,15 +196,16 @@
     "cat-my8ye7kn-b5gn.jpg": "2027-01-01T20:00:22.354Z",
     "IMG_0822.jpeg": "2027-01-01T21:00:18.964Z",
     "IMG_2650.jpeg": "2027-01-01T22:00:19.153Z",
-    "IMG_2685.jpeg": "2027-01-01T22:00:21.401Z"
+    "IMG_2685.jpeg": "2027-01-01T22:00:21.401Z",
+    "IMG_0363.jpeg": "2027-01-01T22:03:59.504Z"
   },
   "forSale": {},
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 437006,
+      "coins": 437094,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -224,8 +226,8 @@
       },
       "starter": "cat-mx1ajjas-kd0f.jpg",
       "extraSlots": 3,
-      "earned": 249309,
-      "frac": 0.06865882741226059,
+      "earned": 249397,
+      "frac": 0.7221237512122798,
       "stats": {
         "shopSpent": 362150,
         "spent_yarn": 8682,
@@ -308,9 +310,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 327149,
+      "coins": 327177,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -330,8 +332,8 @@
       },
       "starter": "IMG_2938.jpeg",
       "extraSlots": 2,
-      "earned": 79294,
-      "frac": 0.12431733020375013,
+      "earned": 79322,
+      "frac": 0.08205525660375201,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -377,9 +379,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 155692,
+      "coins": 155714,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -400,8 +402,8 @@
       },
       "starter": "cat-mx1ajf94-8sf8.jpg",
       "extraSlots": 1,
-      "earned": 48332,
-      "frac": 0.8648524339990837,
+      "earned": 48354,
+      "frac": 0.11643188699908791,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -434,9 +436,9 @@
     },
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 13183,
+      "coins": 13186,
       "lastDaily": "2027-01-01T05:17:28.156Z",
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-20T20:00:17.902Z",
         "trader": "2026-12-26T01:27:37.216Z",
@@ -467,15 +469,15 @@
         "week": 0,
         "done": []
       },
-      "earned": 7183,
-      "frac": 0.8857577539997807,
+      "earned": 7186,
+      "frac": 0.8344149279997808,
       "earnedMark": 7159
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 27022,
+      "coins": 27042,
       "lastDaily": "2027-01-01T05:53:48.966Z",
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -509,8 +511,8 @@
         "week": 0,
         "done": []
       },
-      "earned": 21022,
-      "frac": 0.9122457883333621,
+      "earned": 21042,
+      "frac": 0.22911941633336141,
       "earnedMark": 20865,
       "recent": [
         {
@@ -529,9 +531,9 @@
     },
     "1538328074146545795": {
       "name": "KINGBOB",
-      "coins": 14225,
+      "coins": 14230,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "starter": "IMG_0891.jpeg",
       "stats": {
         "claims": 2
@@ -563,15 +565,15 @@
         "week": 0,
         "done": []
       },
-      "earned": 6725,
-      "frac": 0.2677358993332768,
+      "earned": 6730,
+      "frac": 0.12365608733327527,
       "earnedMark": 6685
     },
     "985177485975126027": {
       "name": "DRL ItzSwiftAM",
-      "coins": 16111,
+      "coins": 16123,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-06T12:15:18.614Z",
         "holiday": "2026-12-06T12:15:18.614Z",
@@ -607,15 +609,15 @@
         "week": 0,
         "done": []
       },
-      "earned": 11111,
-      "frac": 0.24972526133275652,
+      "earned": 11123,
+      "frac": 0.35971162433275516,
       "earnedMark": 11012
     },
     "1439776289795080233": {
       "name": "Larped_fallen",
-      "coins": 45036,
+      "coins": 35043,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T22:03:34.801Z",
+      "incomeAt": "2027-01-01T22:03:59.502Z",
       "badges": {
         "first": "2026-12-01T22:00:15.513Z",
         "legend": "2026-12-01T22:00:15.513Z",
@@ -636,13 +638,15 @@
       "starter": "IMG_2685.jpeg",
       "stats": {
         "claims": 1,
-        "trades": 1
+        "trades": 1,
+        "bankBuys": 1
       },
       "week": {
         "n": 0,
         "c": {
           "claims": 1,
-          "trades": 1
+          "trades": 1,
+          "bankBuys": 1
         }
       },
       "recent": [
@@ -661,13 +665,20 @@
           "trade1"
         ]
       },
-      "earned": 37,
-      "frac": 0.6614898346666758
+      "earned": 44,
+      "frac": 0.7438099566666745,
+      "bankBuyTimes": [
+        1798841039503
+      ]
     }
   },
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T22:03:59.504Z",
+      "text": "🎲 Larped_fallen bought a random cat from the bank: Cat #13 (Common)"
+    },
     {
       "t": "2027-01-01T22:03:34.803Z",
       "text": "Larped_fallen bought Cat #24 from Hayato for 1"
@@ -823,10 +834,6 @@
     {
       "t": "2027-01-01T05:17:30.325Z",
       "text": "🎁 sunday got a starter cat: Cat #6"
-    },
-    {
-      "t": "2027-01-01T05:17:30.324Z",
-      "text": "🎁 BigMexicanWomen got a starter cat: Cat #5"
     }
   ],
   "settings": {
