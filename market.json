@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505005,
+      "coins": 505010,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:12:32.201Z",
+      "incomeAt": "2027-01-01T05:12:33.623Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,14 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 5,
-      "frac": 0.9773256640000003
+      "earned": 10,
+      "frac": 0.3496286960000008
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 255001,
+      "coins": 255003,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:12:32.201Z",
+      "incomeAt": "2027-01-01T05:12:33.623Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,14 +85,14 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 1,
-      "frac": 0.9804174208
+      "earned": 3,
+      "frac": 0.4305479936000003
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 105001,
+      "coins": 105002,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:12:32.201Z",
+      "incomeAt": "2027-01-01T05:12:33.623Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -113,8 +113,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 1,
-      "frac": 0.16116840799999976
+      "earned": 2,
+      "frac": 0.011416335999999694
     }
   },
   "swaps": {},
@@ -1458,7 +1458,7 @@
   "topCat": {
     "uid": "1322382727579959340",
     "since": "2027-01-01T05:12:32.201Z",
-    "synced": false
+    "synced": true
   },
   "topCatAnnouncedAt": "2027-01-01T05:12:32.201Z"
 }
