@@ -35,9 +35,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 505280,
+      "coins": 505316,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:01.386Z",
+      "incomeAt": "2027-01-01T05:14:13.210Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,14 +58,14 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 280,
-      "frac": 0.19943952399999887
+      "earned": 316,
+      "frac": 0.5553544679999973
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 253346,
+      "coins": 247966,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:14:01.386Z",
+      "incomeAt": "2027-01-01T05:14:13.210Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -85,21 +85,23 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 92,
-      "frac": 0.9297107647999976,
+      "earned": 111,
+      "frac": 0.0165714111999975,
       "stats": {
         "pets": 1,
-        "shopSpent": 2879,
+        "shopSpent": 8278,
         "spent_yarn": 2879,
-        "shopBuys": 1
+        "shopBuys": 2,
+        "spent_treat": 5399
       },
       "week": {
         "n": 0,
         "c": {
           "pets": 1,
-          "shopSpent": 2879,
+          "shopSpent": 8278,
           "spent_yarn": 2879,
-          "shopBuys": 1
+          "shopBuys": 2,
+          "spent_treat": 5399
         }
       },
       "petTimes": [
@@ -112,6 +114,10 @@
       "yarnUntil": "2027-01-01T07:14:01.387Z",
       "recent": [
         {
+          "t": "2027-01-01T05:14:13.210Z",
+          "text": "BigMexicanWomen bought a Fish Treat"
+        },
+        {
           "t": "2027-01-01T05:14:01.387Z",
           "text": "BigMexicanWomen bought a Yarn Ball"
         }
@@ -119,9 +125,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 106054,
+      "coins": 106061,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:14:01.386Z",
+      "incomeAt": "2027-01-01T05:14:13.210Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -142,8 +148,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 54,
-      "frac": 0.48702034799998817,
+      "earned": 61,
+      "frac": 0.5568737239999875,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -164,6 +170,10 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:14:13.210Z",
+      "text": "BigMexicanWomen bought a Fish Treat"
+    },
     {
       "t": "2027-01-01T05:14:01.387Z",
       "text": "BigMexicanWomen bought a Yarn Ball"
@@ -391,7 +401,9 @@
     "messageId": "1577135076981080125"
   },
   "respawn": [],
-  "treats": {},
+  "treats": {
+    "IMG_0821.jpeg": "2027-01-01T07:14:13.210Z"
+  },
   "adventDay": "2026-12-25",
   "inviteCodes": {
     "HqPMb79t8e": "1168525748085198848",
