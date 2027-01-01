@@ -65,9 +65,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 157384,
+      "coins": 157393,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:35:05.296Z",
+      "incomeAt": "2027-01-01T05:35:06.392Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -88,8 +88,8 @@
       },
       "starter": "cat-mx1ajjas-kd0f.jpg",
       "extraSlots": 3,
-      "earned": 10448,
-      "frac": 0.07649779480198049,
+      "earned": 10457,
+      "frac": 0.5027806028019803,
       "stats": {
         "shopSpent": 362150,
         "spent_yarn": 8682,
@@ -143,9 +143,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 251319,
+      "coins": 251322,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:35:05.296Z",
+      "incomeAt": "2027-01-01T05:35:06.392Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -165,8 +165,8 @@
       },
       "starter": "IMG_2938.jpeg",
       "extraSlots": 2,
-      "earned": 3464,
-      "frac": 0.24293658319993483,
+      "earned": 3467,
+      "frac": 0.20449298319993492,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -205,9 +205,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 108224,
+      "coins": 108225,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:35:05.296Z",
+      "incomeAt": "2027-01-01T05:35:06.392Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -228,8 +228,8 @@
       },
       "starter": "cat-mx1ajf94-8sf8.jpg",
       "extraSlots": 1,
-      "earned": 864,
-      "frac": 0.8736759719998872,
+      "earned": 865,
+      "frac": 0.5857910119998873,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -255,7 +255,7 @@
       "name": "fallen",
       "coins": 6119,
       "lastDaily": "2027-01-01T05:17:28.156Z",
-      "incomeAt": "2027-01-01T05:35:05.296Z",
+      "incomeAt": "2027-01-01T05:35:06.392Z",
       "badges": {
         "first": "2026-12-20T20:00:17.902Z",
         "trader": "2026-12-26T01:27:37.216Z",
@@ -287,7 +287,7 @@
         "done": []
       },
       "earned": 119,
-      "frac": 0.6235018600000046
+      "frac": 0.7477773000000046
     }
   },
   "swaps": {},
@@ -345,6 +345,10 @@
   "paused": false,
   "drops": [],
   "adminLog": [
+    {
+      "t": "2027-01-01T05:35:06.392Z",
+      "text": "Season 3 end set to 2027-02-02T04:59:00.000Z"
+    },
     {
       "t": "2027-01-01T05:12:30.260Z",
       "text": "Ended Season 2 (top: Hayato, BigMexicanWomen, sunday) and started Season 3"
@@ -540,10 +544,6 @@
     {
       "t": "2026-12-26T21:50:08.831Z",
       "text": "🎁 Gave Larped_fallen Cat #471 (Ultra), Cat #472 (Golden) (boosted the server)"
-    },
-    {
-      "t": "2026-12-26T05:25:20.639Z",
-      "text": "Coins for BigMexicanWomen: 15,887 → 24,369,540 (set 24,369,540)"
     }
   ],
   "economy": 2,
@@ -1474,7 +1474,7 @@
   "season": {
     "number": 3,
     "startedAt": "2027-01-01T05:12:30.255Z",
-    "endsAt": "2027-01-03T04:59:00.000Z"
+    "endsAt": "2027-02-02T04:59:00.000Z"
   },
   "ultraCode": {
     "salt": "4a8ddd16af6e234b49a70fbf3845b2de",
