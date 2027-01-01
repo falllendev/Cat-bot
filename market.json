@@ -37,9 +37,9 @@
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 171335,
+      "coins": 171343,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:30.930Z",
+      "incomeAt": "2027-01-01T05:15:32.561Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -60,8 +60,8 @@
       },
       "starter": "pending",
       "extraSlots": 3,
-      "earned": 579,
-      "frac": 0.5207866120000659,
+      "earned": 587,
+      "frac": 0.7954162214000675,
       "stats": {
         "shopSpent": 334244,
         "spent_yarn": 8682,
@@ -97,9 +97,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 248164,
+      "coins": 248168,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:15:30.930Z",
+      "incomeAt": "2027-01-01T05:15:32.561Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -119,8 +119,8 @@
       },
       "starter": "pending",
       "extraSlots": 2,
-      "earned": 309,
-      "frac": 0.16029173119997608,
+      "earned": 313,
+      "frac": 0.3184544671999765,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -159,9 +159,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107468,
+      "coins": 107469,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:15:30.930Z",
+      "incomeAt": "2027-01-01T05:15:32.561Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -182,8 +182,8 @@
       },
       "starter": "pending",
       "extraSlots": 1,
-      "earned": 108,
-      "frac": 0.02752700399998176,
+      "earned": 109,
+      "frac": 0.0027410479999816495,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -1566,9 +1566,9 @@
   },
   "prestigeS1": true,
   "topCat": {
-    "uid": "1322382727579959340",
-    "since": "2027-01-01T05:12:32.201Z",
-    "synced": true
+    "uid": "1240469379414622300",
+    "since": "2027-01-01T05:15:32.561Z",
+    "synced": false
   },
   "topCatAnnouncedAt": "2027-01-01T05:12:32.201Z"
 }
