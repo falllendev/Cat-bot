@@ -149,7 +149,8 @@
     "IMG_0179.jpeg": "985177485975126027",
     "IMG_0905.jpeg": "1364738258881220712",
     "cat-mx988ksz-2yw5.jpg": "1364738258881220712",
-    "IMG_7199.jpeg": "1322382727579959340"
+    "IMG_7199.jpeg": "1322382727579959340",
+    "cat-my8ye7kn-b5gn.jpg": "1322382727579959340"
   },
   "acquired": {
     "IMG_3978.jpeg": "2027-01-01T05:12:30.258Z",
@@ -172,15 +173,16 @@
     "IMG_0179.jpeg": "2027-01-01T16:16:31.402Z",
     "IMG_0905.jpeg": "2027-01-01T17:00:25.772Z",
     "cat-mx988ksz-2yw5.jpg": "2027-01-01T18:00:27.533Z",
-    "IMG_7199.jpeg": "2027-01-01T19:00:22.241Z"
+    "IMG_7199.jpeg": "2027-01-01T19:00:22.241Z",
+    "cat-my8ye7kn-b5gn.jpg": "2027-01-01T20:00:22.354Z"
   },
   "forSale": {},
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 390882,
+      "coins": 390912,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -201,8 +203,8 @@
       },
       "starter": "cat-mx1ajjas-kd0f.jpg",
       "extraSlots": 3,
-      "earned": 221947,
-      "frac": 0.2977988083057195,
+      "earned": 221977,
+      "frac": 0.35386510830571893,
       "stats": {
         "shopSpent": 362150,
         "spent_yarn": 8682,
@@ -212,7 +214,7 @@
         "pets": 3,
         "spent_catnip": 10000,
         "spent_treat": 17906,
-        "claims": 2
+        "claims": 3
       },
       "week": {
         "n": 0,
@@ -225,11 +227,15 @@
           "pets": 3,
           "spent_catnip": 10000,
           "spent_treat": 17906,
-          "claims": 2
+          "claims": 3
         }
       },
       "yarnUntil": "2027-01-01T07:15:15.323Z",
       "recent": [
+        {
+          "t": "2027-01-01T20:00:22.354Z",
+          "text": "Hayato claimed Cat #14 (mystery: Common)"
+        },
         {
           "t": "2027-01-01T19:00:22.242Z",
           "text": "Hayato claimed Cat #24 (mystery: Common)"
@@ -269,9 +275,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 318890,
+      "coins": 318899,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -291,8 +297,8 @@
       },
       "starter": "IMG_2938.jpeg",
       "extraSlots": 2,
-      "earned": 71035,
-      "frac": 0.18654605060292795,
+      "earned": 71044,
+      "frac": 0.8253027466029277,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -338,9 +344,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 149361,
+      "coins": 149368,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -361,8 +367,8 @@
       },
       "starter": "cat-mx1ajf94-8sf8.jpg",
       "extraSlots": 1,
-      "earned": 42001,
-      "frac": 0.4283192069991304,
+      "earned": 42008,
+      "frac": 0.8227211129991296,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -395,9 +401,9 @@
     },
     "1168525748085198848": {
       "name": "fallen",
-      "coins": 12305,
+      "coins": 12306,
       "lastDaily": "2027-01-01T05:17:28.156Z",
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-20T20:00:17.902Z",
         "trader": "2026-12-26T01:27:37.216Z",
@@ -428,15 +434,15 @@
         "week": 0,
         "done": []
       },
-      "earned": 6305,
-      "frac": 0.15336503799982815,
+      "earned": 6306,
+      "frac": 0.20633096199982814,
       "earnedMark": 6304
     },
     "1364738258881220712": {
       "name": "turquoiseismeee",
-      "coins": 21154,
+      "coins": 21161,
       "lastDaily": "2027-01-01T05:53:48.966Z",
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-02T15:00:23.962Z",
         "collector": "2026-12-02T15:00:23.962Z",
@@ -470,8 +476,8 @@
         "week": 0,
         "done": []
       },
-      "earned": 15154,
-      "frac": 0.5873612883329566,
+      "earned": 15161,
+      "frac": 0.4774600883329576,
       "earnedMark": 15153,
       "recent": [
         {
@@ -490,9 +496,9 @@
     },
     "1538328074146545795": {
       "name": "KINGBOB",
-      "coins": 12766,
+      "coins": 12768,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "starter": "IMG_0891.jpeg",
       "stats": {
         "claims": 2
@@ -524,15 +530,15 @@
         "week": 0,
         "done": []
       },
-      "earned": 5266,
-      "frac": 0.6123641793332535,
+      "earned": 5268,
+      "frac": 0.3451042073332533,
       "earnedMark": 5266
     },
     "985177485975126027": {
       "name": "DRL ItzSwiftAM",
-      "coins": 12448,
+      "coins": 12453,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T20:00:13.606Z",
+      "incomeAt": "2027-01-01T20:00:22.352Z",
       "badges": {
         "first": "2026-12-06T12:15:18.614Z",
         "holiday": "2026-12-06T12:15:18.614Z",
@@ -568,20 +574,18 @@
         "week": 0,
         "done": []
       },
-      "earned": 7448,
-      "frac": 0.9953843153331507,
+      "earned": 7453,
+      "frac": 0.3176443963331508,
       "earnedMark": 7448
     }
   },
   "swaps": {},
-  "listing": {
-    "photo": "cat-my8ye7kn-b5gn.jpg",
-    "messageId": "1588648060643447000",
-    "channelId": "1539772559975915580",
-    "postedAt": "2027-01-01T20:00:12.026Z",
-    "mystery": true
-  },
+  "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T20:00:22.354Z",
+      "text": "Hayato claimed Cat #14 (mystery: Common)"
+    },
     {
       "t": "2027-01-01T20:00:12.050Z",
       "text": "💸 Payday: cats paid out 25,489 coins to 7 players"
@@ -737,10 +741,6 @@
     {
       "t": "2027-01-01T05:14:01.387Z",
       "text": "BigMexicanWomen bought a Yarn Ball"
-    },
-    {
-      "t": "2027-01-01T05:12:30.260Z",
-      "text": "🗓️ Season 3 started"
     }
   ],
   "settings": {
