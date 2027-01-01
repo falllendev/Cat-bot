@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 4,
+  "nextId": 8,
   "photos": {
     "IMG_3978.jpeg": {
       "id": 1,
@@ -21,25 +21,53 @@
       "tier": "Rare",
       "value": 11724,
       "gift": "season2-prize-3"
+    },
+    "cat-mx1ajjas-kd0f.jpg": {
+      "id": 4,
+      "tier": "Common",
+      "value": 2844
+    },
+    "IMG_2938.jpeg": {
+      "id": 5,
+      "tier": "Common",
+      "value": 2994
+    },
+    "cat-mx1ajf94-8sf8.jpg": {
+      "id": 6,
+      "tier": "Common",
+      "value": 1524
+    },
+    "IMG_4314.jpeg": {
+      "id": 7,
+      "tier": "Common",
+      "value": 3335
     }
   },
   "ownership": {
     "IMG_3978.jpeg": "1322382727579959340",
     "IMG_0821.jpeg": "1240469379414622300",
-    "IMG_0235 2.JPG": "1513769023894982658"
+    "IMG_0235 2.JPG": "1513769023894982658",
+    "cat-mx1ajjas-kd0f.jpg": "1322382727579959340",
+    "IMG_2938.jpeg": "1240469379414622300",
+    "cat-mx1ajf94-8sf8.jpg": "1513769023894982658",
+    "IMG_4314.jpeg": "1168525748085198848"
   },
   "acquired": {
     "IMG_3978.jpeg": "2027-01-01T05:12:30.258Z",
     "IMG_0821.jpeg": "2027-01-01T05:12:30.259Z",
-    "IMG_0235 2.JPG": "2027-01-01T05:12:30.259Z"
+    "IMG_0235 2.JPG": "2027-01-01T05:12:30.259Z",
+    "cat-mx1ajjas-kd0f.jpg": "2027-01-01T05:17:30.324Z",
+    "IMG_2938.jpeg": "2027-01-01T05:17:30.324Z",
+    "cat-mx1ajf94-8sf8.jpg": "2027-01-01T05:17:30.325Z",
+    "IMG_4314.jpeg": "2027-01-01T05:17:30.325Z"
   },
   "forSale": {},
   "users": {
     "1322382727579959340": {
       "name": "Hayato",
-      "coins": 148292,
+      "coins": 148310,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:17:28.155Z",
+      "incomeAt": "2027-01-01T05:17:30.322Z",
       "badges": {
         "first": "2026-12-07T00:50:34.877Z",
         "holiday": "2026-12-07T00:50:34.877Z",
@@ -58,10 +86,10 @@
         "recruiter": "2026-12-27T04:05:06.035Z",
         "ny2027": "2027-01-01T04:50:13.139Z"
       },
-      "starter": "pending",
+      "starter": "cat-mx1ajjas-kd0f.jpg",
       "extraSlots": 3,
-      "earned": 1356,
-      "frac": 0.31960929980010633,
+      "earned": 1374,
+      "frac": 0.6428489928001078,
       "stats": {
         "shopSpent": 362150,
         "spent_yarn": 8682,
@@ -115,9 +143,9 @@
     },
     "1240469379414622300": {
       "name": "BigMexicanWomen",
-      "coins": 248463,
+      "coins": 248468,
       "lastDaily": null,
-      "incomeAt": "2027-01-01T05:17:28.155Z",
+      "incomeAt": "2027-01-01T05:17:30.322Z",
       "badges": {
         "first": "2026-12-01T22:59:49.088Z",
         "legend": "2026-12-01T22:59:49.088Z",
@@ -135,10 +163,10 @@
         "whisperer": "2026-12-20T20:09:32.710Z",
         "godly": "2026-12-26T01:47:15.311Z"
       },
-      "starter": "pending",
+      "starter": "IMG_2938.jpeg",
       "extraSlots": 2,
-      "earned": 608,
-      "frac": 0.02027133119992186,
+      "earned": 613,
+      "frac": 0.5449424831999217,
       "stats": {
         "pets": 1,
         "shopSpent": 8278,
@@ -177,9 +205,9 @@
     },
     "1513769023894982658": {
       "name": "sunday",
-      "coins": 107538,
+      "coins": 107539,
       "lastDaily": "2027-01-01T05:13:19.206Z",
-      "incomeAt": "2027-01-01T05:17:28.155Z",
+      "incomeAt": "2027-01-01T05:17:30.322Z",
       "badges": {
         "first": "2026-12-02T22:14:25.582Z",
         "busted": "2026-12-03T14:02:59.607Z",
@@ -198,10 +226,10 @@
         "fortress": "2026-12-26T03:51:43.612Z",
         "ny2027": "2027-01-01T04:41:39.676Z"
       },
-      "starter": "pending",
+      "starter": "cat-mx1ajf94-8sf8.jpg",
       "extraSlots": 1,
-      "earned": 178,
-      "frac": 0.11916790399997979,
+      "earned": 179,
+      "frac": 0.4148692119999797,
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -227,7 +255,7 @@
       "name": "fallen",
       "coins": 6000,
       "lastDaily": "2027-01-01T05:17:28.156Z",
-      "incomeAt": "2027-01-01T05:17:28.156Z",
+      "incomeAt": "2027-01-01T05:17:30.322Z",
       "badges": {
         "first": "2026-12-20T20:00:17.902Z",
         "trader": "2026-12-26T01:27:37.216Z",
@@ -242,7 +270,7 @@
         "fullhouse": "2026-12-31T17:18:33.819Z",
         "ny2027": "2027-01-01T05:00:22.105Z"
       },
-      "starter": "pending",
+      "starter": "IMG_4314.jpeg",
       "streak": 1,
       "bestStreak": 1,
       "stats": {
@@ -263,6 +291,22 @@
   "swaps": {},
   "listing": null,
   "log": [
+    {
+      "t": "2027-01-01T05:17:30.325Z",
+      "text": "🎁 fallen got a starter cat: Cat #7"
+    },
+    {
+      "t": "2027-01-01T05:17:30.325Z",
+      "text": "🎁 sunday got a starter cat: Cat #6"
+    },
+    {
+      "t": "2027-01-01T05:17:30.324Z",
+      "text": "🎁 BigMexicanWomen got a starter cat: Cat #5"
+    },
+    {
+      "t": "2027-01-01T05:17:30.324Z",
+      "text": "🎁 Hayato got a starter cat: Cat #4"
+    },
     {
       "t": "2027-01-01T05:16:34.323Z",
       "text": "Hayato bought a Fish Treat"
